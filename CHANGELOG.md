@@ -9,7 +9,8 @@ The text under each version heading goes into the GitHub Release description, fo
 ### New name: SONIQ is now Boomsy
 - **SONIQ becomes Boomsy**, with a new logo and icon. Same app, same features, nothing to redo.
 - **Animated loading screen**: a line stretches out from the center, Boomsy rises above it and the tagline slides down below it.
-- **New default color: Boomsy green**, a soft green that matches the logo without tiring your eyes (dark text on green buttons). If you prefer blue, it is still in Settings → General → Theme color.
+- **New default color: Boomsy green**, a soft green that matches the logo without tiring your eyes (dark text on green buttons). If you prefer blue, it is still in Settings → General → Theme color. Boomsy Clip, the phone remote and the OBS overlay use it too.
+- The GitHub page is now **github.com/qrn-systems/Boomsy**. The old SONIQ address redirects there, and updates keep working.
 - **Automatic update from SONIQ**: SONIQ offers this version like any other update. The installer replaces SONIQ with Boomsy (shortcuts, Start menu, launch with Windows if it was on).
 - **Your sounds and settings move over by themselves**: on first launch, Boomsy picks up everything from the SONIQ folder (board, folders, presets, shortcuts, settings).
 - **Shared boards now use `.boomsy`** and full backups use `.boomsybackup`. Your old `.soniq` and `.soniqbackup` files still open with a double-click.

@@ -10,17 +10,17 @@
 > **SONIQ is now Boomsy.** Same app, new name and new logo. If you use SONIQ, just accept the next update: your sounds, board and settings come along, and your `.soniq` files still open. [More in the changelog](CHANGELOG.md).
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/SONIQ?label=release&color=1e90ff"></a>
-  <a href="https://github.com/qrn-systems/SONIQ/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/qrn-systems/SONIQ/total?label=downloads&color=1e90ff"></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=release&color=a3d63a"></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?label=downloads&color=a3d63a"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/github/license/qrn-systems/SONIQ?label=license"></a>
+  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/github/license/qrn-systems/Boomsy?label=license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><b>⬇ Download Boomsy for Windows</b></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇ Download Boomsy for Windows</b></a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
-  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/SONIQ/issues/new/choose">Report a bug</a>
+  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Report a bug</a>
 </p>
 
 <p align="center">
@@ -73,7 +73,9 @@
 - **My Boomsy recap**: a ready-to-share image of your top sounds and stats
 
 **✨ And also**
-- A clean dark design with the **Manrope** font, color themes, **English and French** interface
+- A clean dark design with the **Manrope** font, **English and French** interface
+- **Boomsy green** by default, a soft shade that's easy on the eyes, plus other color themes to choose from
+- An **animated loading screen**: a line stretches out and reveals the name
 - A **dark installer** in Boomsy's colors that asks for your language first (English or French)
 - A short **guided tour** on first launch, and **right-click any setting** to reset it
 - System tray icon, **signed automatic updates**
@@ -107,11 +109,17 @@
     <td align="center"><sub>Mini player, always on top</sub></td>
     <td align="center"><sub>Splash screen</sub></td>
   </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/extension-popup-en.png" alt="Boomsy Clip browser extension: turn on rewind, keep the last seconds, record"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Boomsy Clip browser extension: rewind and record a YouTube, TikTok or Twitch tab</sub></td>
+  </tr>
 </table>
 
 ## Installation
 
-1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/SONIQ/releases/latest)** and run it.
+1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it.
 2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
 3. [Set up Discord](#discord-setup) and you're good to go.
 
@@ -173,12 +181,12 @@ Your phone must be on the **same Wi-Fi** as the PC (not 4G/5G, not a guest netwo
 <details>
 <summary><b>I found a bug</b></summary>
 
-[Open an issue](https://github.com/qrn-systems/SONIQ/issues/new/choose) and attach your `soniq.log` file (Settings → Audio quality → **Open error log**).
+[Open an issue](https://github.com/qrn-systems/Boomsy/issues/new/choose) and attach your `boomsy.log` file (Settings → Audio quality → **Open error log**).
 </details>
 
 ## Contributing
 
-Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems/SONIQ/issues/new/choose).For a security issue, follow **[SECURITY.md](SECURITY.md)** instead.
+Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems/Boomsy/issues/new/choose).For a security issue, follow **[SECURITY.md](SECURITY.md)** instead.
 
 ## License
 

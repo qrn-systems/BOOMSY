@@ -25,7 +25,7 @@ The phone remote and the OBS overlay work only on your local network, protected 
 When you uninstall Boomsy, you can choose to delete all your sounds, your board and your settings.
 
 ## Contact
-Questions: open an issue at https://github.com/qrn-systems/SONIQ/issues.
+Questions: open an issue at https://github.com/qrn-systems/Boomsy/issues.
 
 ---
 
@@ -56,4 +56,4 @@ La télécommande téléphone et l'overlay OBS marchent uniquement sur ton rése
 Quand tu désinstalles Boomsy, tu peux choisir de supprimer tous tes sons, ton board et tes réglages.
 
 ## Contact
-Une question : ouvre un ticket sur https://github.com/qrn-systems/SONIQ/issues.
+Une question : ouvre un ticket sur https://github.com/qrn-systems/Boomsy/issues.

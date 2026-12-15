@@ -7,7 +7,7 @@
 3. **Third-party services.** Sounds from MyInstants, VB-Cable and Discord belong to their respective owners and follow their own terms.
 4. **No warranty.** Boomsy is provided "as is", without any warranty. QRN Systems is not liable for any damage resulting from its use.
 5. **Privacy.** See the [privacy policy](PRIVACY.md).
-6. **Contact.** https://github.com/qrn-systems/SONIQ/issues
+6. **Contact.** https://github.com/qrn-systems/Boomsy/issues
 
 ---
 
@@ -20,4 +20,4 @@
 3. **Services tiers.** Les sons de MyInstants, VB-Cable et Discord appartiennent à leurs propriétaires et suivent leurs propres conditions.
 4. **Absence de garantie.** Boomsy est fourni « tel quel », sans garantie. QRN Systems ne pourra être tenu responsable d'un dommage résultant de son utilisation.
 5. **Confidentialité.** Voir la [politique de confidentialité](PRIVACY.md).
-6. **Contact.** https://github.com/qrn-systems/SONIQ/issues
+6. **Contact.** https://github.com/qrn-systems/Boomsy/issues

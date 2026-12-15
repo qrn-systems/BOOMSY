@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. First, check that you have the [latest release](https://github.com/qrn-systems/SONIQ/releases/latest) and have a look at the [FAQ](https://github.com/qrn-systems/SONIQ#faq). English or French is fine.
+        Thanks for taking the time to report this. First, check that you have the [latest release](https://github.com/qrn-systems/Boomsy/releases/latest) and have a look at the [FAQ](https://github.com/qrn-systems/Boomsy#faq). English or French is fine.
   - type: textarea
     id: problem
     attributes:
@@ -50,7 +50,7 @@ body:
     id: log
     attributes:
       label: Error log
-      description: Settings → Audio quality → "Open error log". Drag `soniq.log` here, or paste the end of the file.
+      description: Settings → Audio quality → "Open error log". Drag `boomsy.log` here, or paste the end of the file.
   - type: textarea
     id: screenshots
     attributes:

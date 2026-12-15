@@ -10,7 +10,8 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 ### Nouveau nom : SONIQ devient Boomsy
 - **SONIQ s'appelle maintenant Boomsy**, avec un nouveau logo et une nouvelle icône. Même app, mêmes fonctions, rien à refaire.
 - **Écran de chargement animé** : une ligne s'étire depuis le centre, Boomsy sort de la ligne vers le haut et le slogan glisse dessous.
-- **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est toujours dans Réglages → Général → Couleur du thème.
+- **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est toujours dans Réglages → Général → Couleur du thème. Boomsy Clip, la télécommande sur téléphone et l'overlay OBS l'utilisent aussi.
+- La page GitHub est maintenant **github.com/qrn-systems/Boomsy**. L'ancienne adresse SONIQ y redirige, et les mises à jour continuent de fonctionner.
 - **Mise à jour automatique depuis SONIQ** : SONIQ propose cette version comme n'importe quelle mise à jour. L'installateur remplace SONIQ par Boomsy (raccourcis, menu Démarrer, lancement avec Windows s'il était activé).
 - **Tes sons et réglages suivent tout seuls** : au premier lancement, Boomsy reprend tout le dossier de SONIQ (board, dossiers, préréglages, raccourcis, réglages).
 - **Les boards partagés passent en `.boomsy`** et les sauvegardes complètes en `.boomsybackup`. Tes anciens fichiers `.soniq` et `.soniqbackup` s'ouvrent toujours d'un double-clic.

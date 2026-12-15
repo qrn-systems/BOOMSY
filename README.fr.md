@@ -10,17 +10,17 @@
 > **SONIQ s'appelle maintenant Boomsy.** Même app, nouveau nom et nouveau logo. Si tu utilises SONIQ, accepte simplement la prochaine mise à jour : tes sons, ton board et tes réglages suivent, et tes fichiers `.soniq` s'ouvrent toujours. [Plus de détails dans le journal des versions](CHANGELOG.fr.md).
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/SONIQ?label=version&color=1e90ff"></a>
-  <a href="https://github.com/qrn-systems/SONIQ/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/SONIQ/total?label=t%C3%A9l%C3%A9chargements&color=1e90ff"></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=version&color=a3d63a"></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?label=t%C3%A9l%C3%A9chargements&color=a3d63a"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="Licence GPL v3" src="https://img.shields.io/github/license/qrn-systems/SONIQ?label=licence"></a>
+  <a href="LICENSE"><img alt="Licence GPL v3" src="https://img.shields.io/github/license/qrn-systems/Boomsy?label=licence"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><b>⬇ Télécharger Boomsy pour Windows</b></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇ Télécharger Boomsy pour Windows</b></a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.fr.md">Nouveautés</a>
-  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/SONIQ/issues/new/choose">Signaler un bug</a>
+  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Signaler un bug</a>
 </p>
 
 <p align="center">
@@ -73,7 +73,9 @@
 - **Mon bilan Boomsy** : une image à partager avec tes sons préférés et tes stats
 
 **✨ Et aussi**
-- Un design sombre et épuré avec la police **Manrope**, des thèmes de couleur, interface **français / anglais**
+- Un design sombre et épuré avec la police **Manrope**, interface **français / anglais**
+- Le **vert Boomsy** par défaut, une teinte douce pour les yeux, et d'autres thèmes de couleur au choix
+- Un **écran de chargement animé** : une ligne s'étire et fait apparaître le nom
 - Un **setup sombre** aux couleurs de Boomsy qui te demande ta langue en premier (français ou anglais)
 - Une courte **visite guidée** au premier lancement, et **clic droit sur un réglage** pour le remettre par défaut
 - Icône près de l'horloge, **mises à jour automatiques signées**
@@ -107,11 +109,17 @@
     <td align="center"><sub>Mini lecteur, toujours au premier plan</sub></td>
     <td align="center"><sub>Écran de démarrage</sub></td>
   </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/extension-popup-fr.png" alt="Extension Boomsy Clip : activer le rewind, garder les dernières secondes, enregistrer"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Extension navigateur Boomsy Clip : rewind et enregistrement d'un onglet YouTube, TikTok ou Twitch</sub></td>
+  </tr>
 </table>
 
 ## Installation
 
-1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/SONIQ/releases/latest)** et lance-le.
+1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)** et lance-le.
 2. Au premier lancement, Boomsy te propose d'installer **VB-Cable** (gratuit) automatiquement, puis de redémarrer le PC.
 3. [Configure Discord](#configurer-discord), et c'est parti.
 
@@ -173,12 +181,12 @@ Ton téléphone doit être sur le **même Wi-Fi** que le PC (pas en 4G/5G, pas s
 <details>
 <summary><b>J'ai trouvé un bug</b></summary>
 
-[Ouvre un ticket](https://github.com/qrn-systems/SONIQ/issues/new/choose) et joins le fichier `soniq.log` (Réglages → Qualité audio → **Ouvrir le journal d'erreurs**).
+[Ouvre un ticket](https://github.com/qrn-systems/Boomsy/issues/new/choose) et joins le fichier `boomsy.log` (Réglages → Qualité audio → **Ouvrir le journal d'erreurs**).
 </details>
 
 ## Contribuer
 
-Les signalements de bugs et les idées sont les bienvenus dans les [tickets](https://github.com/qrn-systems/SONIQ/issues/new/choose).Pour une faille de sécurité, suis plutôt **[SECURITY.md](SECURITY.md)** (en anglais).
+Les signalements de bugs et les idées sont les bienvenus dans les [tickets](https://github.com/qrn-systems/Boomsy/issues/new/choose).Pour une faille de sécurité, suis plutôt **[SECURITY.md](SECURITY.md)** (en anglais).
 
 ## Licence
 
