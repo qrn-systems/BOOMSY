@@ -80,7 +80,7 @@
 - A short **guided tour** on first launch, and **right-click any setting** to reset it
 - System tray icon, **signed automatic updates**
 - **Automatic audio reconnection** when you plug or unplug a mic or headset
-- Built-in VB-Cable setup assistant
+- Built-in VB-Cable setup assistant (VB-Cable is VB-Audio's donationware, credited with a link to [vb-cable.com](https://www.vb-cable.com))
 
 ## Screenshots
 
@@ -194,4 +194,4 @@ Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems
 
 The program includes Pedalboard (GPL v3) and is therefore distributed under the **GNU GPL v3** license (see [`LICENSE`](LICENSE)).
 RNNoise is BSD-licensed and the pyrnnoise binary is Apache 2.0: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
-Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software.
+Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software, [www.vb-cable.com](https://www.vb-cable.com). VB-CABLE is a donationware, all participations are welcome.

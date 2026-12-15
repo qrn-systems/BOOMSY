@@ -80,7 +80,7 @@
 - Une courte **visite guidée** au premier lancement, et **clic droit sur un réglage** pour le remettre par défaut
 - Icône près de l'horloge, **mises à jour automatiques signées**
 - **Reconnexion audio automatique** quand tu branches ou débranches un micro ou un casque
-- Assistant d'installation de VB-Cable intégré
+- Assistant d'installation de VB-Cable intégré (VB-Cable est un donationware de VB-Audio, crédité avec un lien vers [vb-cable.com](https://www.vb-cable.com))
 
 ## Captures d'écran
 
@@ -194,4 +194,4 @@ Les signalements de bugs et les idées sont les bienvenus dans les [tickets](htt
 
 Le programme inclut Pedalboard (GPL v3) et est donc distribué sous licence **GNU GPL v3** (voir [`LICENSE`](LICENSE)).
 RNNoise est sous licence BSD et le binaire pyrnnoise sous Apache 2.0 : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
-Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software.
+Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software, [www.vb-cable.com](https://www.vb-cable.com). « VB-CABLE is a donationware, all participations are welcome » : il est gratuit, et les dons à VB-Audio sont les bienvenus.
