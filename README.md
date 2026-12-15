@@ -184,4 +184,4 @@ Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems
 
 SONIQ is free to use but its code is not open source: see the [license agreement](LICENSE).
 Open-source components (Qt / PySide6 and libsndfile under LGPL, RNNoise under BSD, the pyrnnoise binary under Apache 2.0…) keep their own licenses: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
-Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software.
+Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software. SONIQ is not affiliated with Discord, MyInstants or VB-Audio. Use of SONIQ is subject to the [terms of use](TERMS.md).

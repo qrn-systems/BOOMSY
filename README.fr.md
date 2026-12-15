@@ -184,4 +184,4 @@ Les signalements de bugs et les idées sont les bienvenus dans les [tickets](htt
 
 SONIQ est gratuit, mais son code n'est pas open source : voir le [contrat de licence](LICENSE).
 Les composants open source (Qt / PySide6 et libsndfile sous LGPL, RNNoise sous BSD, le binaire pyrnnoise sous Apache 2.0…) gardent leur propre licence : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
-Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software.
+Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software. SONIQ n'est affilié ni à Discord, ni à MyInstants, ni à VB-Audio. L'utilisation de SONIQ est soumise aux [conditions d'utilisation](TERMS.md).
