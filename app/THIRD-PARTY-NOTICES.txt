@@ -13,8 +13,10 @@ Police Manrope / Manrope font
   Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
   SIL Open Font License 1.1, voir fonts/OFL-Manrope.txt.
 
-Pedalboard (Spotify) - GNU GPL v3
 Qt / PySide6 - GNU LGPL v3
+  Les bibliothèques Qt et PySide6 sont livrées en fichiers séparés (dossier _internal) : tu peux les remplacer
+  par une version modifiée. / Qt and PySide6 ship as separate files (_internal folder) and may be replaced
+  with a modified version. Source : https://download.qt.io/official_releases/ et https://code.qt.io/
 PortAudio - MIT
 libsndfile - GNU LGPL v2.1
-NumPy - BSD ; Requests - Apache 2.0 ; keyboard - MIT ; qrcode - BSD ; Python - PSF
+NumPy - BSD ; SciPy - BSD ; soundfile - BSD ; sounddevice - MIT ; Requests - Apache 2.0 ; keyboard - MIT ; qrcode - BSD ; Python - PSF

@@ -13,7 +13,7 @@
   <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=version&color=a3d63a"></a>
   <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?label=t%C3%A9l%C3%A9chargements&color=a3d63a"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="Licence GPL v3" src="https://img.shields.io/github/license/qrn-systems/Boomsy?label=licence"></a>
+  <a href="LICENSE"><img alt="Gratuit" src="https://img.shields.io/badge/licence-gratuit-1e90ff"></a>
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@
 - Un **écran de chargement animé** : une ligne s'étire et fait apparaître le nom
 - Un **setup sombre** aux couleurs de Boomsy qui te demande ta langue en premier (français ou anglais)
 - Une courte **visite guidée** au premier lancement, et **clic droit sur un réglage** pour le remettre par défaut
-- Icône près de l'horloge, **mises à jour automatiques signées**
+- Icône près de l'horloge, **mises à jour automatiques signées** (l'empreinte du certificat est vérifiée avant toute installation)
 - **Reconnexion audio automatique** quand tu branches ou débranches un micro ou un casque
 - Assistant d'installation de VB-Cable intégré (VB-Cable est un donationware de VB-Audio, crédité avec un lien vers [vb-cable.com](https://www.vb-cable.com))
 
@@ -192,6 +192,6 @@ Les signalements de bugs et les idées sont les bienvenus dans les [tickets](htt
 
 © 2026 QRN Systems. Le nom Boomsy, son logo et l'identité visuelle appartiennent à QRN Systems.
 
-Le programme inclut Pedalboard (GPL v3) et est donc distribué sous licence **GNU GPL v3** (voir [`LICENSE`](LICENSE)).
-RNNoise est sous licence BSD et le binaire pyrnnoise sous Apache 2.0 : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
-Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software, [www.vb-cable.com](https://www.vb-cable.com). « VB-CABLE is a donationware, all participations are welcome » : il est gratuit, et les dons à VB-Audio sont les bienvenus.
+Boomsy est gratuit, mais son code n'est pas open source : voir le [contrat de licence](LICENSE).
+Les composants open source (Qt / PySide6 et libsndfile sous LGPL, RNNoise sous BSD, le binaire pyrnnoise sous Apache 2.0…) gardent leur propre licence : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
+Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software. Boomsy n'est affilié ni à Discord, ni à MyInstants, ni à VB-Audio. L'utilisation de Boomsy est soumise aux [conditions d'utilisation](TERMS.md).

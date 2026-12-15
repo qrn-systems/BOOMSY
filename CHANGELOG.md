@@ -16,6 +16,11 @@ The text under each version heading goes into the GitHub Release description, fo
 - **Shared boards now use `.boomsy`** and full backups use `.boomsybackup`. Your old `.soniq` and `.soniqbackup` files still open with a double-click.
 - The browser extension is now called **Boomsy Clip**. If you had installed it, its folder moved: in Boomsy, **Settings → Browser extension → Install the extension**, then in `chrome://extensions` remove the old SONIQ Clip and load the new folder.
 
+### Changes
+- **New audio engine for effects**: the voice effects, the editor effects and sound import now run on Boomsy's own audio code. They sound the same as before; imported MP3s no longer start with a short silence.
+- **New license**: Boomsy stays free, but its code is no longer open source. See the license agreement shown during installation.
+- **Security**: stronger update verification, connection tokens no longer included in backups, and other security improvements. Please update.
+
 ## SONIQ 4.4.0
 
 ### New

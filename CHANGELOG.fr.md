@@ -17,6 +17,11 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 - **Les boards partagés passent en `.boomsy`** et les sauvegardes complètes en `.boomsybackup`. Tes anciens fichiers `.soniq` et `.soniqbackup` s'ouvrent toujours d'un double-clic.
 - L'extension pour navigateur s'appelle maintenant **Boomsy Clip**. Si tu l'avais installée, son dossier a changé : dans Boomsy, **Réglages → Extension navigateur → Installer l'extension**, puis dans `chrome://extensions` retire l'ancienne SONIQ Clip et charge le nouveau dossier.
 
+### Changements
+- **Nouveau moteur pour les effets** : les effets de voix, les effets de l'éditeur et l'import des sons passent par le code audio de Boomsy. Le rendu est le même qu'avant ; les MP3 importés ne commencent plus par un petit silence.
+- **Nouvelle licence** : Boomsy reste gratuit, mais son code n'est plus open source. Voir le contrat de licence affiché à l'installation.
+- **Sécurité** : vérification des mises à jour renforcée, jetons de connexion exclus des sauvegardes et autres améliorations de sécurité. Mets Boomsy à jour.
+
 ## SONIQ 4.4.0
 
 ### Nouveau
