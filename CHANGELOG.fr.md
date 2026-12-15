@@ -1,7 +1,20 @@
-# Journal des versions de SONIQ (français)
+# Journal des versions de Boomsy (français)
 
-Version française de CHANGELOG.md. Chaque section « ## SONIQ x.y.z » est ajoutée à la Release GitHub
-avec la version anglaise : SONIQ affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
+Boomsy s'appelait **SONIQ** jusqu'à la version 4.4.0 : les anciennes sections ci-dessous gardent ce nom.
+
+Version française de CHANGELOG.md. Chaque section « ## Boomsy x.y.z » est ajoutée à la Release GitHub
+avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
+
+## Boomsy 4.5.0
+
+### Nouveau nom : SONIQ devient Boomsy
+- **SONIQ s'appelle maintenant Boomsy**, avec un nouveau logo et une nouvelle icône. Même app, mêmes fonctions, rien à refaire.
+- **Écran de chargement animé** : une ligne s'étire depuis le centre, Boomsy sort de la ligne vers le haut et le slogan glisse dessous.
+- **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est toujours dans Réglages → Général → Couleur du thème.
+- **Mise à jour automatique depuis SONIQ** : SONIQ propose cette version comme n'importe quelle mise à jour. L'installateur remplace SONIQ par Boomsy (raccourcis, menu Démarrer, lancement avec Windows s'il était activé).
+- **Tes sons et réglages suivent tout seuls** : au premier lancement, Boomsy reprend tout le dossier de SONIQ (board, dossiers, préréglages, raccourcis, réglages).
+- **Les boards partagés passent en `.boomsy`** et les sauvegardes complètes en `.boomsybackup`. Tes anciens fichiers `.soniq` et `.soniqbackup` s'ouvrent toujours d'un double-clic.
+- L'extension pour navigateur s'appelle maintenant **Boomsy Clip**. Si tu l'avais installée, son dossier a changé : dans Boomsy, **Réglages → Extension navigateur → Installer l'extension**, puis dans `chrome://extensions` retire l'ancienne SONIQ Clip et charge le nouveau dossier.
 
 ## SONIQ 4.4.0
 

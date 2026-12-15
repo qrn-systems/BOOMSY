@@ -1,4 +1,4 @@
-SONIQ - Logiciels tiers / Third-party software
+Boomsy - Logiciels tiers / Third-party software
 
 RNNoise (suppression de bruit / noise suppression)
   Copyright (c) 2017, Mozilla

@@ -1,5 +1,5 @@
 name: 🐞 Bug report
-description: Something in SONIQ doesn't work as expected
+description: Something in Boomsy doesn't work as expected
 labels: ["bug"]
 body:
   - type: markdown
@@ -26,7 +26,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: SONIQ version
+      label: Boomsy version
       description: Shown in the About window (ⓘ icon, top right).
       placeholder: "4.4.0"
     validations:

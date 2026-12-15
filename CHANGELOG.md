@@ -1,6 +1,19 @@
-# SONIQ changelog
+# Boomsy changelog
+
+Boomsy was called **SONIQ** until version 4.4.0: the older entries below keep that name.
 
 The text under each version heading goes into the GitHub Release description, followed by the French version from [CHANGELOG.fr.md](CHANGELOG.fr.md). The app's update window shows the one that matches the user's language.
+
+## Boomsy 4.5.0
+
+### New name: SONIQ is now Boomsy
+- **SONIQ becomes Boomsy**, with a new logo and icon. Same app, same features, nothing to redo.
+- **Animated loading screen**: a line stretches out from the center, Boomsy rises above it and the tagline slides down below it.
+- **New default color: Boomsy green**, a soft green that matches the logo without tiring your eyes (dark text on green buttons). If you prefer blue, it is still in Settings → General → Theme color.
+- **Automatic update from SONIQ**: SONIQ offers this version like any other update. The installer replaces SONIQ with Boomsy (shortcuts, Start menu, launch with Windows if it was on).
+- **Your sounds and settings move over by themselves**: on first launch, Boomsy picks up everything from the SONIQ folder (board, folders, presets, shortcuts, settings).
+- **Shared boards now use `.boomsy`** and full backups use `.boomsybackup`. Your old `.soniq` and `.soniqbackup` files still open with a double-click.
+- The browser extension is now called **Boomsy Clip**. If you had installed it, its folder moved: in Boomsy, **Settings → Browser extension → Install the extension**, then in `chrome://extensions` remove the old SONIQ Clip and load the new folder.
 
 ## SONIQ 4.4.0
 

@@ -1,28 +1,30 @@
 <p align="center">
   <img src="brand/logo_S_plain.png" width="120" alt=""><br>
-  <img src="brand/wordmark.png" width="340" alt="SONIQ">
+  <img src="brand/wordmark.png" width="340" alt="Boomsy">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
 <p align="center"><b>Real-time soundboard and voice studio for Discord</b><br>by <b>QRN Systems</b></p>
 
+> **SONIQ is now Boomsy.** Same app, new name and new logo. If you use SONIQ, just accept the next update: your sounds, board and settings come along, and your `.soniq` files still open. [More in the changelog](CHANGELOG.md).
+
 <p align="center">
   <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/SONIQ?label=release&color=1e90ff"></a>
   <a href="https://github.com/qrn-systems/SONIQ/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/qrn-systems/SONIQ/total?label=downloads&color=1e90ff"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="Freeware" src="https://img.shields.io/badge/license-freeware-1e90ff"></a>
+  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/github/license/qrn-systems/SONIQ?label=license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><b>⬇ Download SONIQ for Windows</b></a>
+  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><b>⬇ Download Boomsy for Windows</b></a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/SONIQ/issues/new/choose">Report a bug</a>
 </p>
 
 <p align="center">
-  <img src="docs/images/board.png" width="860" alt="SONIQ board: sound pads with their real waveforms, folders and keyboard shortcuts">
+  <img src="docs/images/board.png" width="860" alt="Boomsy board: sound pads with their real waveforms, folders and keyboard shortcuts">
 </p>
 
 ---
@@ -47,10 +49,10 @@
 - **Complete sound editor**: trim, fades, speed, **pitch**, **volume and normalize**, **effects** (echo, reverb, phone, radio, bass boost…), **repeat or stutter**, undo/redo and waveform zoom, with every change heard live
 - Save an edit as a **new sound** (variant) or **download it as MP3**
 - **Capture PC sound**: record what you hear (a video, a game, a friend) and keep it as a sound
-- **SONIQ Clip browser extension**: rewind the last 30 seconds of a YouTube, TikTok or Twitch tab and send them straight to your board ([details](docs/EXTENSION.md))
+- **Boomsy Clip browser extension**: rewind the last 30 seconds of a YouTube, TikTok or Twitch tab and send them straight to your board ([details](docs/EXTENSION.md))
 - **Copy for Discord**: paste a sound straight into any Discord channel with Ctrl+V
 - **Global hotkeys** that work in-game, **keyboard navigation** in the board, **undo** after deleting a sound
-- **Board sharing**: export a `.soniq` file, your friends open it with a double-click
+- **Board sharing**: export a `.boomsy` file, your friends open it with a double-click (boards and backups made with SONIQ, `.soniq` and `.soniqbackup`, still open)
 - **Record your voice** (the waveform draws as you speak), **text-to-speech** with effects
 
 **🎙️ Real-time voice studio**
@@ -67,12 +69,12 @@
 - **Stream Deck** links and an **OBS overlay** of the sound playing
 - **Mini player** and **sound wheel** that stay on top of your game
 - Play your sounds with an **Xbox / PlayStation controller** or a **USB MIDI pad**
-- **Discord status**: your friends see you're using SONIQ (no sound names, can be turned off)
-- **My SONIQ recap**: a ready-to-share image of your top sounds and stats
+- **Discord status**: your friends see you're using Boomsy (no sound names, can be turned off)
+- **My Boomsy recap**: a ready-to-share image of your top sounds and stats
 
 **✨ And also**
 - A clean dark design with the **Manrope** font, color themes, **English and French** interface
-- A **dark installer** in SONIQ's colors that asks for your language first (English or French)
+- A **dark installer** in Boomsy's colors that asks for your language first (English or French)
 - A short **guided tour** on first launch, and **right-click any setting** to reset it
 - System tray icon, **signed automatic updates**
 - **Automatic audio reconnection** when you plug or unplug a mic or headset
@@ -99,7 +101,7 @@
   </tr>
   <tr>
     <td width="50%" align="center"><img src="docs/images/mini.png" width="200" alt="Mini player"></td>
-    <td width="50%"><img src="docs/images/splash.png" alt="SONIQ splash screen"></td>
+    <td width="50%"><img src="docs/images/splash.png" alt="Boomsy splash screen"></td>
   </tr>
   <tr>
     <td align="center"><sub>Mini player, always on top</sub></td>
@@ -109,22 +111,22 @@
 
 ## Installation
 
-1. Download `SONIQ-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/SONIQ/releases/latest)** and run it.
-2. On first launch, SONIQ offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
+1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/SONIQ/releases/latest)** and run it.
+2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
 3. [Set up Discord](#discord-setup) and you're good to go.
 
 **Requirements:** Windows 10 or 11, 64-bit.
 
-See what changed in each version in the **[changelog](CHANGELOG.md)**. SONIQ's [privacy policy](PRIVACY.md) and [terms of use](TERMS.md) are short and in plain language.
+See what changed in each version in the **[changelog](CHANGELOG.md)**. Boomsy's [privacy policy](PRIVACY.md) and [terms of use](TERMS.md) are short and in plain language.
 
-The installer is signed by **QRN Systems**. Once installed, SONIQ checks for updates at startup and every 6 hours. Nothing is installed without your approval, and only files signed by QRN Systems are accepted.
+The installer is signed by **QRN Systems**. Once installed, Boomsy checks for updates at startup and every 6 hours. Nothing is installed without your approval, and only files signed by QRN Systems are accepted.
 
 ## Discord setup
 
-One time only (SONIQ shows these steps in **Settings** → **Set up Discord**):
+One time only (Boomsy shows these steps in **Settings** → **Set up Discord**):
 
 1. **Windows** → Sound settings → More sound settings: set **CABLE Input** (Playback) and **CABLE Output** (Recording) to **48000 Hz** (Advanced tab).
-2. **SONIQ** → Settings → Audio devices: set "Output to Discord" to **CABLE Input**, and pick your real mic.
+2. **Boomsy** → Settings → Audio devices: set "Output to Discord" to **CABLE Input**, and pick your real mic.
 3. **Discord** → User Settings → Voice & Video:
 
 | Discord setting | Value |
@@ -141,7 +143,7 @@ On your server, raise the voice channel **bitrate** to the maximum (96 kbps with
 <details>
 <summary><b>My friends can't hear anything</b></summary>
 
-Check that Discord uses **CABLE Output** as its input device, that SONIQ sends to **CABLE Input** (Settings → Output to Discord), and that Discord's noise suppression is set to **None**. The **Discord** and **Mic** indicators at the top of the window show whether both are active.
+Check that Discord uses **CABLE Output** as its input device, that Boomsy sends to **CABLE Input** (Settings → Output to Discord), and that Discord's noise suppression is set to **None**. The **Discord** and **Mic** indicators at the top of the window show whether both are active.
 </details>
 
 <details>
@@ -159,13 +161,13 @@ This is common for recent software, even when it's signed. Click **More info**, 
 <details>
 <summary><b>Where are my sounds and settings?</b></summary>
 
-In `%APPDATA%\SONIQ`. To keep your sounds when you switch PCs, export your board as a `.soniq` file (board folder button → *Export whole board*).
+In `%APPDATA%\Boomsy`. To keep your sounds when you switch PCs, export your board as a `.boomsy` file (board folder button → *Export whole board*).
 </details>
 
 <details>
 <summary><b>The phone remote won't open on my phone</b></summary>
 
-Your phone must be on the **same Wi-Fi** as the PC (not 4G/5G, not a guest network). If Windows asked to allow SONIQ and you said no, or your Wi-Fi is set to *Public*, allow SONIQ in the Windows firewall: Settings → Remote and OBS → **Won't open?** opens the right page. If your PC has a VPN or a virtual machine, pick another **PC address** and scan again.
+Your phone must be on the **same Wi-Fi** as the PC (not 4G/5G, not a guest network). If Windows asked to allow Boomsy and you said no, or your Wi-Fi is set to *Public*, allow Boomsy in the Windows firewall: Settings → Remote and OBS → **Won't open?** opens the right page. If your PC has a VPN or a virtual machine, pick another **PC address** and scan again.
 </details>
 
 <details>
@@ -180,8 +182,8 @@ Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems
 
 ## License
 
-© 2026 QRN Systems. The SONIQ name, logo and visual identity belong to QRN Systems.
+© 2026 QRN Systems. The Boomsy name, logo and visual identity belong to QRN Systems.
 
-SONIQ is free to use but its code is not open source: see the [license agreement](LICENSE).
-Open-source components (Qt / PySide6 and libsndfile under LGPL, RNNoise under BSD, the pyrnnoise binary under Apache 2.0…) keep their own licenses: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
-Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software. SONIQ is not affiliated with Discord, MyInstants or VB-Audio. Use of SONIQ is subject to the [terms of use](TERMS.md).
+The program includes Pedalboard (GPL v3) and is therefore distributed under the **GNU GPL v3** license (see [`LICENSE`](LICENSE)).
+RNNoise is BSD-licensed and the pyrnnoise binary is Apache 2.0: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
+Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software.

@@ -1,9 +1,9 @@
 # Packs de sons communautaires
 
-SONIQ lit `index.json` (branche `main`) pour afficher les packs dans **Explorer → Packs**.
+Boomsy lit `index.json` (branche `main`) pour afficher les packs dans **Explorer → Packs**.
 Sans Internet, l'application utilise la liste intégrée dans `app/packs.py`.
 
-Un pack ne contient aucun fichier audio : chaque son est une **recherche MyInstants**, et SONIQ
+Un pack ne contient aucun fichier audio : chaque son est une **recherche MyInstants**, et Boomsy
 télécharge le premier résultat. Pour proposer un pack, ouvre une pull request qui ajoute une entrée :
 
 ```json
