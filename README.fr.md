@@ -11,7 +11,7 @@
   <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/SONIQ?label=version&color=1e90ff"></a>
   <a href="https://github.com/qrn-systems/SONIQ/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/SONIQ/total?label=t%C3%A9l%C3%A9chargements&color=1e90ff"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="Licence GPL v3" src="https://img.shields.io/github/license/qrn-systems/SONIQ?label=licence"></a>
+  <a href="LICENSE"><img alt="Gratuit" src="https://img.shields.io/badge/licence-gratuit-1e90ff"></a>
 </p>
 
 <p align="center">
@@ -182,6 +182,6 @@ Les signalements de bugs et les idées sont les bienvenus dans les [tickets](htt
 
 © 2026 QRN Systems. Le nom SONIQ, son logo et l'identité visuelle appartiennent à QRN Systems.
 
-Le programme inclut Pedalboard (GPL v3) et est donc distribué sous licence **GNU GPL v3** (voir [`LICENSE`](LICENSE)).
-RNNoise est sous licence BSD et le binaire pyrnnoise sous Apache 2.0 : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
+SONIQ est gratuit, mais son code n'est pas open source : voir le [contrat de licence](LICENSE).
+Les composants open source (Qt / PySide6 et libsndfile sous LGPL, RNNoise sous BSD, le binaire pyrnnoise sous Apache 2.0…) gardent leur propre licence : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
 Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software.
