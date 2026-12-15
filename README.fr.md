@@ -1,0 +1,187 @@
+<p align="center">
+  <img src="brand/logo_S_plain.png" width="120" alt=""><br>
+  <img src="brand/wordmark.png" width="340" alt="SONIQ">
+</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Français</b></p>
+
+<p align="center"><b>Soundboard et studio voix en temps réel pour Discord</b><br>par <b>QRN Systems</b></p>
+
+<p align="center">
+  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/SONIQ?label=version&color=1e90ff"></a>
+  <a href="https://github.com/qrn-systems/SONIQ/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/SONIQ/total?label=t%C3%A9l%C3%A9chargements&color=1e90ff"></a>
+  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
+  <a href="LICENSE"><img alt="Licence GPL v3" src="https://img.shields.io/github/license/qrn-systems/SONIQ?label=licence"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/qrn-systems/SONIQ/releases/latest"><b>⬇ Télécharger SONIQ pour Windows</b></a>
+  &nbsp;·&nbsp; <a href="#installation">Installation</a>
+  &nbsp;·&nbsp; <a href="CHANGELOG.fr.md">Nouveautés</a>
+  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/SONIQ/issues/new/choose">Signaler un bug</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/board-fr.png" width="860" alt="Le board de SONIQ : pads avec la vraie forme d'onde de chaque son, dossiers et raccourcis clavier">
+</p>
+
+---
+
+## Sommaire
+
+- [Fonctionnalités](#fonctionnalités)
+- [Captures d'écran](#captures-décran)
+- [Installation](#installation)
+- [Configurer Discord](#configurer-discord)
+- [Questions fréquentes](#questions-fréquentes)
+- [Contribuer](#contribuer)
+- [Licence](#licence)
+
+## Fonctionnalités
+
+**🔊 Soundboard**
+- Des milliers de sons à chercher et jouer en un clic, directement dans le vocal
+- **Écoute au survol** dans l'Explorer : laisse la souris sur un son pour l'entendre dans ton casque seulement
+- Board perso avec **dossiers**, **vue grille ou liste** et **glisser-déposer** de tes MP3
+- Chaque pad affiche la **vraie forme d'onde** du son, qui bouge avec le volume pendant la lecture
+- **Éditeur de son complet** : découpe, fondus, vitesse, **hauteur**, **volume et normalisation**, **effets** (écho, réverb, téléphone, radio, basses…), **répétition ou bégaiement**, annuler/rétablir et zoom sur la forme d'onde, avec chaque réglage entendu en direct
+- Garde une modification comme **nouveau son** (variante) ou **télécharge-la en MP3**
+- **Capture du son du PC** : enregistre ce que tu entends (une vidéo, un jeu, un pote) et garde-le comme son
+- **Extension navigateur SONIQ Clip** : rewind des 30 dernières secondes d'un onglet YouTube, TikTok ou Twitch, envoyé direct dans ton board ([détails](docs/EXTENSION.md))
+- **Copier pour Discord** : colle un son dans n'importe quel salon Discord avec Ctrl+V
+- **Raccourcis clavier globaux** même en jeu, **navigation au clavier** dans le board, **annuler** après une suppression
+- **Partage de boards** : exporte un fichier `.soniq`, tes potes l'ouvrent d'un double-clic
+- **Enregistre ta voix** (la forme d'onde se dessine pendant que tu parles), **texte → voix** avec effets
+
+**🎙️ Studio voix en temps réel**
+- 16 presets : Démon, Robot, Chipmunk, Géant, Radio, Alien, **Auto-tune**, **Voix studio**…, rangés dans **tes propres dossiers**
+- **Auto-tune** (tonalité, gamme, vitesse), hauteur et timbre séparés
+- **Anti-bruit IA** (RNNoise) avec coupure automatique quand tu ne parles pas
+- **Égaliseur du micro** : 7 bandes, coupe-bas, analyseur en direct, courbe à glisser à la main et presets prêts à l'emploi
+- Réverbération, écho, chorus, distorsion, filtre radio, compresseur
+- **Raccourcis par preset** : change de voix en pleine partie
+- **Ducking** : tes sons baissent automatiquement quand tu parles
+
+**📱 Télécommande et streaming**
+- **Télécommande téléphone** : scanne un QR code et ton board s'affiche sur ton téléphone
+- Liens **Stream Deck** et **overlay OBS** du son en cours
+- **Mini lecteur** et **roue de sons** qui restent au-dessus du jeu
+- Joue tes sons avec une **manette Xbox / PlayStation** ou un **pad MIDI USB**
+- **Statut Discord** : tes amis voient que tu utilises SONIQ (sans le nom des sons, désactivable)
+- **Mon bilan SONIQ** : une image à partager avec tes sons préférés et tes stats
+
+**✨ Et aussi**
+- Un design sombre et épuré avec la police **Manrope**, des thèmes de couleur, interface **français / anglais**
+- Un **setup sombre** aux couleurs de SONIQ qui te demande ta langue en premier (français ou anglais)
+- Une courte **visite guidée** au premier lancement, et **clic droit sur un réglage** pour le remettre par défaut
+- Icône près de l'horloge, **mises à jour automatiques signées**
+- **Reconnexion audio automatique** quand tu branches ou débranches un micro ou un casque
+- Assistant d'installation de VB-Cable intégré
+
+## Captures d'écran
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/studio-fr.png" alt="Studio voix avec le preset Démon actif"></td>
+    <td width="50%"><img src="docs/images/explore-fr.png" alt="Explorer : des milliers de sons et des packs"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Studio voix : presets, ta voix en direct, chaîne d'effets</sub></td>
+    <td align="center"><sub>Explorer : recherche, catégories et packs</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/equalizer-fr.png" alt="Égaliseur du micro avec courbe et analyseur en direct"></td>
+    <td width="50%"><img src="docs/images/editor-fr.png" alt="Éditeur de son avec hauteur, effets, répétition et aperçu du résultat"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Égaliseur du micro</sub></td>
+    <td align="center"><sub>Éditeur de son</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/mini-fr.png" width="200" alt="Mini lecteur"></td>
+    <td width="50%"><img src="docs/images/splash-fr.png" alt="Écran de démarrage de SONIQ"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Mini lecteur, toujours au premier plan</sub></td>
+    <td align="center"><sub>Écran de démarrage</sub></td>
+  </tr>
+</table>
+
+## Installation
+
+1. Télécharge `SONIQ-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/SONIQ/releases/latest)** et lance-le.
+2. Au premier lancement, SONIQ te propose d'installer **VB-Cable** (gratuit) automatiquement, puis de redémarrer le PC.
+3. [Configure Discord](#configurer-discord), et c'est parti.
+
+**Configuration requise :** Windows 10 ou 11, 64 bits.
+
+Tout ce qui change à chaque version est dans le **[journal des modifications](CHANGELOG.fr.md)**. La [politique de confidentialité](PRIVACY.md) et les [conditions d'utilisation](TERMS.md) de SONIQ sont courtes et écrites simplement.
+
+L'installateur est signé par **QRN Systems**. Une fois installé, SONIQ cherche les mises à jour au démarrage puis toutes les 6 heures. Rien n'est installé sans ton accord, et seuls les fichiers signés par QRN Systems sont acceptés.
+
+## Configurer Discord
+
+Une seule fois (SONIQ rappelle ces étapes dans **Réglages** → **Configurer Discord**) :
+
+1. **Windows** → Paramètres son → Plus de paramètres son : mets **CABLE Input** (Lecture) et **CABLE Output** (Enregistrement) en **48000 Hz** (onglet Avancé).
+2. **SONIQ** → Réglages → Périphériques audio : « Sortie vers Discord » = **CABLE Input**, et choisis ton vrai micro.
+3. **Discord** → Paramètres → Voix et vidéo :
+
+| Réglage Discord | Valeur |
+|---|---|
+| Périphérique d'entrée | **CABLE Output (VB-Audio Virtual Cable)** |
+| Suppression du bruit | **Aucune** (pas Krisp) : sinon Discord prend les sons pour du bruit |
+| Annulation de l'écho, contrôle automatique du gain | **désactivés** |
+| Sensibilité d'entrée | réglage automatique désactivé, curseur assez bas (le push-to-talk marche aussi) |
+
+Sur ton serveur, monte le **débit binaire** du salon vocal au maximum (96 kbps sans boost) : 64 kbps, c'est trop peu pour des sons.
+
+## Questions fréquentes
+
+<details>
+<summary><b>Mes amis n'entendent rien</b></summary>
+
+Vérifie que Discord utilise bien **CABLE Output** en entrée, que SONIQ envoie vers **CABLE Input** (Réglages → Sortie vers Discord) et que la suppression du bruit de Discord est sur **Aucune**. Les voyants **Discord** et **Micro** en haut de la fenêtre t'indiquent si les deux sont actifs.
+</details>
+
+<details>
+<summary><b>Le son grésille ou se coupe</b></summary>
+
+Augmente le **tampon audio** dans Réglages → Qualité audio (80 ms, voire 120 ms si le PC est très chargé). Le compteur de micro-coupures, juste en dessous, te dit si ça s'améliore.
+</details>
+
+<details>
+<summary><b>Windows affiche un avertissement SmartScreen</b></summary>
+
+C'est fréquent pour un logiciel récent, même signé. Clique sur **Informations complémentaires** puis **Exécuter quand même**. Tu peux vérifier dans les propriétés du fichier (onglet *Signatures numériques*) qu'il est bien signé par QRN Systems.
+</details>
+
+<details>
+<summary><b>Où sont mes sons et mes réglages ?</b></summary>
+
+Dans `%APPDATA%\SONIQ`. Pour garder tes sons en changeant de PC, exporte ton board en fichier `.soniq` (bouton dossier du board → *Exporter tout le board*).
+</details>
+
+<details>
+<summary><b>La télécommande ne s'ouvre pas sur mon téléphone</b></summary>
+
+Ton téléphone doit être sur le **même Wi-Fi** que le PC (pas en 4G/5G, pas sur un réseau invité). Si Windows t'a demandé d'autoriser SONIQ et que tu as refusé, ou si ton Wi-Fi est en *Public*, autorise SONIQ dans le pare-feu Windows : Réglages → Télécommande et OBS → **Ça ne s'ouvre pas ?** ouvre la bonne page. Si ton PC a un VPN ou une machine virtuelle, choisis une autre **Adresse du PC** et rescanne.
+</details>
+
+<details>
+<summary><b>J'ai trouvé un bug</b></summary>
+
+[Ouvre un ticket](https://github.com/qrn-systems/SONIQ/issues/new/choose) et joins le fichier `soniq.log` (Réglages → Qualité audio → **Ouvrir le journal d'erreurs**).
+</details>
+
+## Contribuer
+
+Les signalements de bugs et les idées sont les bienvenus dans les [tickets](https://github.com/qrn-systems/SONIQ/issues/new/choose).Pour une faille de sécurité, suis plutôt **[SECURITY.md](SECURITY.md)** (en anglais).
+
+## Licence
+
+© 2026 QRN Systems. Le nom SONIQ, son logo et l'identité visuelle appartiennent à QRN Systems.
+
+Le programme inclut Pedalboard (GPL v3) et est donc distribué sous licence **GNU GPL v3** (voir [`LICENSE`](LICENSE)).
+RNNoise est sous licence BSD et le binaire pyrnnoise sous Apache 2.0 : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
+Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software.

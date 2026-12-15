@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "reactions",
+      "name": "Réactions cultes",
+      "desc": "Les classiques pour réagir à tout en vocal.",
+      "sounds": [
+        {
+          "name": "Vine boom",
+          "query": "vine boom"
+        },
+        {
+          "name": "Bruh",
+          "query": "bruh"
+        },
+        {
+          "name": "Sad violin",
+          "query": "sad violin"
+        },
+        {
+          "name": "Airhorn",
+          "query": "mlg airhorn"
+        },
+        {
+          "name": "Windows XP error",
+          "query": "windows xp error"
+        },
+        {
+          "name": "Emotional damage",
+          "query": "emotional damage"
+        },
+        {
+          "name": "Oh no no no",
+          "query": "oh no no no"
+        },
+        {
+          "name": "Wow",
+          "query": "anime wow"
+        }
+      ],
+      "name_en": "Iconic reactions",
+      "desc_en": "The classics to react to anything in voice chat."
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "desc": "Pour tes parties entre potes : kills, défaites et moments épiques.",
+      "sounds": [
+        {
+          "name": "Headshot",
+          "query": "headshot"
+        },
+        {
+          "name": "Among Us",
+          "query": "among us"
+        },
+        {
+          "name": "Oof",
+          "query": "minecraft oof"
+        },
+        {
+          "name": "Coin",
+          "query": "mario coin"
+        },
+        {
+          "name": "Wasted",
+          "query": "gta wasted"
+        },
+        {
+          "name": "Mission failed",
+          "query": "mission failed"
+        },
+        {
+          "name": "Alert",
+          "query": "metal gear alert"
+        },
+        {
+          "name": "Victory",
+          "query": "victory"
+        }
+      ],
+      "name_en": "Gaming",
+      "desc_en": "For your games with friends: kills, defeats and epic moments."
+    },
+    {
+      "id": "fr",
+      "name": "Mèmes français",
+      "desc": "Les répliques que tout le monde reconnaît sur les serveurs FR.",
+      "sounds": [
+        {
+          "name": "Ah tu sais",
+          "query": "ah tu sais"
+        },
+        {
+          "name": "C'est pas faux",
+          "query": "c'est pas faux"
+        },
+        {
+          "name": "Issou",
+          "query": "issou"
+        },
+        {
+          "name": "Ouais c'est Greg",
+          "query": "ouais c'est greg"
+        },
+        {
+          "name": "Nous sommes en guerre",
+          "query": "nous sommes en guerre"
+        },
+        {
+          "name": "Et bah non",
+          "query": "et bah non"
+        }
+      ],
+      "name_en": "French memes",
+      "desc_en": "The lines everyone knows on French servers."
+    },
+    {
+      "id": "ambiance",
+      "name": "Ambiance",
+      "desc": "Suspense, applaudissements et silences gênants.",
+      "sounds": [
+        {
+          "name": "Roulement de tambour",
+          "query": "drum roll"
+        },
+        {
+          "name": "Suspense",
+          "query": "dun dun dun"
+        },
+        {
+          "name": "Applaudissements",
+          "query": "applause"
+        },
+        {
+          "name": "Criquets",
+          "query": "crickets"
+        },
+        {
+          "name": "Ba dum tss",
+          "query": "rimshot"
+        },
+        {
+          "name": "Illuminati",
+          "query": "illuminati"
+        }
+      ],
+      "name_en": "Mood",
+      "desc_en": "Suspense, applause and awkward silences."
+    }
+  ]
+}

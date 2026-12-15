@@ -1,0 +1,58 @@
+name: 🐞 Bug report
+description: Something in SONIQ doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. First, check that you have the [latest release](https://github.com/qrn-systems/SONIQ/releases/latest) and have a look at the [FAQ](https://github.com/qrn-systems/SONIQ#faq). English or French is fine.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Voice studio
+        2. Pick the Robot preset
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SONIQ version
+      description: Shown in the About window (ⓘ icon, top right).
+      placeholder: "4.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: audio
+    attributes:
+      label: Audio hardware
+      description: Mic, headset, whether VB-Cable is installed, other audio software (Voicemeeter, Wave Link…).
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log
+      description: Settings → Audio quality → "Open error log". Drag `soniq.log` here, or paste the end of the file.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional, drag your images here.

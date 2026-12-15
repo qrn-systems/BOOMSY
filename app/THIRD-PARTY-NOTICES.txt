@@ -1,0 +1,20 @@
+SONIQ - Logiciels tiers / Third-party software
+
+RNNoise (suppression de bruit / noise suppression)
+  Copyright (c) 2017, Mozilla
+  Copyright (c) 2007-2017, Jean-Marc Valin
+  Copyright (c) 2005-2017, Xiph.Org Foundation
+  Copyright (c) 2003-2004, Mark Borgerding
+  Licence BSD 3 clauses : la redistribution sous forme binaire est autorisée à condition de reproduire
+  cet avis de copyright, la liste des conditions et l'avertissement de non-garantie.
+  Binaire fourni par le projet pyrnnoise 0.4.6, récupéré par get_rnnoise.py (licence Apache 2.0, voir RNNOISE-LICENSE.txt).
+
+Police Manrope / Manrope font
+  Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+  SIL Open Font License 1.1, voir fonts/OFL-Manrope.txt.
+
+Pedalboard (Spotify) - GNU GPL v3
+Qt / PySide6 - GNU LGPL v3
+PortAudio - MIT
+libsndfile - GNU LGPL v2.1
+NumPy - BSD ; Requests - Apache 2.0 ; keyboard - MIT ; qrcode - BSD ; Python - PSF

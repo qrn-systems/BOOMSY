@@ -1,0 +1,59 @@
+# SONIQ privacy policy
+
+*Last updated: December 14, 2026* · [Version française plus bas](#politique-de-confidentialité-de-soniq)
+
+SONIQ is a desktop app made by QRN Systems. It has no account, no analytics and no advertising. **We do not collect, store or sell any personal data.**
+
+## What stays on your computer
+Your sounds, your board, your voice settings, your statistics and the app's log files are stored only on your PC, in `%APPDATA%\SONIQ`. Your microphone and the sound you capture from your PC are processed live on your computer and are never sent anywhere.
+
+## When SONIQ connects to the Internet
+SONIQ only connects to these services, and only for these reasons:
+- **GitHub** (github.com, api.github.com, raw.githubusercontent.com): to check for updates, download an update you accepted, and download sound packs.
+- **MyInstants** (myinstants.com): to search and download sounds when you use Explore.
+- **VB-Audio** (vb-audio.com): only if you choose to install VB-Cable from SONIQ.
+
+These services receive the usual technical information of any web request (such as your IP address) under their own privacy policies. SONIQ sends them nothing else about you.
+
+## Discord
+If "Show SONIQ in my Discord status" is turned on, SONIQ talks to the Discord app running on your own PC so that your profile shows "Playing SONIQ". No sound names, no audio and no personal data are shared. You can turn it off in Settings → General.
+
+## Remote control
+The phone remote and the OBS overlay work only on your local network, protected by a private code. Nothing goes through our servers: we don't have any.
+
+## Uninstalling
+When you uninstall SONIQ, you can choose to delete all your sounds, your board and your settings.
+
+## Contact
+Questions: open an issue at https://github.com/qrn-systems/SONIQ/issues.
+
+---
+
+# Politique de confidentialité de SONIQ
+
+*Dernière mise à jour : 14 décembre 2026*
+
+SONIQ est une application de bureau créée par QRN Systems. Elle n'a ni compte, ni statistiques d'usage, ni publicité. **Nous ne collectons, ne stockons et ne vendons aucune donnée personnelle.**
+
+## Ce qui reste sur ton ordinateur
+Tes sons, ton board, tes réglages de voix, tes statistiques et les journaux de l'app sont enregistrés uniquement sur ton PC, dans `%APPDATA%\SONIQ`. Ton micro et le son que tu captures sur ton PC sont traités en direct sur ton ordinateur et ne sont jamais envoyés ailleurs.
+
+## Quand SONIQ se connecte à Internet
+SONIQ se connecte seulement à ces services, et seulement pour ces raisons :
+- **GitHub** (github.com, api.github.com, raw.githubusercontent.com) : vérifier les mises à jour, télécharger une mise à jour que tu as acceptée, et télécharger des packs de sons.
+- **MyInstants** (myinstants.com) : chercher et télécharger des sons quand tu utilises Explorer.
+- **VB-Audio** (vb-audio.com) : seulement si tu choisis d'installer VB-Cable depuis SONIQ.
+
+Ces services reçoivent les informations techniques habituelles de toute requête web (comme ton adresse IP), selon leurs propres politiques de confidentialité. SONIQ ne leur envoie rien d'autre sur toi.
+
+## Discord
+Si « Afficher SONIQ dans mon statut Discord » est activé, SONIQ parle à l'application Discord ouverte sur ton PC pour afficher « Joue à SONIQ » sur ton profil. Aucun nom de son, aucun audio et aucune donnée personnelle ne sont partagés. Tu peux le couper dans Réglages → Général.
+
+## Télécommande
+La télécommande téléphone et l'overlay OBS marchent uniquement sur ton réseau local, protégés par un code privé. Rien ne passe par nos serveurs : nous n'en avons pas.
+
+## Désinstallation
+Quand tu désinstalles SONIQ, tu peux choisir de supprimer tous tes sons, ton board et tes réglages.
+
+## Contact
+Une question : ouvre un ticket sur https://github.com/qrn-systems/SONIQ/issues.

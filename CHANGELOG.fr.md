@@ -1,0 +1,60 @@
+# Journal des versions de SONIQ (français)
+
+Version française de CHANGELOG.md. Chaque section « ## SONIQ x.y.z » est ajoutée à la Release GitHub
+avec la version anglaise : SONIQ affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
+
+## SONIQ 4.4.0
+
+### Nouveau
+- **Sauvegarde complète** : Réglages → Général → Sauvegarde et transfert (ou menu ⋯ du board). Un seul fichier `.soniqbackup` avec tous tes sons, ton board, tes dossiers, presets, combos, raccourcis et réglages. Pour changer de PC ou tout retrouver après une réinstallation de Windows : **Restaurer une sauvegarde**, ou double-clic sur le fichier. Rien n'est supprimé pendant la restauration.
+- **Extension navigateur SONIQ Clip** (Chrome, Edge, Brave, Opera) : active le rewind sur un onglet YouTube, TikTok ou Twitch, puis clique sur Garder (Alt+Maj+S) juste après le moment drôle. Seul le son de l'onglet est capté, jamais tes voix Discord. Le son arrive tout seul dans le dossier Captures et s'ouvre dans l'éditeur. Aussi : Enregistrer / Arrêter et envoyer, et clic droit → Ajouter à SONIQ sur les liens audio. À installer depuis Réglages → Télécommande et OBS → Extension navigateur. Elle suit ton thème de couleurs.
+
+### Interface plus fluide et plus cohérente
+- **Transitions** : fondu enchaîné entre les pages, les sections des Réglages, les dossiers du board, la grille et la liste, et les modes Simple / Avancé du studio.
+- Le **soulignement de l'onglet actif glisse** d'un onglet à l'autre ; les sélecteurs (Grille / Liste, Simple / Avancé…) font glisser leur sélection.
+- **Survols en douceur** sur les onglets, les boutons de fenêtre, les dossiers, les catégories et les presets.
+- Les **effets du studio se déplient** en douceur au lieu d'apparaître d'un coup ; les fenêtres, la palette Ctrl+K et le mini-lecteur s'ouvrent en fondu ; la notification glisse en place.
+- Correction : une notification effacée restait invisible devant les sons en bas à droite et **bloquait les clics**.
+- Correction : le **contour de la fenêtre** fait maintenant tout le tour (il était caché derrière la barre de titre et la barre de lecture).
+- Correction : la bordure des **effets actifs** suit la couleur du thème choisi (elle restait bleue).
+- Hauteurs alignées : champ de recherche du board, recherche de l'Explorer, sélecteur Simple / Avancé et champs de texte ont la même hauteur que les boutons voisins ; même largeur de colonne à gauche dans le board, le studio et les Réglages.
+
+### Setup et désinstallation plus soignés
+- Le setup **tutoie** comme l'app, avec des phrases plus courtes : plus aucun « Cliquez sur… » ou « Veuillez patienter… » de Windows.
+- Quand SONIQ est déjà installé, le setup l'annonce : **« Mise à jour de SONIQ »** (ou « Réinstaller SONIQ » pour la même version), et rappelle que tes sons, ton board et tes réglages sont gardés.
+- Le message de fin n'est plus coupé quand VB-Cable manque.
+- Setup en anglais : l'image de côté dit **« Soundboard • Voice studio »** au lieu du texte français.
+- Désinstallation : l'accueil dit ce qui est gardé, la case « Supprimer aussi mes sons… » ne peut plus recouvrir le texte, et la dernière page dit clairement si tes sons sont **toujours là** ou **supprimés**.
+- La désinstallation retire aussi les fichiers temporaires de SONIQ (mises à jour téléchargées, voix lues, installateur VB-Cable) et son journal.
+- Dans Paramètres → Applications, SONIQ a maintenant ses liens d'aide et de mises à jour.
+
+## SONIQ 4.3.0
+
+### Nouveau setup
+- **Setup sombre** aux couleurs de SONIQ, du premier au dernier écran, avec les mêmes boutons et cases arrondis que l'app.
+- **Choix de la langue** au lancement du setup (anglais ou français) : tout le setup, la désinstallation et SONIQ suivent ton choix.
+- SONIQ **se ferme proprement** pendant une mise à jour ou une désinstallation : aucun réglage n'est perdu.
+
+### Désinstallation
+- Même look sombre, et une case claire **« Supprimer aussi mes sons, mon board et mes réglages »** au lieu d'une fenêtre Windows.
+- Un lien **« Dis-nous pourquoi tu pars »** sur la dernière page.
+
+### App
+- **Capturer le son du PC** : enregistre ce que tu entends sur ton PC (une vidéo YouTube, un jeu, un pote sur Discord) et garde-le comme un son. Dans Enregistrer → Son du PC, ou Importer → Capturer le son du PC.
+- **Statut Discord** : tes amis voient « Joue à SONIQ » sur ton profil Discord, avec un bouton pour le télécharger. Aucun nom de son n'est affiché, et tu peux le couper dans Réglages.
+- **Copier pour Discord** : clic droit sur un son → Copier pour Discord, puis Ctrl+V dans n'importe quel salon Discord pour l'envoyer en fichier.
+- **Manettes et MIDI** : joue tes sons avec une manette Xbox ou PlayStation, ou un pad MIDI USB. Clic droit sur un son → Associer à une manette ou un pad MIDI.
+- **Mon bilan SONIQ** : une image prête à partager avec ton top 3, ton total de sons joués et ton dossier préféré (Importer → Mon bilan SONIQ).
+- **Éditeur de son complet** :
+  - **Hauteur** de −12 à +12 demi-tons, sans changer la vitesse.
+  - **Volume** et **Normaliser** en un clic, avec la forme d'onde qui grandit en direct.
+  - **Effets de son** : écho, réverbération, cathédrale, téléphone, vieille radio, bass boost, et un earrape plafonné.
+  - **Répéter** le son 2, 3 ou 4 fois, ou le faire **bégayer** (stutter).
+  - **Annuler / Rétablir** (Ctrl+Z / Ctrl+Y) et **zoom** sur la forme d'onde à la molette (double-clic pour tout voir).
+  - **Nouveau son** : garde ta version comme une variante, sans toucher à l'original.
+  - Chaque réglage s'entend **en direct** sur le son qui joue.
+- **Télécharger en MP3** depuis l'éditeur de son : enregistre le son exactement comme tu l'as édité (découpe, fondus, vitesse, effet) sur ton ordinateur.
+- **Explorer** : une pastille de couleur à côté de chaque son, comme dans Mon board, et le panneau **Packs** se déroule au clic.
+- **Studio voix** : la liste des presets se replie, et elle ne bouge plus quand tu règles un effet. Dans l'égaliseur, la molette vers le haut élargit la courbe.
+- **Mon board** : changer de dossier remonte en haut de la liste.
+- Textes plus clairs dans Explorer et sur l'écran de démarrage (les crédits restent dans À propos).

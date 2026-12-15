@@ -1,0 +1,21 @@
+name: 💡 Feature request
+description: Suggest a new feature or an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: What you'd like SONIQ to let you do, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How you picture it
+      description: What it could look like in the app.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
+      description: Examples from other software, screenshots, mockups…

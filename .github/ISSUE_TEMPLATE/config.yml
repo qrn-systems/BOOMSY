@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/qrn-systems/SONIQ/security/advisories/new
+    about: Vulnerabilities are reported privately, never in a public issue.
+  - name: Setting up Discord with SONIQ
+    url: https://github.com/qrn-systems/SONIQ#discord-setup
+    about: Discord and VB-Cable settings, plus answers to common questions.
