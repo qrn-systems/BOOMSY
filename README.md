@@ -7,18 +7,17 @@
 
 <p align="center"><b>Real-time soundboard and voice studio for Discord</b><br>by <b>QRN Systems</b></p>
 
-> **SONIQ is now Boomsy.** Same app, new name and new logo. If you use SONIQ, just accept the next update: your sounds, board and settings come along, and your `.soniq` files still open. [More in the changelog](CHANGELOG.md).
+> 🚀 **Boomsy is coming soon.** The first public version is in final testing. Click **Watch → Custom → Releases** (or ⭐ **Star**) at the top of this page to be notified the day it comes out.
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=release&color=a3d63a"></a>
-  <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?label=downloads&color=a3d63a"></a>
+  <img alt="Status: coming soon" src="https://img.shields.io/badge/status-coming%20soon-a3d63a">
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
   <a href="LICENSE"><img alt="Freeware" src="https://img.shields.io/badge/license-freeware-a3d63a"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇ Download Boomsy for Windows</b></a>
-  &nbsp;·&nbsp; <a href="#installation">Installation</a>
+  <a href="https://github.com/qrn-systems/Boomsy/subscription"><b>🔔 Get notified at launch</b></a>
+  &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Report a bug</a>
 </p>
@@ -52,7 +51,7 @@
 - **Boomsy Clip browser extension**: rewind the last 30 seconds of a YouTube, TikTok or Twitch tab and send them straight to your board ([details](docs/EXTENSION.md))
 - **Copy for Discord**: paste a sound straight into any Discord channel with Ctrl+V
 - **Global hotkeys** that work in-game, **keyboard navigation** in the board, **undo** after deleting a sound
-- **Board sharing**: export a `.boomsy` file, your friends open it with a double-click (boards and backups made with SONIQ, `.soniq` and `.soniqbackup`, still open)
+- **Board sharing**: export a `.boomsy` file, your friends open it with a double-click
 - **Record your voice** (the waveform draws as you speak), **text-to-speech** with effects
 
 **🎙️ Real-time voice studio**
@@ -118,6 +117,8 @@
 </table>
 
 ## Installation
+
+> Boomsy is not out yet. As soon as it launches, the installer will be in the **[Releases](https://github.com/qrn-systems/Boomsy/releases)** of this page. Watch the repository (**Watch → Custom → Releases**) to get an email that day.
 
 1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it.
 2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.

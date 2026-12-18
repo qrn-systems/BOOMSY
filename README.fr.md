@@ -7,18 +7,17 @@
 
 <p align="center"><b>Soundboard et studio voix en temps réel pour Discord</b><br>par <b>QRN Systems</b></p>
 
-> **SONIQ s'appelle maintenant Boomsy.** Même app, nouveau nom et nouveau logo. Si tu utilises SONIQ, accepte simplement la prochaine mise à jour : tes sons, ton board et tes réglages suivent, et tes fichiers `.soniq` s'ouvrent toujours. [Plus de détails dans le journal des versions](CHANGELOG.fr.md).
+> 🚀 **Boomsy arrive bientôt.** La première version publique est en derniers tests. Clique sur **Watch → Custom → Releases** (ou ⭐ **Star**) en haut de cette page pour être prévenu le jour de sa sortie.
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=version&color=a3d63a"></a>
-  <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Téléchargements" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?label=t%C3%A9l%C3%A9chargements&color=a3d63a"></a>
+  <img alt="Statut : bientôt disponible" src="https://img.shields.io/badge/statut-bient%C3%B4t%20disponible-a3d63a">
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="Gratuit" src="https://img.shields.io/badge/licence-gratuit-1e90ff"></a>
+  <a href="LICENSE"><img alt="Gratuit" src="https://img.shields.io/badge/licence-gratuit-a3d63a"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇ Télécharger Boomsy pour Windows</b></a>
-  &nbsp;·&nbsp; <a href="#installation">Installation</a>
+  <a href="https://github.com/qrn-systems/Boomsy/subscription"><b>🔔 Être prévenu de la sortie</b></a>
+  &nbsp;·&nbsp; <a href="#fonctionnalités">Fonctionnalités</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.fr.md">Nouveautés</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Signaler un bug</a>
 </p>
@@ -52,7 +51,7 @@
 - **Extension navigateur Boomsy Clip** : rewind des 30 dernières secondes d'un onglet YouTube, TikTok ou Twitch, envoyé direct dans ton board ([détails](docs/EXTENSION.md))
 - **Copier pour Discord** : colle un son dans n'importe quel salon Discord avec Ctrl+V
 - **Raccourcis clavier globaux** même en jeu, **navigation au clavier** dans le board, **annuler** après une suppression
-- **Partage de boards** : exporte un fichier `.boomsy`, tes potes l'ouvrent d'un double-clic (les boards et sauvegardes faits avec SONIQ, `.soniq` et `.soniqbackup`, s'ouvrent toujours)
+- **Partage de boards** : exporte un fichier `.boomsy`, tes potes l'ouvrent d'un double-clic
 - **Enregistre ta voix** (la forme d'onde se dessine pendant que tu parles), **texte → voix** avec effets
 
 **🎙️ Studio voix en temps réel**
@@ -118,6 +117,8 @@
 </table>
 
 ## Installation
+
+> Boomsy n'est pas encore sorti. Dès son lancement, l'installateur sera dans les **[Releases](https://github.com/qrn-systems/Boomsy/releases)** de cette page. Suis le dépôt (**Watch → Custom → Releases**) pour recevoir un e-mail ce jour-là.
 
 1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)** et lance-le.
 2. Au premier lancement, Boomsy te propose d'installer **VB-Cable** (gratuit) automatiquement, puis de redémarrer le PC.

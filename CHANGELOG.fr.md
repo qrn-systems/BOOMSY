@@ -1,32 +1,25 @@
 # Journal des versions de Boomsy (français)
 
-Boomsy s'appelait **SONIQ** jusqu'à la version 4.4.0 : les anciennes sections ci-dessous gardent ce nom.
-
 Version française de CHANGELOG.md. Chaque section « ## Boomsy x.y.z » est ajoutée à la Release GitHub
 avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
 
 ## Boomsy 4.5.0
 
-### Nouveau nom : SONIQ devient Boomsy
-- **SONIQ s'appelle maintenant Boomsy**, avec un nouveau logo et une nouvelle icône. Même app, mêmes fonctions, rien à refaire.
+### Nouveau look
+- **Nouveau logo et nouvelle icône** pour Boomsy.
 - **Écran de chargement animé** : une ligne s'étire depuis le centre, Boomsy sort de la ligne vers le haut et le slogan glisse dessous.
-- **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est toujours dans Réglages → Général → Couleur du thème. Boomsy Clip, la télécommande sur téléphone et l'overlay OBS l'utilisent aussi.
-- La page GitHub est maintenant **github.com/qrn-systems/Boomsy**. L'ancienne adresse SONIQ y redirige, et les mises à jour continuent de fonctionner.
-- **Mise à jour automatique depuis SONIQ** : SONIQ propose cette version comme n'importe quelle mise à jour. L'installateur remplace SONIQ par Boomsy (raccourcis, menu Démarrer, lancement avec Windows s'il était activé).
-- **Tes sons et réglages suivent tout seuls** : au premier lancement, Boomsy reprend tout le dossier de SONIQ (board, dossiers, préréglages, raccourcis, réglages).
-- **Les boards partagés passent en `.boomsy`** et les sauvegardes complètes en `.boomsybackup`. Tes anciens fichiers `.soniq` et `.soniqbackup` s'ouvrent toujours d'un double-clic.
-- L'extension pour navigateur s'appelle maintenant **Boomsy Clip**. Si tu l'avais installée, son dossier a changé : dans Boomsy, **Réglages → Extension navigateur → Installer l'extension**, puis dans `chrome://extensions` retire l'ancienne SONIQ Clip et charge le nouveau dossier.
+- **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est dans Réglages → Général → Couleur du thème. Boomsy Clip, la télécommande sur téléphone et l'overlay OBS l'utilisent aussi.
 
 ### Changements
 - **Nouveau moteur pour les effets** : les effets de voix, les effets de l'éditeur et l'import des sons passent par le code audio de Boomsy. Le rendu est le même qu'avant ; les MP3 importés ne commencent plus par un petit silence.
 - **Nouvelle licence** : Boomsy reste gratuit, mais son code n'est plus open source. Voir le contrat de licence affiché à l'installation.
 - **Sécurité** : vérification des mises à jour renforcée, jetons de connexion exclus des sauvegardes et autres améliorations de sécurité. Mets Boomsy à jour.
 
-## SONIQ 4.4.0
+## Boomsy 4.4.0
 
 ### Nouveau
-- **Sauvegarde complète** : Réglages → Général → Sauvegarde et transfert (ou menu ⋯ du board). Un seul fichier `.soniqbackup` avec tous tes sons, ton board, tes dossiers, presets, combos, raccourcis et réglages. Pour changer de PC ou tout retrouver après une réinstallation de Windows : **Restaurer une sauvegarde**, ou double-clic sur le fichier. Rien n'est supprimé pendant la restauration.
-- **Extension navigateur SONIQ Clip** (Chrome, Edge, Brave, Opera) : active le rewind sur un onglet YouTube, TikTok ou Twitch, puis clique sur Garder (Alt+Maj+S) juste après le moment drôle. Seul le son de l'onglet est capté, jamais tes voix Discord. Le son arrive tout seul dans le dossier Captures et s'ouvre dans l'éditeur. Aussi : Enregistrer / Arrêter et envoyer, et clic droit → Ajouter à SONIQ sur les liens audio. À installer depuis Réglages → Télécommande et OBS → Extension navigateur. Elle suit ton thème de couleurs.
+- **Sauvegarde complète** : Réglages → Général → Sauvegarde et transfert (ou menu ⋯ du board). Un seul fichier `.boomsybackup` avec tous tes sons, ton board, tes dossiers, presets, combos, raccourcis et réglages. Pour changer de PC ou tout retrouver après une réinstallation de Windows : **Restaurer une sauvegarde**, ou double-clic sur le fichier. Rien n'est supprimé pendant la restauration.
+- **Extension navigateur Boomsy Clip** (Chrome, Edge, Brave, Opera) : active le rewind sur un onglet YouTube, TikTok ou Twitch, puis clique sur Garder (Alt+Maj+S) juste après le moment drôle. Seul le son de l'onglet est capté, jamais tes voix Discord. Le son arrive tout seul dans le dossier Captures et s'ouvre dans l'éditeur. Aussi : Enregistrer / Arrêter et envoyer, et clic droit → Ajouter à Boomsy sur les liens audio. À installer depuis Réglages → Télécommande et OBS → Extension navigateur. Elle suit ton thème de couleurs.
 
 ### Interface plus fluide et plus cohérente
 - **Transitions** : fondu enchaîné entre les pages, les sections des Réglages, les dossiers du board, la grille et la liste, et les modes Simple / Avancé du studio.
@@ -40,19 +33,19 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ### Setup et désinstallation plus soignés
 - Le setup **tutoie** comme l'app, avec des phrases plus courtes : plus aucun « Cliquez sur… » ou « Veuillez patienter… » de Windows.
-- Quand SONIQ est déjà installé, le setup l'annonce : **« Mise à jour de SONIQ »** (ou « Réinstaller SONIQ » pour la même version), et rappelle que tes sons, ton board et tes réglages sont gardés.
+- Quand Boomsy est déjà installé, le setup l'annonce : **« Mise à jour de Boomsy »** (ou « Réinstaller Boomsy » pour la même version), et rappelle que tes sons, ton board et tes réglages sont gardés.
 - Le message de fin n'est plus coupé quand VB-Cable manque.
 - Setup en anglais : l'image de côté dit **« Soundboard • Voice studio »** au lieu du texte français.
 - Désinstallation : l'accueil dit ce qui est gardé, la case « Supprimer aussi mes sons… » ne peut plus recouvrir le texte, et la dernière page dit clairement si tes sons sont **toujours là** ou **supprimés**.
-- La désinstallation retire aussi les fichiers temporaires de SONIQ (mises à jour téléchargées, voix lues, installateur VB-Cable) et son journal.
-- Dans Paramètres → Applications, SONIQ a maintenant ses liens d'aide et de mises à jour.
+- La désinstallation retire aussi les fichiers temporaires de Boomsy (mises à jour téléchargées, voix lues, installateur VB-Cable) et son journal.
+- Dans Paramètres → Applications, Boomsy a maintenant ses liens d'aide et de mises à jour.
 
-## SONIQ 4.3.0
+## Boomsy 4.3.0
 
 ### Nouveau setup
-- **Setup sombre** aux couleurs de SONIQ, du premier au dernier écran, avec les mêmes boutons et cases arrondis que l'app.
-- **Choix de la langue** au lancement du setup (anglais ou français) : tout le setup, la désinstallation et SONIQ suivent ton choix.
-- SONIQ **se ferme proprement** pendant une mise à jour ou une désinstallation : aucun réglage n'est perdu.
+- **Setup sombre** aux couleurs de Boomsy, du premier au dernier écran, avec les mêmes boutons et cases arrondis que l'app.
+- **Choix de la langue** au lancement du setup (anglais ou français) : tout le setup, la désinstallation et Boomsy suivent ton choix.
+- Boomsy **se ferme proprement** pendant une mise à jour ou une désinstallation : aucun réglage n'est perdu.
 
 ### Désinstallation
 - Même look sombre, et une case claire **« Supprimer aussi mes sons, mon board et mes réglages »** au lieu d'une fenêtre Windows.
@@ -60,10 +53,10 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ### App
 - **Capturer le son du PC** : enregistre ce que tu entends sur ton PC (une vidéo YouTube, un jeu, un pote sur Discord) et garde-le comme un son. Dans Enregistrer → Son du PC, ou Importer → Capturer le son du PC.
-- **Statut Discord** : tes amis voient « Joue à SONIQ » sur ton profil Discord, avec un bouton pour le télécharger. Aucun nom de son n'est affiché, et tu peux le couper dans Réglages.
+- **Statut Discord** : tes amis voient « Joue à Boomsy » sur ton profil Discord, avec un bouton pour le télécharger. Aucun nom de son n'est affiché, et tu peux le couper dans Réglages.
 - **Copier pour Discord** : clic droit sur un son → Copier pour Discord, puis Ctrl+V dans n'importe quel salon Discord pour l'envoyer en fichier.
 - **Manettes et MIDI** : joue tes sons avec une manette Xbox ou PlayStation, ou un pad MIDI USB. Clic droit sur un son → Associer à une manette ou un pad MIDI.
-- **Mon bilan SONIQ** : une image prête à partager avec ton top 3, ton total de sons joués et ton dossier préféré (Importer → Mon bilan SONIQ).
+- **Mon bilan Boomsy** : une image prête à partager avec ton top 3, ton total de sons joués et ton dossier préféré (Importer → Mon bilan Boomsy).
 - **Éditeur de son complet** :
   - **Hauteur** de −12 à +12 demi-tons, sans changer la vitesse.
   - **Volume** et **Normaliser** en un clic, avec la forme d'onde qui grandit en direct.
