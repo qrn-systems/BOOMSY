@@ -6,3 +6,6 @@ contact_links:
   - name: Setting up Discord with Boomsy
     url: https://github.com/qrn-systems/Boomsy#discord-setup
     about: Discord and VB-Cable settings, plus answers to common questions.
+  - name: Boomsy Community on Fluxer (EN / FR)
+    url: https://fluxer.gg/3VUMqnJb
+    about: Questions, help and discussion with the community. Bugs and feature ideas go in an issue below.

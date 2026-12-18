@@ -20,6 +20,7 @@
   &nbsp;·&nbsp; <a href="#fonctionnalités">Fonctionnalités</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.fr.md">Nouveautés</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Signaler un bug</a>
+  &nbsp;·&nbsp; <a href="https://fluxer.gg/3VUMqnJb">💬 Communauté</a>
 </p>
 
 <p align="center">
@@ -35,6 +36,7 @@
 - [Installation](#installation)
 - [Configurer Discord](#configurer-discord)
 - [Questions fréquentes](#questions-fréquentes)
+- [Communauté](#communauté)
 - [Contribuer](#contribuer)
 - [Licence](#licence)
 
@@ -184,6 +186,13 @@ Ton téléphone doit être sur le **même Wi-Fi** que le PC (pas en 4G/5G, pas s
 
 [Ouvre un ticket](https://github.com/qrn-systems/Boomsy/issues/new/choose) et joins le fichier `boomsy.log` (Réglages → Qualité audio → **Ouvrir le journal d'erreurs**).
 </details>
+
+## Communauté
+
+Rejoins **Boomsy Community** sur Fluxer pour suivre les annonces et l'avancée du développement, trouver de l'aide, partager tes sons et tes tableaux, et participer à la bêta : **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
+Le serveur a une partie française et une partie anglaise : choisis ta langue en arrivant.
+
+Les bugs et les idées de fonctionnalités se signalent toujours dans les [tickets GitHub](https://github.com/qrn-systems/Boomsy/issues/new/choose), pour que rien ne se perde.
 
 ## Contribuer
 
