@@ -1,6 +1,8 @@
 # Boomsy privacy policy
 
-*Last updated: December 14, 2026* · [Version française plus bas](#politique-de-confidentialité-de-boomsy)
+*Last updated: December 19, 2026* · [Version française plus bas](#politique-de-confidentialité-de-boomsy)
+
+> **In short: Boomsy collects no data, and never sends your audio (microphone, voice, sounds) anywhere. Everything stays on your PC.**
 
 Boomsy is a desktop app made by QRN Systems. It has no account, no analytics and no advertising. **We do not collect, store or sell any personal data.**
 
@@ -31,7 +33,9 @@ Questions: open an issue at https://github.com/qrn-systems/Boomsy/issues.
 
 # Politique de confidentialité de Boomsy
 
-*Dernière mise à jour : 14 décembre 2026*
+*Dernière mise à jour : 19 décembre 2026*
+
+> **En bref : Boomsy ne collecte aucune donnée et n'envoie jamais ton audio (micro, voix, sons) nulle part. Tout reste sur ton PC.**
 
 Boomsy est une application de bureau créée par QRN Systems. Elle n'a ni compte, ni statistiques d'usage, ni publicité. **Nous ne collectons, ne stockons et ne vendons aucune donnée personnelle.**
 

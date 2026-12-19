@@ -7,16 +7,18 @@
 
 <p align="center"><b>Real-time soundboard and voice studio for voice chat</b><br>by <b>QRN Systems</b></p>
 
-> 🚀 **Boomsy is coming soon.** The first public version is in final testing. Click **Watch → Custom → Releases** (or ⭐ **Star**) at the top of this page to be notified the day it comes out.
+> 🎉 **Boomsy is out!** **[Download the latest version](https://github.com/qrn-systems/Boomsy/releases/latest)**, free for Windows 10/11.
+>
+> ⚠️ This is Boomsy's first official release: you may run into a few bugs or some instability. Tell us in **[Boomsy Community on Fluxer](https://fluxer.gg/3VUMqnJb)** or **[report a bug](https://github.com/qrn-systems/Boomsy/issues/new/choose)**, it helps a lot.
 
 <p align="center">
-  <img alt="Status: coming soon" src="https://img.shields.io/badge/status-coming%20soon-a3d63a">
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=release&color=a3d63a"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
   <a href="LICENSE"><img alt="Freeware" src="https://img.shields.io/badge/license-freeware-a3d63a"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/subscription"><b>🔔 Get notified at launch</b></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇️ Download</b></a>
   &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Report a bug</a>
@@ -50,7 +52,7 @@
 - **Complete sound editor**: trim, fades, speed, **pitch**, **volume and normalize**, **effects** (echo, reverb, phone, radio, bass boost…), **repeat or stutter**, undo/redo and waveform zoom, with every change heard live
 - Save an edit as a **new sound** (variant) or **download it as MP3**
 - **Capture PC sound**: record what you hear (a video, a game, a friend) and keep it as a sound
-- **Boomsy Clip browser extension**: rewind the last 30 seconds of a YouTube, TikTok or Twitch tab and send them straight to your board ([details](docs/EXTENSION.md))
+- **Boomsy Clip browser extension** *(coming soon)*: rewind the last 30 seconds of a YouTube, TikTok or Twitch tab and send them straight to your board ([details](docs/EXTENSION.md))
 - **Copy for Discord**: paste a sound straight into any Discord channel with Ctrl+V
 - **Global hotkeys** that work in-game, **keyboard navigation** in the board, **undo** after deleting a sound
 - **Board sharing**: export a `.boomsy` file, your friends open it with a double-click
@@ -114,15 +116,13 @@
     <td colspan="2"><img src="docs/images/extension-popup-en.png" alt="Boomsy Clip browser extension: turn on rewind, keep the last seconds, record"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><sub>Boomsy Clip browser extension: rewind and record a YouTube, TikTok or Twitch tab</sub></td>
+    <td colspan="2" align="center"><sub>Boomsy Clip browser extension (coming soon): rewind and record a YouTube, TikTok or Twitch tab</sub></td>
   </tr>
 </table>
 
 ## Installation
 
-> Boomsy is not out yet. As soon as it launches, the installer will be in the **[Releases](https://github.com/qrn-systems/Boomsy/releases)** of this page. Watch the repository (**Watch → Custom → Releases**) to get an email that day.
-
-1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it.
+1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it. Each release gives the installer's SHA-256 and a link to its **VirusTotal** scan, under *Verify the download*.
 2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
 3. [Set up your voice chat](#voice-chat-setup) and you're good to go.
 
@@ -189,7 +189,7 @@ Your phone must be on the **same Wi-Fi** as the PC (not 4G/5G, not a guest netwo
 
 ## Community
 
-Join **Boomsy Community** on Fluxer to follow announcements and development updates, get help, share your sounds and soundboards, and take part in the beta: **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
+Join **Boomsy Community** on Fluxer to follow announcements and development updates, get help, share your sounds and soundboards, and try new versions first: **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
 The server has an English and a French side: pick your language when you arrive.
 
 Bugs and feature ideas still go in the [GitHub issues](https://github.com/qrn-systems/Boomsy/issues/new/choose), so nothing gets lost.

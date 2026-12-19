@@ -4,6 +4,8 @@
 
 # Boomsy Clip browser extension
 
+> **Coming soon.** Boomsy Clip will be available on the Chrome Web Store. In Boomsy 4.5.0 it is shown as coming soon in Settings.
+
 Boomsy Clip captures the sound of a browser **tab** (YouTube, TikTok, Twitch…) and sends it straight to your Boomsy board,
 in the **Captures** folder. Only the tab is recorded: voice chat voices, notifications and music from other apps are left out.
 
@@ -39,6 +41,8 @@ No data leaves your computer.
 <a id="français"></a>
 
 # Extension navigateur Boomsy Clip
+
+> **Bientôt disponible.** Boomsy Clip arrivera sur le Chrome Web Store. Dans Boomsy 4.5.0, elle est affichée comme bientôt disponible dans les Réglages.
 
 Boomsy Clip capte le son d'un **onglet** (YouTube, TikTok, Twitch…) et l'envoie directement dans le board de Boomsy,
 dossier **Captures**. Seul l'onglet est enregistré : les voix du chat vocal, les notifications et la musique d'autres

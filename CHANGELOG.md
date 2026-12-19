@@ -4,6 +4,8 @@ The text under each version heading goes into the GitHub Release description, fo
 
 ## Boomsy 4.5.0
 
+**First official release of Boomsy.** It's brand new, so you may run into a few bugs or some instability: tell us on the Boomsy Community server on Fluxer (https://fluxer.gg/3VUMqnJb) or report a bug on GitHub. Thank you!
+
 ### New look
 - **New logo and icon** for Boomsy: the round wave logo, now the same everywhere (app, Windows icon, tray, installer, browser extension).
 - **Animated loading screen**: a line stretches out from the center, Boomsy rises above it and the tagline slides down below it.
@@ -13,7 +15,14 @@ The text under each version heading goes into the GitHub Release description, fo
 - **Made for every voice chat**: Boomsy is no longer presented as Discord-only. The interface, setup assistant and installer now talk about your voice chat (Discord, Fluxer, TeamSpeak, Steam, games…). Settings → Voice chat replaces Set up Discord, and the top indicator now reads Voice. Copy for Discord and the Discord status stay as they are.
 - **New audio engine for effects**: the voice effects, the editor effects and sound import now run on Boomsy's own audio code. They sound the same as before; imported MP3s no longer start with a short silence.
 - **New license**: Boomsy stays free, but its code is no longer open source. See the license agreement shown during installation.
+- **Verifiable download**: each release gives the installer's SHA-256 and a link to its VirusTotal scan.
+- **Boomsy Clip browser extension: coming soon.** It will arrive on the Chrome Web Store; until then, Settings shows it as coming soon.
 - **Security**: stronger update verification, connection tokens no longer included in backups, and other security improvements. Please update.
+
+### Fixes
+- Game profiles no longer mistake Boomsy itself for a game when its window is in front.
+- The "My Boomsy recap" image is now saved as `bilan-boomsy.png` by default.
+- The guided tour now shows up as soon as you reach the interface on first launch (it used to appear only after the setup assistant).
 
 ## Boomsy 4.4.0
 

@@ -7,16 +7,18 @@
 
 <p align="center"><b>Soundboard et studio voix en temps réel pour le chat vocal</b><br>par <b>QRN Systems</b></p>
 
-> 🚀 **Boomsy arrive bientôt.** La première version publique est en derniers tests. Clique sur **Watch → Custom → Releases** (ou ⭐ **Star**) en haut de cette page pour être prévenu le jour de sa sortie.
+> 🎉 **Boomsy est sorti !** **[Télécharge la dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)**, gratuite pour Windows 10/11.
+>
+> ⚠️ C'est la première version officielle de Boomsy : tu peux rencontrer quelques bugs ou un peu d'instabilité. Dis-le-nous sur **[Boomsy Community sur Fluxer](https://fluxer.gg/3VUMqnJb)** ou **[signale un bug](https://github.com/qrn-systems/Boomsy/issues/new/choose)**, ça nous aide beaucoup.
 
 <p align="center">
-  <img alt="Statut : bientôt disponible" src="https://img.shields.io/badge/statut-bient%C3%B4t%20disponible-a3d63a">
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=version&color=a3d63a"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
   <a href="LICENSE"><img alt="Gratuit" src="https://img.shields.io/badge/licence-gratuit-a3d63a"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/subscription"><b>🔔 Être prévenu de la sortie</b></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇️ Télécharger</b></a>
   &nbsp;·&nbsp; <a href="#fonctionnalités">Fonctionnalités</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.fr.md">Nouveautés</a>
   &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Signaler un bug</a>
@@ -50,7 +52,7 @@
 - **Éditeur de son complet** : découpe, fondus, vitesse, **hauteur**, **volume et normalisation**, **effets** (écho, réverb, téléphone, radio, basses…), **répétition ou bégaiement**, annuler/rétablir et zoom sur la forme d'onde, avec chaque réglage entendu en direct
 - Garde une modification comme **nouveau son** (variante) ou **télécharge-la en MP3**
 - **Capture du son du PC** : enregistre ce que tu entends (une vidéo, un jeu, un pote) et garde-le comme son
-- **Extension navigateur Boomsy Clip** : rewind des 30 dernières secondes d'un onglet YouTube, TikTok ou Twitch, envoyé direct dans ton board ([détails](docs/EXTENSION.md))
+- **Extension navigateur Boomsy Clip** *(bientôt disponible)* : rewind des 30 dernières secondes d'un onglet YouTube, TikTok ou Twitch, envoyé direct dans ton board ([détails](docs/EXTENSION.md))
 - **Copier pour Discord** : colle un son dans n'importe quel salon Discord avec Ctrl+V
 - **Raccourcis clavier globaux** même en jeu, **navigation au clavier** dans le board, **annuler** après une suppression
 - **Partage de boards** : exporte un fichier `.boomsy`, tes potes l'ouvrent d'un double-clic
@@ -114,15 +116,13 @@
     <td colspan="2"><img src="docs/images/extension-popup-fr.png" alt="Extension Boomsy Clip : activer le rewind, garder les dernières secondes, enregistrer"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><sub>Extension navigateur Boomsy Clip : rewind et enregistrement d'un onglet YouTube, TikTok ou Twitch</sub></td>
+    <td colspan="2" align="center"><sub>Extension navigateur Boomsy Clip (bientôt disponible) : rewind et enregistrement d'un onglet YouTube, TikTok ou Twitch</sub></td>
   </tr>
 </table>
 
 ## Installation
 
-> Boomsy n'est pas encore sorti. Dès son lancement, l'installateur sera dans les **[Releases](https://github.com/qrn-systems/Boomsy/releases)** de cette page. Suis le dépôt (**Watch → Custom → Releases**) pour recevoir un e-mail ce jour-là.
-
-1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)** et lance-le.
+1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)** et lance-le. Chaque version donne l'empreinte SHA-256 de l'installateur et un lien vers son analyse **VirusTotal**, dans *Vérifier le téléchargement*.
 2. Au premier lancement, Boomsy te propose d'installer **VB-Cable** (gratuit) automatiquement, puis de redémarrer le PC.
 3. [Configure ton chat vocal](#configurer-le-chat-vocal), et c'est parti.
 
@@ -189,7 +189,7 @@ Ton téléphone doit être sur le **même Wi-Fi** que le PC (pas en 4G/5G, pas s
 
 ## Communauté
 
-Rejoins **Boomsy Community** sur Fluxer pour suivre les annonces et l'avancée du développement, trouver de l'aide, partager tes sons et tes tableaux, et participer à la bêta : **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
+Rejoins **Boomsy Community** sur Fluxer pour suivre les annonces et l'avancée du développement, trouver de l'aide, partager tes sons et tes tableaux, et essayer les nouvelles versions en premier : **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
 Le serveur a une partie française et une partie anglaise : choisis ta langue en arrivant.
 
 Les bugs et les idées de fonctionnalités se signalent toujours dans les [tickets GitHub](https://github.com/qrn-systems/Boomsy/issues/new/choose), pour que rien ne se perde.

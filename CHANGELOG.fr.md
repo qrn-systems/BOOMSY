@@ -5,6 +5,8 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ## Boomsy 4.5.0
 
+**Première version officielle de Boomsy.** Elle est toute neuve, tu peux donc rencontrer quelques bugs ou un peu d'instabilité : dis-le-nous sur le serveur Boomsy Community sur Fluxer (https://fluxer.gg/3VUMqnJb) ou signale un bug sur GitHub. Merci !
+
 ### Nouveau look
 - **Nouveau logo et nouvelle icône** pour Boomsy : le rond à la vague, désormais identique partout (application, icône Windows, zone de notification, installateur, extension du navigateur).
 - **Écran de chargement animé** : une ligne s'étire depuis le centre, Boomsy sort de la ligne vers le haut et le slogan glisse dessous.
@@ -14,7 +16,14 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 - **Pour tous les chats vocaux** : Boomsy n'est plus présenté comme réservé à Discord. L'interface, l'assistant de configuration et l'installateur parlent maintenant de ton chat vocal (Discord, Fluxer, TeamSpeak, Steam, jeux…). Réglages → Chat vocal remplace Configurer Discord, et le voyant du haut affiche Vocal. Copier pour Discord et le statut Discord ne changent pas.
 - **Nouveau moteur pour les effets** : les effets de voix, les effets de l'éditeur et l'import des sons passent par le code audio de Boomsy. Le rendu est le même qu'avant ; les MP3 importés ne commencent plus par un petit silence.
 - **Nouvelle licence** : Boomsy reste gratuit, mais son code n'est plus open source. Voir le contrat de licence affiché à l'installation.
+- **Téléchargement vérifiable** : chaque version donne l'empreinte SHA-256 de l'installateur et un lien vers son analyse VirusTotal.
+- **Extension navigateur Boomsy Clip : bientôt disponible.** Elle arrivera sur le Chrome Web Store ; en attendant, les Réglages l'affichent comme bientôt disponible.
 - **Sécurité** : vérification des mises à jour renforcée, jetons de connexion exclus des sauvegardes et autres améliorations de sécurité. Mets Boomsy à jour.
+
+### Corrections
+- Les profils de jeu ne prennent plus Boomsy lui-même pour un jeu quand sa fenêtre est au premier plan.
+- L'image « Mon bilan Boomsy » s'enregistre maintenant sous le nom `bilan-boomsy.png` par défaut.
+- La visite guidée s'affiche maintenant dès l'arrivée sur l'interface au premier lancement (avant, elle n'apparaissait qu'après l'assistant de configuration).
 
 ## Boomsy 4.4.0
 
