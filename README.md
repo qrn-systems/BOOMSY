@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/logo_S_plain.png" width="120" alt=""><br>
+  <img src="brand/logo_wave.png" width="120" alt=""><br>
   <img src="brand/wordmark.png" width="340" alt="Boomsy">
 </p>
 
