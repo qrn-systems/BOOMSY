@@ -5,7 +5,7 @@ The text under each version heading goes into the GitHub Release description, fo
 ## Boomsy 4.5.0
 
 ### New look
-- **New logo and icon** for Boomsy.
+- **New logo and icon** for Boomsy: the round wave logo, now the same everywhere (app, Windows icon, tray, installer, browser extension).
 - **Animated loading screen**: a line stretches out from the center, Boomsy rises above it and the tagline slides down below it.
 - **New default color: Boomsy green**, a soft green that matches the logo without tiring your eyes (dark text on green buttons). If you prefer blue, it is in Settings → General → Theme color. Boomsy Clip, the phone remote and the OBS overlay use it too.
 

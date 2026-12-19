@@ -6,7 +6,7 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 ## Boomsy 4.5.0
 
 ### Nouveau look
-- **Nouveau logo et nouvelle icône** pour Boomsy.
+- **Nouveau logo et nouvelle icône** pour Boomsy : le rond à la vague, désormais identique partout (application, icône Windows, zone de notification, installateur, extension du navigateur).
 - **Écran de chargement animé** : une ligne s'étire depuis le centre, Boomsy sort de la ligne vers le haut et le slogan glisse dessous.
 - **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est dans Réglages → Général → Couleur du thème. Boomsy Clip, la télécommande sur téléphone et l'overlay OBS l'utilisent aussi.
 
