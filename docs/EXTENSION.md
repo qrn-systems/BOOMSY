@@ -5,7 +5,7 @@
 # Boomsy Clip browser extension
 
 Boomsy Clip captures the sound of a browser **tab** (YouTube, TikTok, Twitch…) and sends it straight to your Boomsy board,
-in the **Captures** folder. Only the tab is recorded: Discord voices, notifications and music from other apps are left out.
+in the **Captures** folder. Only the tab is recorded: voice chat voices, notifications and music from other apps are left out.
 
 <p align="center"><img src="images/extension-popup-en.png" width="860" alt="Boomsy Clip: rewind on, rewinding, recording"></p>
 
@@ -41,7 +41,7 @@ No data leaves your computer.
 # Extension navigateur Boomsy Clip
 
 Boomsy Clip capte le son d'un **onglet** (YouTube, TikTok, Twitch…) et l'envoie directement dans le board de Boomsy,
-dossier **Captures**. Seul l'onglet est enregistré : les voix Discord, les notifications et la musique d'autres
+dossier **Captures**. Seul l'onglet est enregistré : les voix du chat vocal, les notifications et la musique d'autres
 applications n'y sont pas.
 
 <p align="center"><img src="images/extension-popup-fr.png" width="860" alt="Boomsy Clip : rewind activé, rewind en cours, enregistrement"></p>

@@ -5,7 +5,7 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
-<p align="center"><b>Soundboard et studio voix en temps réel pour Discord</b><br>par <b>QRN Systems</b></p>
+<p align="center"><b>Soundboard et studio voix en temps réel pour le chat vocal</b><br>par <b>QRN Systems</b></p>
 
 > 🚀 **Boomsy arrive bientôt.** La première version publique est en derniers tests. Clique sur **Watch → Custom → Releases** (ou ⭐ **Star**) en haut de cette page pour être prévenu le jour de sa sortie.
 
@@ -34,7 +34,7 @@
 - [Fonctionnalités](#fonctionnalités)
 - [Captures d'écran](#captures-décran)
 - [Installation](#installation)
-- [Configurer Discord](#configurer-discord)
+- [Configurer le chat vocal](#configurer-le-chat-vocal)
 - [Questions fréquentes](#questions-fréquentes)
 - [Communauté](#communauté)
 - [Contribuer](#contribuer)
@@ -124,7 +124,7 @@
 
 1. Télécharge `Boomsy-Setup-x.y.z.exe` depuis la **[dernière version](https://github.com/qrn-systems/Boomsy/releases/latest)** et lance-le.
 2. Au premier lancement, Boomsy te propose d'installer **VB-Cable** (gratuit) automatiquement, puis de redémarrer le PC.
-3. [Configure Discord](#configurer-discord), et c'est parti.
+3. [Configure ton chat vocal](#configurer-le-chat-vocal), et c'est parti.
 
 **Configuration requise :** Windows 10 ou 11, 64 bits.
 
@@ -132,13 +132,13 @@ Tout ce qui change à chaque version est dans le **[journal des modifications](C
 
 L'installateur est signé par **QRN Systems**. Une fois installé, Boomsy cherche les mises à jour au démarrage puis toutes les 6 heures. Rien n'est installé sans ton accord, et seuls les fichiers signés par QRN Systems sont acceptés.
 
-## Configurer Discord
+## Configurer le chat vocal
 
-Une seule fois (Boomsy rappelle ces étapes dans **Réglages** → **Configurer Discord**) :
+Boomsy marche avec toutes les applis et tous les jeux qui ont un chat vocal : Discord, Fluxer, TeamSpeak, Steam, Fortnite, etc. Une seule fois (Boomsy rappelle ces étapes dans **Réglages** → **Chat vocal**) :
 
 1. **Windows** → Paramètres son → Plus de paramètres son : mets **CABLE Input** (Lecture) et **CABLE Output** (Enregistrement) en **48000 Hz** (onglet Avancé).
-2. **Boomsy** → Réglages → Périphériques audio : « Sortie vers Discord » = **CABLE Input**, et choisis ton vrai micro.
-3. **Discord** → Paramètres → Voix et vidéo :
+2. **Boomsy** → Réglages → Périphériques audio : « Sortie vers le chat vocal » = **CABLE Input**, et choisis ton vrai micro.
+3. **Ton chat vocal** → réglages voix ou audio : choisis **CABLE Output (VB-Audio Virtual Cable)** comme micro (périphérique d'entrée). Par exemple, dans Discord → Paramètres → Voix et vidéo :
 
 | Réglage Discord | Valeur |
 |---|---|
@@ -154,7 +154,7 @@ Sur ton serveur, monte le **débit binaire** du salon vocal au maximum (96 kbps 
 <details>
 <summary><b>Mes amis n'entendent rien</b></summary>
 
-Vérifie que Discord utilise bien **CABLE Output** en entrée, que Boomsy envoie vers **CABLE Input** (Réglages → Sortie vers Discord) et que la suppression du bruit de Discord est sur **Aucune**. Les voyants **Discord** et **Micro** en haut de la fenêtre t'indiquent si les deux sont actifs.
+Vérifie que ton chat vocal (Discord, Fluxer, un jeu…) utilise bien **CABLE Output** comme micro, que Boomsy envoie vers **CABLE Input** (Réglages → Sortie vers le chat vocal) et que la suppression du bruit de l'appli est désactivée. Les voyants **Vocal** et **Micro** en haut de la fenêtre t'indiquent si les deux sont actifs.
 </details>
 
 <details>

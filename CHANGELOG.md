@@ -10,6 +10,7 @@ The text under each version heading goes into the GitHub Release description, fo
 - **New default color: Boomsy green**, a soft green that matches the logo without tiring your eyes (dark text on green buttons). If you prefer blue, it is in Settings → General → Theme color. Boomsy Clip, the phone remote and the OBS overlay use it too.
 
 ### Changes
+- **Made for every voice chat**: Boomsy is no longer presented as Discord-only. The interface, setup assistant and installer now talk about your voice chat (Discord, Fluxer, TeamSpeak, Steam, games…). Settings → Voice chat replaces Set up Discord, and the top indicator now reads Voice. Copy for Discord and the Discord status stay as they are.
 - **New audio engine for effects**: the voice effects, the editor effects and sound import now run on Boomsy's own audio code. They sound the same as before; imported MP3s no longer start with a short silence.
 - **New license**: Boomsy stays free, but its code is no longer open source. See the license agreement shown during installation.
 - **Security**: stronger update verification, connection tokens no longer included in backups, and other security improvements. Please update.

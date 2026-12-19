@@ -11,6 +11,7 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 - **Nouvelle couleur par défaut : le vert Boomsy**, un vert doux assorti au logo qui ne fatigue pas les yeux (texte foncé sur les boutons verts). Si tu préfères le bleu, il est dans Réglages → Général → Couleur du thème. Boomsy Clip, la télécommande sur téléphone et l'overlay OBS l'utilisent aussi.
 
 ### Changements
+- **Pour tous les chats vocaux** : Boomsy n'est plus présenté comme réservé à Discord. L'interface, l'assistant de configuration et l'installateur parlent maintenant de ton chat vocal (Discord, Fluxer, TeamSpeak, Steam, jeux…). Réglages → Chat vocal remplace Configurer Discord, et le voyant du haut affiche Vocal. Copier pour Discord et le statut Discord ne changent pas.
 - **Nouveau moteur pour les effets** : les effets de voix, les effets de l'éditeur et l'import des sons passent par le code audio de Boomsy. Le rendu est le même qu'avant ; les MP3 importés ne commencent plus par un petit silence.
 - **Nouvelle licence** : Boomsy reste gratuit, mais son code n'est plus open source. Voir le contrat de licence affiché à l'installation.
 - **Sécurité** : vérification des mises à jour renforcée, jetons de connexion exclus des sauvegardes et autres améliorations de sécurité. Mets Boomsy à jour.

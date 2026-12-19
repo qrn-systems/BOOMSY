@@ -5,7 +5,7 @@
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><b>Real-time soundboard and voice studio for Discord</b><br>by <b>QRN Systems</b></p>
+<p align="center"><b>Real-time soundboard and voice studio for voice chat</b><br>by <b>QRN Systems</b></p>
 
 > 🚀 **Boomsy is coming soon.** The first public version is in final testing. Click **Watch → Custom → Releases** (or ⭐ **Star**) at the top of this page to be notified the day it comes out.
 
@@ -34,7 +34,7 @@
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Installation](#installation)
-- [Discord setup](#discord-setup)
+- [Voice chat setup](#voice-chat-setup)
 - [FAQ](#faq)
 - [Community](#community)
 - [Contributing](#contributing)
@@ -124,7 +124,7 @@
 
 1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it.
 2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
-3. [Set up Discord](#discord-setup) and you're good to go.
+3. [Set up your voice chat](#voice-chat-setup) and you're good to go.
 
 **Requirements:** Windows 10 or 11, 64-bit.
 
@@ -132,13 +132,13 @@ See what changed in each version in the **[changelog](CHANGELOG.md)**. Boomsy's 
 
 The installer is signed by **QRN Systems**. Once installed, Boomsy checks for updates at startup and every 6 hours. Nothing is installed without your approval, and only files signed by QRN Systems are accepted.
 
-## Discord setup
+## Voice chat setup
 
-One time only (Boomsy shows these steps in **Settings** → **Set up Discord**):
+Boomsy works with any app or game that has voice chat: Discord, Fluxer, TeamSpeak, Steam, Fortnite, and more. One time only (Boomsy shows these steps in **Settings** → **Voice chat**):
 
 1. **Windows** → Sound settings → More sound settings: set **CABLE Input** (Playback) and **CABLE Output** (Recording) to **48000 Hz** (Advanced tab).
-2. **Boomsy** → Settings → Audio devices: set "Output to Discord" to **CABLE Input**, and pick your real mic.
-3. **Discord** → User Settings → Voice & Video:
+2. **Boomsy** → Settings → Audio devices: set "Output to voice chat" to **CABLE Input**, and pick your real mic.
+3. **Your voice chat** → voice or audio settings: pick **CABLE Output (VB-Audio Virtual Cable)** as the microphone (input device). For example, in Discord → User Settings → Voice & Video:
 
 | Discord setting | Value |
 |---|---|
@@ -147,14 +147,14 @@ One time only (Boomsy shows these steps in **Settings** → **Set up Discord**):
 | Echo cancellation, automatic gain control | **off** |
 | Input sensitivity | automatic off, slider fairly low (push-to-talk works too) |
 
-On your server, raise the voice channel **bitrate** to the maximum (96 kbps without boost). The default 64 kbps is too low for sounds.
+In other apps, turn off noise suppression and automatic gain the same way. On a Discord server, raise the voice channel **bitrate** to the maximum (96 kbps without boost). The default 64 kbps is too low for sounds.
 
 ## FAQ
 
 <details>
 <summary><b>My friends can't hear anything</b></summary>
 
-Check that Discord uses **CABLE Output** as its input device, that Boomsy sends to **CABLE Input** (Settings → Output to Discord), and that Discord's noise suppression is set to **None**. The **Discord** and **Mic** indicators at the top of the window show whether both are active.
+Check that your voice chat (Discord, Fluxer, a game…) uses **CABLE Output** as its microphone, that Boomsy sends to **CABLE Input** (Settings → Output to voice chat), and that the app's noise suppression is turned off. The **Voice** and **Mic** indicators at the top of the window show whether both are active.
 </details>
 
 <details>
