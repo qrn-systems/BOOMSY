@@ -50,6 +50,8 @@
   </tr>
 </table>
 
+**🌐 Extension navigateur Boomsy Clip** (Chrome, Edge, Brave, Opera) : rewind des 10 à 60 dernières secondes d'un onglet YouTube, TikTok ou Twitch, ou enregistrement, et le son arrive direct dans ton board. Seul le son de l'onglet est capté, jamais ton chat vocal. [Comment ça marche](docs/EXTENSION.md#français)
+
 > [!NOTE]
 > C'est la première version officielle de Boomsy : tu peux rencontrer quelques bugs. Dis-le-nous sur [Fluxer](https://fluxer.gg/3VUMqnJb) ou [signale un bug](https://github.com/qrn-systems/Boomsy/issues/new/choose), ça nous aide beaucoup.
 
@@ -68,7 +70,7 @@
 
 <p align="center">
   <img src="docs/images/extension-popup-fr.png" width="85%" alt="Extension Boomsy Clip : activer le rewind, garder les dernières secondes, enregistrer"><br>
-  <sub><b>Boomsy Clip</b>, l'extension navigateur (bientôt disponible) : rewind et enregistrement d'un onglet YouTube, TikTok ou Twitch</sub>
+  <sub><b>Boomsy Clip</b>, l'extension navigateur : rewind et enregistrement d'un onglet YouTube, TikTok ou Twitch</sub>
 </p>
 
 ## Installation

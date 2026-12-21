@@ -901,6 +901,4 @@ EN = {
     'Vocal (câble)': 'Voice (cable)',
     'Vocal': 'Voice',
     'Chat vocal': 'Voice chat',
-    'Bientôt disponible': 'Coming soon',
-    "Boomsy Clip captera le son d'un onglet (YouTube, TikTok, Twitch…) sans les voix du chat vocal, avec un rewind des 30 dernières secondes. Elle arrive bientôt sur le Chrome Web Store.": "Boomsy Clip will capture a tab's sound (YouTube, TikTok, Twitch…) without voice chat voices, with a rewind of the last 30 seconds. It's coming soon to the Chrome Web Store.",
 }

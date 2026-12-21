@@ -11,6 +11,11 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 - Nouveaux guides pour participer : comment contribuer (CONTRIBUTING.md) et le code de conduite, en français et en anglais.
 - Le module d'anti-bruit s'appelle maintenant **Anti-bruit intelligent**.
 
+### Extension navigateur Boomsy Clip
+- **Boomsy Clip est disponible** (Chrome, Edge, Brave, Opera) : Réglages → Télécommande et OBS → Extension navigateur → Installer l'extension. Active le rewind sur un onglet YouTube, TikTok ou Twitch, puis clique sur **Garder** (Alt+Maj+S) juste après le moment drôle : les 10 à 60 dernières secondes arrivent toutes seules dans le dossier **Captures** et s'ouvrent dans l'éditeur. Aussi : Enregistrer / Arrêter et envoyer, et clic droit → Ajouter à Boomsy sur les liens audio.
+- Seul le son de l'onglet est capté, jamais ton chat vocal. Le son va de ton navigateur à Boomsy sur ton propre PC, jamais par Internet (voir la politique de confidentialité).
+- Chaque version contient maintenant le zip de l'extension (`Boomsy-Clip-<version>.zip`), prêt pour le Chrome Web Store et Edge Add-ons.
+
 ### Fluxer d'abord
 - Boomsy prend maintenant **Fluxer** comme exemple de chat vocal partout : assistant de configuration, Réglages → Chat vocal, installateur et README. Les réglages voix de Fluxer sont expliqués (Voice processing → Custom, suppression du bruit coupée).
 - **Copier pour Discord** devient **Copier pour Fluxer** : colle un son ou ton image de bilan dans Fluxer avec Ctrl+V.

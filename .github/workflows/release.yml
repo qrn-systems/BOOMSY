@@ -167,6 +167,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "makensis : code $LASTEXITCODE" }
           $setup = Get-Item "installer\Boomsy-Setup-$env:VERSION.exe"
           "SETUP=$($setup.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          # zip de l'extension navigateur Boomsy Clip (Chrome Web Store, Edge Add-ons), joint à la Release
+          $clip = python ci/pack-extension.py "$env:RUNNER_TEMP\clip"
+          if ($LASTEXITCODE -ne 0) { throw "Zip de Boomsy Clip : code $LASTEXITCODE" }
+          "CLIP=$clip" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
           $setup | Format-List Name, Length
 
       - name: Supprimer le certificat de la machine
@@ -238,7 +242,7 @@ jobs:
         run: |
           if ($env:RELEASES_REPO -ne "${{ github.repository }}" -and $env:PUBLIC_TOKEN) { $env:GH_TOKEN = $env:PUBLIC_TOKEN }
           $tag = "essai-$env:VERSION-${{ github.run_number }}"
-          gh release create $tag $env:SETUP --repo $env:RELEASES_REPO --draft `
+          gh release create $tag $env:SETUP $env:CLIP --repo $env:RELEASES_REPO --draft `
             --title "Essai Boomsy $env:VERSION (non publié)" --notes-file "$env:RUNNER_TEMP\notes.md"
           if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Brouillon d'essai non créé (code $LASTEXITCODE)" ; exit 0 }
           Write-Host "Brouillon d'essai : https://github.com/$env:RELEASES_REPO/releases"
@@ -251,7 +255,7 @@ jobs:
         run: |
           if ($env:RELEASES_REPO -eq "${{ github.repository }}") {
             # Sur un push de tag, le tag existe ; sinon gh le crée sur le commit testé.
-            gh release create $env:TAG $env:SETUP `
+            gh release create $env:TAG $env:SETUP $env:CLIP `
               --repo $env:RELEASES_REPO --target $env:GITHUB_SHA --latest `
               --title "Boomsy $env:VERSION" --notes-file "$env:RUNNER_TEMP\notes.md"
           } else {
@@ -262,7 +266,7 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "Création du tag $env:TAG : code $LASTEXITCODE" }
             }
             $env:GH_TOKEN = $env:PUBLIC_TOKEN
-            gh release create $env:TAG $env:SETUP `
+            gh release create $env:TAG $env:SETUP $env:CLIP `
               --repo $env:RELEASES_REPO --latest `
               --title "Boomsy $env:VERSION" --notes-file "$env:RUNNER_TEMP\notes.md"
           }

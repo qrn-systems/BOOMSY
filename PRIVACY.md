@@ -1,6 +1,6 @@
 # Boomsy privacy policy
 
-*Last updated: December 19, 2026* · [Version française plus bas](#politique-de-confidentialité-de-boomsy)
+*Last updated: December 21, 2026* · [Version française plus bas](#politique-de-confidentialité-de-boomsy)
 
 > **In short: Boomsy collects no data, and never sends your audio (microphone, voice, sounds) anywhere. Everything stays on your PC.**
 
@@ -23,6 +23,9 @@ If "Show Boomsy in my Discord status" is turned on, Boomsy talks to the Discord 
 ## Remote control
 The phone remote and the OBS overlay work only on your local network, protected by a private code. Nothing goes through our servers: we don't have any.
 
+## Boomsy Clip browser extension
+Boomsy Clip records the sound of the browser tab you choose, only when you turn on rewind or recording, and keeps it in your browser's memory. When you click Keep, the sound is sent to the Boomsy app on your own PC (address 127.0.0.1, never over the network), or saved in your downloads if Boomsy is closed. Right-click → Add to Boomsy downloads the audio file you picked, from its own website, into Boomsy. The extension collects no browsing history, sends nothing to us or to anyone else, and has no analytics. Its settings (connection code, rewind length) stay in your browser.
+
 ## Uninstalling
 When you uninstall Boomsy, you can choose to delete all your sounds, your board and your settings.
 
@@ -33,7 +36,7 @@ Questions: open an issue at https://github.com/qrn-systems/Boomsy/issues.
 
 # Politique de confidentialité de Boomsy
 
-*Dernière mise à jour : 19 décembre 2026*
+*Dernière mise à jour : 21 décembre 2026*
 
 > **En bref : Boomsy ne collecte aucune donnée et n'envoie jamais ton audio (micro, voix, sons) nulle part. Tout reste sur ton PC.**
 
@@ -55,6 +58,9 @@ Si « Afficher Boomsy dans mon statut Discord » est activé, Boomsy parle à l'
 
 ## Télécommande
 La télécommande téléphone et l'overlay OBS marchent uniquement sur ton réseau local, protégés par un code privé. Rien ne passe par nos serveurs : nous n'en avons pas.
+
+## Extension navigateur Boomsy Clip
+Boomsy Clip enregistre le son de l'onglet que tu choisis, seulement quand tu actives le rewind ou l'enregistrement, et le garde dans la mémoire de ton navigateur. Quand tu cliques sur Garder, le son est envoyé à l'app Boomsy sur ton propre PC (adresse 127.0.0.1, jamais par le réseau), ou enregistré dans tes téléchargements si Boomsy est fermé. Clic droit → Ajouter à Boomsy télécharge le fichier audio choisi, depuis son propre site, dans Boomsy. L'extension ne collecte aucun historique de navigation, n'envoie rien à nous ni à personne, et n'a aucune mesure d'audience. Ses réglages (code de connexion, durée du rewind) restent dans ton navigateur.
 
 ## Désinstallation
 Quand tu désinstalles Boomsy, tu peux choisir de supprimer tous tes sons, ton board et tes réglages.

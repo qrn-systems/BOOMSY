@@ -28,7 +28,7 @@ body:
     attributes:
       label: Boomsy version · Version de Boomsy
       description: Shown in the About window (ⓘ icon, top right).
-      placeholder: "4.5.0"
+      placeholder: "4.5.1"
     validations:
       required: true
   - type: dropdown

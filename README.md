@@ -50,6 +50,8 @@
   </tr>
 </table>
 
+**🌐 Boomsy Clip browser extension** (Chrome, Edge, Brave, Opera): rewind the last 10 to 60 seconds of a YouTube, TikTok or Twitch tab, or record it, and the sound lands straight in your board. Only the tab's sound is captured, never your voice chat. [How it works](docs/EXTENSION.md)
+
 > [!NOTE]
 > This is Boomsy's first official release, so you may run into a few bugs. Tell us on [Fluxer](https://fluxer.gg/3VUMqnJb) or [report a bug](https://github.com/qrn-systems/Boomsy/issues/new/choose), it helps a lot.
 
@@ -68,7 +70,7 @@
 
 <p align="center">
   <img src="docs/images/extension-popup-en.png" width="85%" alt="Boomsy Clip browser extension: turn on rewind, keep the last seconds, record"><br>
-  <sub><b>Boomsy Clip</b>, the browser extension (coming soon): rewind and record a YouTube, TikTok or Twitch tab</sub>
+  <sub><b>Boomsy Clip</b>, the browser extension: rewind and record a YouTube, TikTok or Twitch tab</sub>
 </p>
 
 ## Installation

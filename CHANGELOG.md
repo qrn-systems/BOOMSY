@@ -10,6 +10,11 @@ The text under each version heading goes into the GitHub Release description, fo
 - New guides to take part: how to contribute (CONTRIBUTING.md) and the code of conduct, in English and French.
 - The noise removal module is now called **Smart noise removal**.
 
+### Boomsy Clip browser extension
+- **Boomsy Clip is available** (Chrome, Edge, Brave, Opera): Settings → Remote and OBS → Browser extension → Install the extension. Turn on rewind for a YouTube, TikTok or Twitch tab, then click **Keep** (Alt+Shift+S) right after the funny moment: the last 10 to 60 seconds land by themselves in the **Captures** folder and open in the editor. Also: Record / Stop and send, and right-click → Add to Boomsy on audio links.
+- Only the tab's sound is captured, never your voice chat. The sound goes from your browser to Boomsy on your own PC, never over the Internet (see the privacy policy).
+- Each release now includes the extension's zip (`Boomsy-Clip-<version>.zip`), ready for the Chrome Web Store and Edge Add-ons.
+
 ### Fluxer first
 - Boomsy now uses **Fluxer** as its example voice chat everywhere: setup assistant, Settings → Voice chat, installer and README. The Fluxer voice settings are explained (Voice processing → Custom, noise suppression off).
 - **Copy for Discord** becomes **Copy for Fluxer**: paste a sound or your recap image into Fluxer with Ctrl+V.

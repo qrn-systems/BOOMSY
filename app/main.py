@@ -58,9 +58,9 @@ except Exception:
     keyboard = None
 
 APP_NAME = "Boomsy"
-VERSION = "4.5.0"
-# Extension navigateur Boomsy Clip : affichée « Bientôt disponible » tant qu'elle n'est pas sur le Chrome Web Store.
-EXTENSION_READY = False
+VERSION = "4.5.1"
+# Page de Boomsy Clip sur le Chrome Web Store, une fois publiée (vide : installation en mode développeur).
+EXTENSION_STORE_URL = ""
 
 # ----------------------------------------------------------------------------- chemins
 def resource(name):
@@ -1127,7 +1127,7 @@ class MainWindow(QMainWindow):
         self.refresh_board()
         if self.cfg.get("remote_on"):
             QTimer.singleShot(0, lambda: self.set_remote(True, quiet=True))
-        if EXTENSION_READY and self.cfg.get("ext_on", True):
+        if self.cfg.get("ext_on", True):
             QTimer.singleShot(0, lambda: self.set_browser_link(True))
         self.palette = CommandPalette(self)
         self.mini = MiniPlayer(self)
@@ -4555,7 +4555,11 @@ class MainWindow(QMainWindow):
         self.toast(_("Extensions déconnectées : il faudra les reconnecter"))
 
     def install_browser_extension(self):
-        """Copie l'extension dans le dossier de Boomsy (chemin stable) et explique comment l'ajouter au navigateur."""
+        """Ouvre la page du Chrome Web Store ; avant sa publication, copie l'extension dans le dossier de Boomsy
+        (chemin stable) et explique comment la charger en mode développeur."""
+        if EXTENSION_STORE_URL:
+            webbrowser.open(EXTENSION_STORE_URL)
+            return
         import shutil
         base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
         src = os.path.join(base, "extension")
@@ -4586,14 +4590,6 @@ class MainWindow(QMainWindow):
         bc = card(); v = QVBoxLayout(bc); v.setContentsMargins(24, 20, 24, 20); v.setSpacing(10)
         top = QHBoxLayout()
         top.addWidget(label(_("Extension navigateur"), 12, QFont.Bold))
-        if not EXTENSION_READY:
-            soon = label(_("Bientôt disponible"), 8.5, QFont.Bold, color=ACCENT)
-            soon.setStyleSheet(f"color:{ACCENT}; border:1px solid {ACCENT}; border-radius:10px; padding:0 10px;")
-            soon.setFixedHeight(22)
-            top.addSpacing(8); top.addWidget(soon, 0, Qt.AlignVCenter); top.addStretch(1)
-            v.addLayout(top)
-            v.addWidget(label(_("Boomsy Clip captera le son d'un onglet (YouTube, TikTok, Twitch…) sans les voix du chat vocal, avec un rewind des 30 dernières secondes. Elle arrive bientôt sur le Chrome Web Store."), 9, color=MUTED, wrap=True))
-            return bc
         top.addStretch(1)
         self.ext_toggle = Toggle(bool(self.cfg.get("ext_on", True)))
         self.ext_toggle.toggled.connect(self.set_browser_link)

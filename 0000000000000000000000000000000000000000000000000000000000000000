@@ -1,0 +1,44 @@
+### Open source
+- **Boomsy is open source again**, under the GNU GPL v3. All the code is now on GitHub (https://github.com/qrn-systems/Boomsy): you can read it, build Boomsy yourself, and propose improvements with a pull request. Boomsy stays free, and official installers are still signed by QRN Systems.
+- The installer shows the new license, and the About window and loading screen mention it, with a link to the source code.
+- New guides to take part: how to contribute (CONTRIBUTING.md) and the code of conduct, in English and French.
+- The noise removal module is now called **Smart noise removal**.
+
+### Boomsy Clip browser extension
+- **Boomsy Clip is available** (Chrome, Edge, Brave, Opera): Settings → Remote and OBS → Browser extension → Install the extension. Turn on rewind for a YouTube, TikTok or Twitch tab, then click **Keep** (Alt+Shift+S) right after the funny moment: the last 10 to 60 seconds land by themselves in the **Captures** folder and open in the editor. Also: Record / Stop and send, and right-click → Add to Boomsy on audio links.
+- Only the tab's sound is captured, never your voice chat. The sound goes from your browser to Boomsy on your own PC, never over the Internet (see the privacy policy).
+- Each release now includes the extension's zip (`Boomsy-Clip-<version>.zip`), ready for the Chrome Web Store and Edge Add-ons.
+
+### Fluxer first
+- Boomsy now uses **Fluxer** as its example voice chat everywhere: setup assistant, Settings → Voice chat, installer and README. The Fluxer voice settings are explained (Voice processing → Custom, noise suppression off).
+- **Copy for Discord** becomes **Copy for Fluxer**: paste a sound or your recap image into Fluxer with Ctrl+V.
+- The setup assistant button now opens Fluxer.
+
+### Join the community
+Help, sound sharing, new versions first: join **[Boomsy Community on Fluxer](https://fluxer.gg/3VUMqnJb)**.
+
+<details>
+<summary>Version française</summary>
+
+<!-- boomsy:fr -->
+
+### Open source
+- **Boomsy redevient open source**, sous licence GNU GPL v3. Tout le code est maintenant sur GitHub (https://github.com/qrn-systems/Boomsy) : tu peux le lire, compiler Boomsy toi-même et proposer des améliorations avec une pull request. Boomsy reste gratuit, et les installateurs officiels sont toujours signés par QRN Systems.
+- L'installateur affiche la nouvelle licence, et la fenêtre À propos et l'écran de chargement la mentionnent, avec un lien vers le code source.
+- Nouveaux guides pour participer : comment contribuer (CONTRIBUTING.md) et le code de conduite, en français et en anglais.
+- Le module d'anti-bruit s'appelle maintenant **Anti-bruit intelligent**.
+
+### Extension navigateur Boomsy Clip
+- **Boomsy Clip est disponible** (Chrome, Edge, Brave, Opera) : Réglages → Télécommande et OBS → Extension navigateur → Installer l'extension. Active le rewind sur un onglet YouTube, TikTok ou Twitch, puis clique sur **Garder** (Alt+Maj+S) juste après le moment drôle : les 10 à 60 dernières secondes arrivent toutes seules dans le dossier **Captures** et s'ouvrent dans l'éditeur. Aussi : Enregistrer / Arrêter et envoyer, et clic droit → Ajouter à Boomsy sur les liens audio.
+- Seul le son de l'onglet est capté, jamais ton chat vocal. Le son va de ton navigateur à Boomsy sur ton propre PC, jamais par Internet (voir la politique de confidentialité).
+- Chaque version contient maintenant le zip de l'extension (`Boomsy-Clip-<version>.zip`), prêt pour le Chrome Web Store et Edge Add-ons.
+
+### Fluxer d'abord
+- Boomsy prend maintenant **Fluxer** comme exemple de chat vocal partout : assistant de configuration, Réglages → Chat vocal, installateur et README. Les réglages voix de Fluxer sont expliqués (Voice processing → Custom, suppression du bruit coupée).
+- **Copier pour Discord** devient **Copier pour Fluxer** : colle un son ou ton image de bilan dans Fluxer avec Ctrl+V.
+- Le bouton de l'assistant de configuration ouvre maintenant Fluxer.
+
+### Rejoindre la communauté
+Aide, partage de sons, nouvelles versions en premier : rejoins **[Boomsy Community sur Fluxer](https://fluxer.gg/3VUMqnJb)**.
+
+</details>

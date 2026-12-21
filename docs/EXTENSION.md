@@ -4,8 +4,6 @@
 
 # Boomsy Clip browser extension
 
-> **Coming soon.** Boomsy Clip will be available on the Chrome Web Store. In Boomsy 4.5.0 it is shown as coming soon in Settings.
-
 Boomsy Clip captures the sound of a browser **tab** (YouTube, TikTok, Twitch…) and sends it straight to your Boomsy board,
 in the **Captures** folder. Only the tab is recorded: voice chat voices, notifications and music from other apps are left out.
 
@@ -25,7 +23,9 @@ Browsers: Chrome, Edge, Brave, Opera (Chromium 116 or newer). Firefox does not h
 
 The tab keeps playing normally during the capture. The icon badge shows `REW` (rewind on) or `REC` (recording).
 
-## Install (until it is on the Chrome Web Store)
+## Install
+
+Once Boomsy Clip is on the Chrome Web Store, **Settings → Browser extension → Install the extension** opens its page. Until then, or for Edge, Brave and Opera:
 
 1. In Boomsy: **Settings → Browser extension → Install the extension**. Boomsy copies the extension to
    `%APPDATA%\Boomsy\extension-navigateur` and copies that path.
@@ -36,13 +36,13 @@ The tab keeps playing normally during the capture. The icon badge shows `REW` (r
 Boomsy only listens on `127.0.0.1` (never on the network), and sounds can only be sent after you click **Allow** in Boomsy.
 No data leaves your computer.
 
+To publish it on the Chrome Web Store, see [CHROME-WEB-STORE.md](CHROME-WEB-STORE.md).
+
 ---
 
 <a id="français"></a>
 
 # Extension navigateur Boomsy Clip
-
-> **Bientôt disponible.** Boomsy Clip arrivera sur le Chrome Web Store. Dans Boomsy 4.5.0, elle est affichée comme bientôt disponible dans les Réglages.
 
 Boomsy Clip capte le son d'un **onglet** (YouTube, TikTok, Twitch…) et l'envoie directement dans le board de Boomsy,
 dossier **Captures**. Seul l'onglet est enregistré : les voix du chat vocal, les notifications et la musique d'autres
@@ -65,7 +65,9 @@ Navigateurs : Chrome, Edge, Brave, Opera (Chromium 116 ou plus récent). Firefox
 L'onglet continue de s'entendre normalement pendant la capture. Le badge de l'icône indique `REW` (rewind actif)
 ou `REC` (enregistrement).
 
-## Installer (avant la publication sur le Chrome Web Store)
+## Installer
+
+Une fois Boomsy Clip sur le Chrome Web Store, **Réglages → Extension navigateur → Installer l'extension** ouvre sa page. En attendant, ou pour Edge, Brave et Opera :
 
 1. Dans Boomsy : **Réglages → Extension navigateur → Installer l'extension**. Boomsy copie l'extension dans
    `%APPDATA%\Boomsy\extension-navigateur` et copie ce chemin.
@@ -104,12 +106,5 @@ Côté app : `app/browserlink.py` (serveur local) et la carte « Extension navig
 
 ## Publier sur le Chrome Web Store
 
-1. Crée un compte développeur sur <https://chrome.google.com/webstore/devconsole> (5 $, une seule fois).
-2. Zippe le **contenu** de `app/extension/` (le `manifest.json` à la racine du zip).
-3. Nouvel élément → envoie le zip, ajoute les captures de la fenêtre et une description.
-4. Justifications demandées : `tabCapture` (capter l'onglet choisi par l'utilisateur), `offscreen` (garder la capture
-   ouverte), `downloads` (enregistrer la capture si Boomsy est fermé), `contextMenus`, `notifications`, `storage`,
-   accès à `http://127.0.0.1/*` (envoyer le son à l'app Boomsy sur ce PC). Aucune donnée ne quitte l'ordinateur.
-5. Une fois publiée, le bouton « Installer l'extension » de Boomsy pourra ouvrir la page du Store.
-
-Microsoft Edge a sa propre boutique (gratuite) : <https://partner.microsoft.com/dashboard/microsoftedge>.
+Tout est dans [CHROME-WEB-STORE.md](CHROME-WEB-STORE.md#français) : le zip joint à chaque Release, la fiche en français
+et en anglais, les captures et la justification des permissions.

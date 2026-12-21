@@ -134,6 +134,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
+      # vérifie le manifeste, les icônes et les traductions ; le zip lui-même est joint aux Releases
+      - name: Zip de l'extension Boomsy Clip (vérification)
+        run: python ci/pack-extension.py dist-clip
+
       - name: Installateur (non signé, pour test)
         continue-on-error: true
         uses: actions/upload-artifact@v4
