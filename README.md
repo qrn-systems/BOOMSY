@@ -1,122 +1,87 @@
 <p align="center">
-  <img src="brand/logo_wave.png" width="120" alt=""><br>
-  <img src="brand/wordmark.png" width="340" alt="Boomsy">
-</p>
-
-<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
-
-<p align="center"><b>Free and open-source real-time soundboard and voice studio for voice chat</b><br>by <b>QRN Systems</b></p>
-
-> 🎉 **Boomsy is out!** **[Download the latest version](https://github.com/qrn-systems/Boomsy/releases/latest)**, free for Windows 10/11.
->
-> 💚 **Boomsy is now open source** under the [GNU GPL v3](LICENSE): read the code, build it yourself and [contribute](CONTRIBUTING.md)!
->
-> ⚠️ This is Boomsy's first official release: you may run into a few bugs or some instability. Tell us in **[Boomsy Community on Fluxer](https://fluxer.gg/3VUMqnJb)** or **[report a bug](https://github.com/qrn-systems/Boomsy/issues/new/choose)**, it helps a lot.
-
-<p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?label=release&color=a3d63a"></a>
-  <a href="https://github.com/qrn-systems/Boomsy/actions/workflows/windows.yml"><img alt="Windows build" src="https://github.com/qrn-systems/Boomsy/actions/workflows/windows.yml/badge.svg?branch=main"></a>
-  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
-  <a href="LICENSE"><img alt="License: GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-a3d63a"></a>
-  <a href="CONTRIBUTING.md"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-a3d63a"></a>
+  <a href="https://github.com/qrn-systems/Boomsy"><img src="docs/images/banner.png" alt="Boomsy, real-time soundboard and voice studio by QRN Systems" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><b>⬇️ Download</b></a>
-  &nbsp;·&nbsp; <a href="#features">Features</a>
-  &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
-  &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Report a bug</a>
-  &nbsp;·&nbsp; <a href="https://fluxer.gg/3VUMqnJb">💬 Community</a>
+  <a href="README.md"><img src="docs/images/btn-en-on.png" width="150" alt="English"></a>
+  &nbsp;
+  <a href="README.fr.md"><img src="docs/images/btn-fr-off.png" width="150" alt="Français"></a>
+</p>
+
+<h3 align="center">Play your sounds and change your voice live, in any voice chat.</h3>
+
+<p align="center">
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img src="docs/images/btn-download.png" width="280" alt="Download for Windows"></a>
+  &nbsp;
+  <a href="https://fluxer.gg/3VUMqnJb"><img src="docs/images/btn-community.png" width="280" alt="Join the community on Fluxer"></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/board.png" width="860" alt="Boomsy board: sound pads with their real waveforms, folders and keyboard shortcuts">
+  <a href="https://github.com/qrn-systems/Boomsy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrn-systems/Boomsy?style=for-the-badge&labelColor=1D222C&color=C6FF3D&label=release"></a>
+  <a href="https://github.com/qrn-systems/Boomsy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/qrn-systems/Boomsy/total?style=for-the-badge&labelColor=1D222C&color=C6FF3D&label=downloads"></a>
+  <a href="LICENSE"><img alt="License: GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-C6FF3D?style=for-the-badge&labelColor=1D222C"></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/images/board.png" width="100%" alt="Boomsy board: sound pads with their real waveforms, folders and keyboard shortcuts">
+</p>
 
-## Contents
-
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Installation](#installation)
-- [Voice chat setup](#voice-chat-setup)
-- [FAQ](#faq)
-- [Building from source](#building-from-source)
-- [Community](#community)
-- [Contributing](#contributing)
-- [License](#license)
+<p align="center">
+  <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#voice-chat-setup">Voice chat setup</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a> &nbsp;·&nbsp; <a href="https://github.com/qrn-systems/Boomsy/issues/new/choose">Report a bug</a>
+</p>
 
 ## Features
 
-**🔊 Soundboard**
-- **Thousands of sounds** to search and play in one click, straight into your voice chat (Fluxer, TeamSpeak, games…)
-- Your own **board** with folders, drag and drop for your MP3s, and **global hotkeys** that work in-game
-- A **complete sound editor**: trim, pitch, speed, effects, repeat, heard live
-- **Capture PC sound**: record what you hear (a video, a game, a friend) and keep it as a sound
-- **Board sharing**: export a `.boomsy` file, your friends open it with a double-click
+<table>
+  <tr>
+    <td width="33%" valign="top"><h4>🔊 Soundboard</h4>Thousands of sounds to search and play in one click, plus your own MP3s in folders with global hotkeys that work in-game.</td>
+    <td width="33%" valign="top"><h4>🎙️ Voice studio</h4>16 live voice presets (Demon, Robot, Radio…), auto-tune, mic equalizer and a full effects chain.</td>
+    <td width="33%" valign="top"><h4>🔇 Smart noise removal</h4>Cuts keyboard and fan noise, and mutes your mic when you're not talking.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><h4>✂️ Sound editor</h4>Trim, pitch, speed, effects and repeat, heard live. Capture what your PC is playing and keep it as a sound.</td>
+    <td width="33%" valign="top"><h4>📱 Remote and streaming</h4>Your board on your phone with a QR code. Stream Deck, OBS overlay, controller and MIDI pad support.</td>
+    <td width="33%" valign="top"><h4>🎮 Made for gaming</h4>A mini player and a sound wheel that stay on top of your game.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><h4>📦 Easy to share</h4>Export your board as a <code>.boomsy</code> file. Your friends open it with a double-click.</td>
+    <td width="33%" valign="top"><h4>💚 Free and open source</h4>All the code is here under the GNU GPL v3. The interface is in English and French.</td>
+    <td width="33%" valign="top"><h4>🔐 Signed and safe</h4>Installer and automatic updates signed by QRN Systems, checked before anything is installed.</td>
+  </tr>
+</table>
 
-**🎙️ Real-time voice studio**
-- **16 voice presets** (Demon, Robot, Chipmunk, Radio…) and **auto-tune**, switchable mid-game with a hotkey
-- **Smart noise removal** that cuts keyboard and fan noise and mutes your mic when you're not talking
-- **Mic equalizer** and a full effects chain: reverb, echo, distortion, compressor…
-
-**📱 Remote control and streaming**
-- **Phone remote**: scan a QR code and your board shows up on your phone
-- **Stream Deck**, **OBS overlay**, controller and **MIDI pad** support
-- **Mini player** and **sound wheel** that stay on top of your game
-
-**✨ And also**
-- **Free and open source** (GNU GPL v3): all the code is on GitHub, you can build Boomsy yourself and contribute
-- **English and French** interface, built-in **VB-Cable** setup assistant (VB-Audio donationware, [vb-cable.com](https://www.vb-cable.com))
-- **Signed automatic updates**: the certificate is checked before anything is installed
+> [!NOTE]
+> This is Boomsy's first official release, so you may run into a few bugs. Tell us on [Fluxer](https://fluxer.gg/3VUMqnJb) or [report a bug](https://github.com/qrn-systems/Boomsy/issues/new/choose), it helps a lot.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/studio.png" alt="Voice studio with the Demon preset active"></td>
-    <td width="50%"><img src="docs/images/explore.png" alt="Explore: thousands of sounds and ready-made packs"></td>
+    <td width="50%" valign="top"><img src="docs/images/studio.png" alt="Voice studio with the Demon preset active"><br><b>Voice studio</b><br><sub>Presets, live view of your voice, effects chain</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/explore.png" alt="Explore: thousands of sounds and ready-made packs"><br><b>Explore</b><br><sub>Search, categories and packs</sub></td>
   </tr>
   <tr>
-    <td align="center"><sub>Voice studio: presets, live view of your voice, effects chain</sub></td>
-    <td align="center"><sub>Explore: search, categories and packs</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/equalizer.png" alt="Mic equalizer with curve and live analyzer"></td>
-    <td width="50%"><img src="docs/images/editor.png" alt="Sound editor with pitch, effects, repeat and result preview"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Mic equalizer</sub></td>
-    <td align="center"><sub>Sound editor</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="docs/images/mini.png" width="200" alt="Mini player"></td>
-    <td width="50%"><img src="docs/images/splash.png" alt="Boomsy splash screen"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Mini player, always on top</sub></td>
-    <td align="center"><sub>Splash screen</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/extension-popup-en.png" alt="Boomsy Clip browser extension: turn on rewind, keep the last seconds, record"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><sub>Boomsy Clip browser extension (coming soon): rewind and record a YouTube, TikTok or Twitch tab</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/equalizer.png" alt="Mic equalizer with curve and live analyzer"><br><b>Mic equalizer</b><br><sub>Curve and live analyzer</sub></td>
+    <td width="50%" valign="top"><img src="docs/images/editor.png" alt="Sound editor with pitch, effects, repeat and result preview"><br><b>Sound editor</b><br><sub>Pitch, effects, repeat and result preview</sub></td>
   </tr>
 </table>
 
+<p align="center">
+  <img src="docs/images/extension-popup-en.png" width="85%" alt="Boomsy Clip browser extension: turn on rewind, keep the last seconds, record"><br>
+  <sub><b>Boomsy Clip</b>, the browser extension (coming soon): rewind and record a YouTube, TikTok or Twitch tab</sub>
+</p>
+
 ## Installation
 
-1. Download `Boomsy-Setup-x.y.z.exe` from the **[latest release](https://github.com/qrn-systems/Boomsy/releases/latest)** and run it. Each release gives the installer's SHA-256 and a link to its **VirusTotal** scan, under *Verify the download*.
-2. On first launch, Boomsy offers to install **VB-Cable** (free) for you, then asks you to restart your PC.
-3. [Set up your voice chat](#voice-chat-setup) and you're good to go.
+<table>
+  <tr>
+    <td width="33%" valign="top"><h4>1. Download</h4>Get <code>Boomsy-Setup</code> from the <a href="https://github.com/qrn-systems/Boomsy/releases/latest">latest release</a> and run it. Windows 10 or 11, 64-bit.</td>
+    <td width="33%" valign="top"><h4>2. Let Boomsy guide you</h4>On first launch, it offers to install <a href="https://www.vb-cable.com">VB-Cable</a> (VB-Audio donationware), then asks you to restart your PC.</td>
+    <td width="33%" valign="top"><h4>3. Set up your voice chat</h4>Pick <b>CABLE Output</b> as your mic: <a href="#voice-chat-setup">the settings are just below</a>.</td>
+  </tr>
+</table>
 
-**Requirements:** Windows 10 or 11, 64-bit.
-
-See what changed in each version in the **[changelog](CHANGELOG.md)**. Boomsy's [privacy policy](PRIVACY.md) and [terms of use](TERMS.md) are short and in plain language.
-
-The installer is signed by **QRN Systems**. Once installed, Boomsy checks for updates at startup and every 6 hours. Nothing is installed without your approval, and only files signed by QRN Systems are accepted.
+Each release gives the installer's SHA-256 and a link to its **VirusTotal** scan, under *Verify the download*. Boomsy then checks for updates at startup and every 6 hours, and installs nothing without your approval. The [privacy policy](PRIVACY.md) and [terms of use](TERMS.md) are short and in plain language.
 
 ## Voice chat setup
 
@@ -188,16 +153,12 @@ python main.py
 
 Building the executable (PyInstaller) and the installer (NSIS), running the tests and publishing updates are covered in **[docs/BUILDING.md](docs/BUILDING.md)**.
 
-## Community
+## Community and contributing
 
-Join **Boomsy Community** on Fluxer to follow announcements and development updates, get help, share your sounds and soundboards, and try new versions first: **[fluxer.gg/3VUMqnJb](https://fluxer.gg/3VUMqnJb)**.
-The server has an English and a French side: pick your language when you arrive.
-
-Bugs and feature ideas still go in the [GitHub issues](https://github.com/qrn-systems/Boomsy/issues/new/choose), so nothing gets lost.
-
-## Contributing
-
-Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems/Boomsy/issues/new/choose). To contribute code, read **[CONTRIBUTING.md](CONTRIBUTING.md)** and the [code of conduct](CODE_OF_CONDUCT.md). Pull requests are welcome: GitHub builds and tests each one on Windows. For a security issue, follow **[SECURITY.md](SECURITY.md)** instead.
+- 💬 **[Boomsy Community on Fluxer](https://fluxer.gg/3VUMqnJb)**: announcements, help, sound sharing and early versions, with an English and a French side.
+- 🐛 **[GitHub issues](https://github.com/qrn-systems/Boomsy/issues/new/choose)**: bugs and feature ideas, so nothing gets lost.
+- 🛠️ **[CONTRIBUTING.md](CONTRIBUTING.md)**: pull requests are welcome, and GitHub builds and tests each one on Windows. Please read the [code of conduct](CODE_OF_CONDUCT.md) too.
+- 🔒 **[SECURITY.md](SECURITY.md)**: how to report a security issue.
 
 ## License
 
@@ -206,3 +167,5 @@ Bug reports and ideas are welcome in the [issues](https://github.com/qrn-systems
 Boomsy is free and open-source software, released under the **[GNU General Public License v3](LICENSE)**: you can use, study, modify and redistribute it, as long as modified versions stay under the same license. The license covers the code, not the brand: a fork you redistribute must use a different name and logo.
 Open-source components (Qt / PySide6 and libsndfile under LGPL, RNNoise under BSD, the pyrnnoise binary under Apache 2.0…) keep their own licenses: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
 Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software. Boomsy is not affiliated with Fluxer, Discord, MyInstants or VB-Audio. Use of Boomsy is subject to the [terms of use](TERMS.md).
+
+<p align="center"><sub>Made by <a href="https://github.com/qrn-systems">QRN Systems</a></sub></p>
