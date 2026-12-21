@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="brand"><img src="icons/wordmark.png" alt="Boomsy" class="wordmark"><span>Clip</span></div>
+    <div id="app" class="pill"><i></i><span></span></div>
+  </header>
+
+  <section id="pairbox" class="note" hidden>
+    <p id="pairtext"></p>
+    <button id="pair" class="btn primary small" data-i18n="connect"></button>
+  </section>
+
+  <section class="tab">
+    <img id="favicon" alt="">
+    <div id="tabtitle"></div>
+  </section>
+
+  <!-- rien en cours -->
+  <section id="idle" hidden>
+    <button id="rewind" class="btn primary big"><svg viewBox="0 0 24 24"><path d="M11 6 4 12l7 6zM20 6l-7 6 7 6z"/></svg><span data-i18n="rewindOn"></span></button>
+    <p class="hint" data-i18n="rewindHint"></p>
+    <button id="record" class="btn ghost"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span data-i18n="record"></span></button>
+  </section>
+
+  <!-- rewind actif sur cet onglet -->
+  <section id="rew" hidden>
+    <div class="live">
+      <div class="meter"><div id="lvl"></div></div>
+      <span id="mem"></span>
+    </div>
+    <div class="seg" id="secs">
+      <button data-s="10">10 s</button><button data-s="20">20 s</button><button data-s="30">30 s</button><button data-s="60">60 s</button>
+    </div>
+    <button id="keep" class="btn primary big"><svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg><span id="keeplbl"></span></button>
+    <div class="row">
+      <button id="recnow" class="btn ghost"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span data-i18n="record"></span></button>
+      <button id="stop" class="btn ghost icon" data-i18n-title="stopCapture"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+    </div>
+  </section>
+
+  <!-- enregistrement en cours -->
+  <section id="rec" hidden>
+    <div class="live">
+      <span class="dot"></span><span id="rectime" class="timer">0:00</span>
+      <div class="meter"><div id="lvl2"></div></div>
+    </div>
+    <button id="send" class="btn danger big"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i18n="stopAndSend"></span></button>
+    <button id="cancel" class="btn ghost" data-i18n="cancel"></button>
+  </section>
+
+  <!-- capture sur un autre onglet -->
+  <section id="other" hidden>
+    <p class="hint"><span data-i18n="otherTab"></span> <b id="othertitle"></b></p>
+    <button id="switch" class="btn primary" data-i18n="switchTab"></button>
+    <button id="keepother" class="btn ghost"><span id="keeplbl2"></span></button>
+  </section>
+
+  <section id="blocked" class="note" hidden><p data-i18n="cantCapture"></p></section>
+
+  <p id="msg" class="msg" hidden></p>
+
+  <footer>
+    <label class="switch"><input type="checkbox" id="edit"><i></i><span data-i18n="openEditor"></span></label>
+    <span id="keys" class="keys"></span>
+  </footer>
+<script src="popup.js"></script>
+</body>
+</html>

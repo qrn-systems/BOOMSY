@@ -1,0 +1,20 @@
+# Bibliothèque RNNoise téléchargée par app/get_rnnoise.py
+app/rnnoise.dll
+app/librnnoise.so
+app/*.part
+
+# Sorties PyInstaller
+app/build/
+app/dist/
+app/*.spec
+__pycache__/
+*.pyc
+
+# Certificat de signature et secrets : ne jamais les envoyer sur GitHub
+*.pfx
+*.p12
+*.key
+*.pem
+installer/cert/
+mot-de-passe.txt
+.env

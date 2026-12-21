@@ -1,21 +1,21 @@
-name: 💡 Feature request
-description: Suggest a new feature or an improvement
+name: 💡 Feature request · Proposer une idée
+description: Suggest a new feature or an improvement · Propose une fonctionnalité ou une amélioration
 labels: ["enhancement"]
 body:
   - type: textarea
     id: need
     attributes:
-      label: What would you like to do?
+      label: What would you like to do? · Qu'aimerais-tu faire ?
       description: What you'd like Boomsy to let you do, and why.
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: How you picture it
+      label: How you picture it · Comment tu l'imagines
       description: What it could look like in the app.
   - type: textarea
     id: other
     attributes:
-      label: Anything else
+      label: Anything else · Autre chose
       description: Examples from other software, screenshots, mockups…

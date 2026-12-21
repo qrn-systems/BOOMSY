@@ -3,6 +3,19 @@
 Version française de CHANGELOG.md. Chaque section « ## Boomsy x.y.z » est ajoutée à la Release GitHub
 avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
 
+## Boomsy 4.5.1
+
+### Open source
+- **Boomsy redevient open source**, sous licence GNU GPL v3. Tout le code est maintenant sur GitHub (https://github.com/qrn-systems/Boomsy) : tu peux le lire, compiler Boomsy toi-même et proposer des améliorations avec une pull request. Boomsy reste gratuit, et les installateurs officiels sont toujours signés par QRN Systems.
+- L'installateur affiche la nouvelle licence, et la fenêtre À propos et l'écran de chargement la mentionnent, avec un lien vers le code source.
+- Nouveaux guides pour participer : comment contribuer (CONTRIBUTING.md) et le code de conduite, en français et en anglais.
+- Le module d'anti-bruit s'appelle maintenant **Anti-bruit intelligent**.
+
+### Fluxer d'abord
+- Boomsy prend maintenant **Fluxer** comme exemple de chat vocal partout : assistant de configuration, Réglages → Chat vocal, installateur et README. Les réglages voix de Fluxer sont expliqués (Voice processing → Custom, suppression du bruit coupée).
+- **Copier pour Discord** devient **Copier pour Fluxer** : colle un son ou ton image de bilan dans Fluxer avec Ctrl+V.
+- Le bouton de l'assistant de configuration ouvre maintenant Fluxer.
+
 ## Boomsy 4.5.0
 
 **Première version officielle de Boomsy.** Elle est toute neuve, tu peux donc rencontrer quelques bugs ou un peu d'instabilité : dis-le-nous sur le serveur Boomsy Community sur Fluxer (https://fluxer.gg/3VUMqnJb) ou signale un bug sur GitHub. Merci !

@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Report a security vulnerability
+  - name: Report a security vulnerability · Signaler une faille de sécurité
     url: https://github.com/qrn-systems/Boomsy/security/advisories/new
-    about: Vulnerabilities are reported privately, never in a public issue.
-  - name: Setting up voice chat with Boomsy (Discord, Fluxer, games)
+    about: Vulnerabilities are reported privately, never in a public issue. · Les failles se signalent en privé, jamais dans un ticket public.
+  - name: Setting up voice chat with Boomsy (Fluxer, games) · Configurer le chat vocal
     url: https://github.com/qrn-systems/Boomsy#voice-chat-setup
     about: Voice chat and VB-Cable settings, plus answers to common questions. · Configurer le chat vocal et VB-Cable, et réponses aux questions fréquentes.
   - name: Boomsy Community on Fluxer (EN / FR)
     url: https://fluxer.gg/3VUMqnJb
-    about: Questions, help and discussion with the community. Bugs and feature ideas go in an issue below.
+    about: Questions, help and discussion with the community. Bugs and feature ideas go in an issue below. · Questions, aide et discussions avec la communauté. Les bugs et les idées vont dans un ticket ci-dessous.

@@ -1,22 +1,22 @@
-name: 🐞 Bug report
-description: Something in Boomsy doesn't work as expected
+name: 🐞 Bug report · Signaler un bug
+description: Something in Boomsy doesn't work as expected · Quelque chose ne marche pas comme prévu
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. First, check that you have the [latest release](https://github.com/qrn-systems/Boomsy/releases/latest) and have a look at the [FAQ](https://github.com/qrn-systems/Boomsy#faq). English or French is fine.
+        Thanks for taking the time to report this. First, check that you have the [latest release](https://github.com/qrn-systems/Boomsy/releases/latest) and have a look at the [FAQ](https://github.com/qrn-systems/Boomsy#faq). English or French is fine. · Merci de prendre le temps de le signaler : vérifie d'abord que tu as la dernière version. Français ou anglais, au choix.
   - type: textarea
     id: problem
     attributes:
-      label: What happens?
+      label: What happens? · Que se passe-t-il ?
       description: Describe the problem and what you expected instead.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to reproduce · Étapes pour reproduire
       placeholder: |
         1. Open the Voice studio
         2. Pick the Robot preset
@@ -26,9 +26,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: Boomsy version
+      label: Boomsy version · Version de Boomsy
       description: Shown in the About window (ⓘ icon, top right).
-      placeholder: "4.4.0"
+      placeholder: "4.5.0"
     validations:
       required: true
   - type: dropdown
@@ -44,15 +44,15 @@ body:
   - type: textarea
     id: audio
     attributes:
-      label: Audio hardware
+      label: Audio hardware · Matériel audio
       description: Mic, headset, whether VB-Cable is installed, other audio software (Voicemeeter, Wave Link…).
   - type: textarea
     id: log
     attributes:
-      label: Error log
+      label: Error log · Journal d'erreurs
       description: Settings → Audio quality → "Open error log". Drag `boomsy.log` here, or paste the end of the file.
   - type: textarea
     id: screenshots
     attributes:
-      label: Screenshots
+      label: Screenshots · Captures d'écran
       description: Optional, drag your images here.

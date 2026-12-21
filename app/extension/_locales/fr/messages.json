@@ -1,0 +1,146 @@
+{
+  "extName": {
+    "message": "Boomsy Clip"
+  },
+  "extDesc": {
+    "message": "Garde le son d'un onglet (YouTube, TikTok, Twitch…) et envoie-le direct dans ton board Boomsy."
+  },
+  "cmdKeep": {
+    "message": "Garder le rewind (ou l'activer sur l'onglet)"
+  },
+  "cmdRecord": {
+    "message": "Enregistrer / arrêter et envoyer"
+  },
+  "ctxAdd": {
+    "message": "Ajouter à Boomsy"
+  },
+  "appOnline": {
+    "message": "Connecté à Boomsy"
+  },
+  "appOffline": {
+    "message": "Boomsy n'est pas ouvert"
+  },
+  "appOfflineHint": {
+    "message": "Ouvre Boomsy sur ce PC. Sans lui, tes captures sont téléchargées en WAV."
+  },
+  "appUnpaired": {
+    "message": "Boomsy est ouvert, mais pas encore connecté"
+  },
+  "connect": {
+    "message": "Connecter"
+  },
+  "connecting": {
+    "message": "Clique sur « Autoriser » dans Boomsy…"
+  },
+  "pairDenied": {
+    "message": "Connexion refusée dans Boomsy"
+  },
+  "rewindOn": {
+    "message": "Activer le rewind"
+  },
+  "rewindHint": {
+    "message": "Garde en continu les dernières secondes de cet onglet. Clique sur « Garder » juste après le moment drôle."
+  },
+  "record": {
+    "message": "Enregistrer"
+  },
+  "keepLast": {
+    "message": "Garder les $n$ dernières s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "inMemory": {
+    "message": "$n$ en mémoire",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopAndSend": {
+    "message": "Arrêter et envoyer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "stopCapture": {
+    "message": "Arrêter la capture"
+  },
+  "otherTab": {
+    "message": "Capture en cours sur un autre onglet :"
+  },
+  "switchTab": {
+    "message": "Capter cet onglet à la place"
+  },
+  "cantCapture": {
+    "message": "Cette page ne peut pas être captée (page du navigateur)."
+  },
+  "openEditor": {
+    "message": "Ouvrir dans l'éditeur Boomsy"
+  },
+  "shortcuts": {
+    "message": "$n$ pour garder",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sentTitle": {
+    "message": "Envoyé à Boomsy"
+  },
+  "sentBody": {
+    "message": "« $n$ » est dans le dossier Captures",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedTitle": {
+    "message": "Capture téléchargée"
+  },
+  "savedBody": {
+    "message": "Boomsy n'est pas ouvert : le son a été enregistré dans tes téléchargements."
+  },
+  "errTitle": {
+    "message": "Boomsy Clip"
+  },
+  "errSilence": {
+    "message": "Rien à garder : l'onglet n'a pas fait de son."
+  },
+  "errUnpaired": {
+    "message": "Connecte d'abord l'extension à Boomsy (clique sur l'icône)."
+  },
+  "errType": {
+    "message": "Ce lien n'est pas un fichier audio (MP3, WAV, OGG, FLAC). Pour une vidéo, utilise le rewind."
+  },
+  "errGeneric": {
+    "message": "Échec : $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewindStarted": {
+    "message": "Rewind activé sur cet onglet. Rappuie sur $n$ pour garder.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sending": {
+    "message": "Envoi…"
+  },
+  "badgeRew": {
+    "message": "REW"
+  },
+  "badgeRec": {
+    "message": "REC"
+  }
+}

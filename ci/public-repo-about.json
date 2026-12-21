@@ -1,0 +1,26 @@
+{
+  "description": "Boomsy: free and open-source real-time soundboard and voice studio for voice chat (Fluxer, TeamSpeak) and games on Windows 10/11, by QRN Systems. · Boomsy : soundboard et studio vocal gratuits et open source, en temps réel, pour le chat vocal (Fluxer, TeamSpeak) et les jeux, sur Windows 10/11, par QRN Systems.",
+  "homepage": "https://fluxer.gg/3VUMqnJb",
+  "topics": [
+    "boomsy",
+    "soundboard",
+    "voice-changer",
+    "voice-studio",
+    "fluxer",
+    "windows",
+    "windows-11",
+    "audio",
+    "real-time-audio",
+    "noise-reduction",
+    "microphone",
+    "streaming",
+    "gaming",
+    "free",
+    "browser-extensions",
+    "open-source",
+    "gpl-3.0",
+    "python",
+    "pyside6",
+    "voice-chat"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "extName": {
+    "message": "Boomsy Clip"
+  },
+  "extDesc": {
+    "message": "Keep a tab's sound (YouTube, TikTok, Twitch…) and send it straight to your Boomsy board."
+  },
+  "cmdKeep": {
+    "message": "Keep the rewind (or turn it on for the tab)"
+  },
+  "cmdRecord": {
+    "message": "Record / stop and send"
+  },
+  "ctxAdd": {
+    "message": "Add to Boomsy"
+  },
+  "appOnline": {
+    "message": "Connected to Boomsy"
+  },
+  "appOffline": {
+    "message": "Boomsy isn't running"
+  },
+  "appOfflineHint": {
+    "message": "Open Boomsy on this PC. Without it, captures are downloaded as WAV."
+  },
+  "appUnpaired": {
+    "message": "Boomsy is running but not connected yet"
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "connecting": {
+    "message": "Click “Allow” in Boomsy…"
+  },
+  "pairDenied": {
+    "message": "Connection denied in Boomsy"
+  },
+  "rewindOn": {
+    "message": "Turn on rewind"
+  },
+  "rewindHint": {
+    "message": "Keeps the last seconds of this tab at all times. Click “Keep” right after the funny moment."
+  },
+  "record": {
+    "message": "Record"
+  },
+  "keepLast": {
+    "message": "Keep the last $n$ s",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "inMemory": {
+    "message": "$n$ in memory",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopAndSend": {
+    "message": "Stop and send"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "stopCapture": {
+    "message": "Stop capturing"
+  },
+  "otherTab": {
+    "message": "Already capturing another tab:"
+  },
+  "switchTab": {
+    "message": "Capture this tab instead"
+  },
+  "cantCapture": {
+    "message": "This page can't be captured (browser page)."
+  },
+  "openEditor": {
+    "message": "Open in the Boomsy editor"
+  },
+  "shortcuts": {
+    "message": "$n$ to keep",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sentTitle": {
+    "message": "Sent to Boomsy"
+  },
+  "sentBody": {
+    "message": "“$n$” is in the Captures folder",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedTitle": {
+    "message": "Capture downloaded"
+  },
+  "savedBody": {
+    "message": "Boomsy isn't running: the sound was saved to your downloads."
+  },
+  "errTitle": {
+    "message": "Boomsy Clip"
+  },
+  "errSilence": {
+    "message": "Nothing to keep: the tab made no sound."
+  },
+  "errUnpaired": {
+    "message": "Connect the extension to Boomsy first (click the icon)."
+  },
+  "errType": {
+    "message": "This link isn't an audio file (MP3, WAV, OGG, FLAC). For a video, use rewind."
+  },
+  "errGeneric": {
+    "message": "Failed: $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewindStarted": {
+    "message": "Rewind is on for this tab. Press $n$ again to keep.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "badgeRew": {
+    "message": "REW"
+  },
+  "badgeRec": {
+    "message": "REC"
+  }
+}

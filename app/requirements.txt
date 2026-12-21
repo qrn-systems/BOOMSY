@@ -1,0 +1,10 @@
+PySide6-Essentials>=6.7
+numpy
+sounddevice>=0.4.6
+soundfile>=0.13
+scipy>=1.11
+requests
+keyboard
+pyinstaller
+qrcode>=7.4
+soundcard>=0.4.6; sys_platform == "win32"

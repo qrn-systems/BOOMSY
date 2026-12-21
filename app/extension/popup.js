@@ -1,0 +1,149 @@
+// Fenêtre de l'extension : état de Boomsy, rewind de l'onglet, enregistrement.
+const $ = (id) => document.getElementById(id);
+const t = (k, sub) => chrome.i18n.getMessage(k, sub) || k;
+const bg = (type, extra = {}) => chrome.runtime.sendMessage({ to: "bg", type, ...extra });
+
+let tab = null;
+let status = null;
+let seconds = 30;
+let busy = false;
+
+for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
+
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const capturable = (u) => /^(https?|file):/i.test(u || "");
+
+function show(id) {
+  for (const s of ["idle", "rew", "rec", "other", "blocked"]) $(s).hidden = s !== id;
+}
+
+function say(text, kind = "") {
+  const m = $("msg");
+  m.textContent = text; m.className = `msg ${kind}`; m.hidden = !text;
+}
+
+// texte lisible sur la couleur du thème : foncé sur une couleur claire (vert Boomsy), blanc sinon (même règle que l'app)
+function fgOn(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.36 ? "#0f1208" : "#ffffff";
+}
+
+// couleurs du thème choisi dans Boomsy (gardées pour quand l'app est fermée)
+function applyTheme(theme) {
+  if (!theme) return;
+  document.documentElement.style.setProperty("--accent", theme.accent);
+  document.documentElement.style.setProperty("--accent2", theme.accent2);
+  document.documentElement.style.setProperty("--accent-fg", fgOn(theme.accent));
+}
+chrome.storage.local.get("theme").then((s) => applyTheme(s.theme));
+
+function renderApp(app) {
+  applyTheme(app.theme);
+  const pill = $("app");
+  pill.className = "pill " + (app.online && app.paired ? "on" : app.online ? "warn" : "");
+  pill.querySelector("span").textContent = app.online ? (app.paired ? "Boomsy" + (app.version ? ` ${app.version}` : "") : t("appUnpaired").split(",")[0]) : t("appOffline");
+  pill.title = app.online && app.paired ? t("appOnline") : "";
+  const needPair = app.online && !app.paired;
+  $("pairbox").hidden = !(needPair || !app.online);
+  $("pairtext").textContent = needPair ? t("appUnpaired") : t("appOfflineHint");
+  $("pair").hidden = !needPair;
+}
+
+function renderSeconds(buffered) {
+  for (const b of $("secs").querySelectorAll("button")) {
+    const s = +b.dataset.s;
+    b.classList.toggle("on", s === seconds);
+  }
+  const n = Math.min(seconds, Math.max(1, Math.round(buffered || 0)));
+  $("keeplbl").textContent = t("keepLast", [String(buffered >= seconds ? seconds : n)]);
+  $("keeplbl2").textContent = t("keepLast", [String(seconds)]);
+}
+
+function render() {
+  if (!status) return;
+  const { app, capture: c } = status;
+  renderApp(app);
+  if (!busy) {
+    if (c.capturing && c.tabId !== tab.id) {
+      show("other"); $("othertitle").textContent = c.title || "?";
+      $("switch").hidden = !capturable(tab.url);
+    } else if (c.capturing && c.recording) {
+      show("rec"); $("rectime").textContent = fmt(c.recorded); $("lvl2").style.width = `${Math.min(100, c.peak * 140)}%`;
+    } else if (c.capturing) {
+      show("rew"); $("mem").textContent = t("inMemory", [fmt(Math.min(c.buffered, 60))]);
+      $("lvl").style.width = `${Math.min(100, c.peak * 140)}%`;
+    } else if (!capturable(tab.url)) {
+      show("blocked");
+    } else {
+      show("idle");
+    }
+  }
+  renderSeconds(c.buffered);
+}
+
+async function refresh() {
+  status = await bg("status");
+  render();
+}
+
+async function act(fn) {
+  if (busy) return;
+  busy = true;
+  for (const b of document.querySelectorAll("button")) b.disabled = true;
+  try { await fn(); } catch (e) { say(t("errGeneric", [String(e.message || e)]), "err"); }
+  busy = false;
+  for (const b of document.querySelectorAll("button")) b.disabled = false;
+  await refresh();
+}
+
+function afterKeep(r) {
+  if (!r || !r.ok) say(r && r.error === "silence" ? t("errSilence") : t("errGeneric", [r && r.error || "?"]), "err");
+  else if (r.sent) say(`✓ ${t("sentTitle")}`, "ok");
+  else say(t("savedBody"), "ok");
+}
+
+async function start(record) {
+  const r = await bg("start", { tab: { id: tab.id, title: tab.title }, record });
+  if (r && r.error) throw new Error(r.error);
+}
+
+$("rewind").onclick = () => act(() => start(false));
+$("record").onclick = () => act(() => start(true));
+$("switch").onclick = () => act(() => start(false));
+$("recnow").onclick = () => act(() => bg("record", { on: true }));
+$("cancel").onclick = () => act(() => bg("record", { on: false }));
+$("stop").onclick = () => act(() => bg("stop"));
+$("keep").onclick = () => act(async () => { say(t("sending")); afterKeep(await bg("keep", { seconds })); });
+$("keepother").onclick = $("keep").onclick;
+$("send").onclick = () => act(async () => { say(t("sending")); afterKeep(await bg("keep", { fromRecord: true })); });
+$("pair").onclick = () => act(async () => {
+  say(t("connecting"));
+  const r = await bg("pair");
+  say(r.ok ? `✓ ${t("appOnline")}` : t("pairDenied"), r.ok ? "ok" : "err");
+});
+$("edit").onchange = (e) => bg("set", { values: { edit: e.target.checked } });
+for (const b of $("secs").querySelectorAll("button")) {
+  b.onclick = () => { seconds = +b.dataset.s; bg("set", { values: { seconds } }); render(); };
+}
+
+(async () => {
+  [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  $("tabtitle").textContent = tab.title || tab.url || "";
+  $("favicon").src = tab.favIconUrl || "icons/icon16.png";
+  $("favicon").onerror = () => { $("favicon").src = "icons/icon16.png"; };
+  await refresh();
+  seconds = status.settings.seconds || 30;
+  $("edit").checked = status.settings.edit !== false;
+  $("keys").textContent = t("shortcuts", [status.keepKey.replace("Shift", "⇧")]);
+  render();
+  let n = 0;
+  setInterval(async () => {
+    if (busy) return;
+    if (++n % 8 === 0) return refresh();            // Boomsy : toutes les ~3 s
+    status.capture = await bg("capture"); render();  // niveau et temps : en continu
+  }, 400);
+})();

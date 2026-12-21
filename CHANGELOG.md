@@ -2,6 +2,19 @@
 
 The text under each version heading goes into the GitHub Release description, followed by the French version from [CHANGELOG.fr.md](CHANGELOG.fr.md). The app's update window shows the one that matches the user's language.
 
+## Boomsy 4.5.1
+
+### Open source
+- **Boomsy is open source again**, under the GNU GPL v3. All the code is now on GitHub (https://github.com/qrn-systems/Boomsy): you can read it, build Boomsy yourself, and propose improvements with a pull request. Boomsy stays free, and official installers are still signed by QRN Systems.
+- The installer shows the new license, and the About window and loading screen mention it, with a link to the source code.
+- New guides to take part: how to contribute (CONTRIBUTING.md) and the code of conduct, in English and French.
+- The noise removal module is now called **Smart noise removal**.
+
+### Fluxer first
+- Boomsy now uses **Fluxer** as its example voice chat everywhere: setup assistant, Settings → Voice chat, installer and README. The Fluxer voice settings are explained (Voice processing → Custom, noise suppression off).
+- **Copy for Discord** becomes **Copy for Fluxer**: paste a sound or your recap image into Fluxer with Ctrl+V.
+- The setup assistant button now opens Fluxer.
+
 ## Boomsy 4.5.0
 
 **First official release of Boomsy.** It's brand new, so you may run into a few bugs or some instability: tell us on the Boomsy Community server on Fluxer (https://fluxer.gg/3VUMqnJb) or report a bug on GitHub. Thank you!
@@ -190,7 +203,7 @@ The text under each version heading goes into the GitHub Release description, fo
 
 ### Voice studio
 - **Auto-tune**: key, major/minor scale, speed (instant = robot singer effect).
-- **AI noise removal**: removes keyboard, fan, hiss… and mutes your mic when you're not talking.
+- **Smart noise removal**: removes keyboard, fan, hiss… and mutes your mic when you're not talking.
 - Bass / mid / treble **equalizer**.
 - New **Auto-tune** and **Studio voice** presets.
 - **Per-preset hotkeys**: right-click a preset → switch voices mid-game.

@@ -1,0 +1,143 @@
+# Compile Boomsy sur Windows à chaque PR et à chaque push sur main :
+# tests Python, exécutable PyInstaller, installateur NSIS (non signé), installation silencieuse,
+# lancement de l'app installée en mode autotest, puis désinstallation.
+# Ne teste pas le son réel (pas de carte son, de VB-Cable ni de chat vocal sur les machines GitHub).
+name: Windows
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+
+      - name: Dépendances Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r app/requirements.txt pytest
+
+      - name: Récupérer rnnoise.dll
+        working-directory: app
+        run: |
+          if (Test-Path get_rnnoise.py) {
+            python get_rnnoise.py --windows
+          } else {
+            # get_rnnoise.py n'est pas encore sur cette branche : même roue épinglée, même empreinte
+            $url = "https://files.pythonhosted.org/packages/e3/a0/d15da42873e1a8474c9147de59845345ba91e495e6a2f505dfd30d39cfde/pyrnnoise-0.4.6-py3-none-win_amd64.whl"
+            $sha = "f34c07815581e110a84e820e7abf452578ad6d2d8af4b4178e2541d247e2d634"
+            Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\pyrnnoise.whl"
+            $got = (Get-FileHash "$env:RUNNER_TEMP\pyrnnoise.whl" -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $sha) { throw "Empreinte SHA-256 inattendue : $got" }
+            Expand-Archive "$env:RUNNER_TEMP\pyrnnoise.whl" "$env:RUNNER_TEMP\pyrnnoise"
+            Copy-Item "$env:RUNNER_TEMP\pyrnnoise\pyrnnoise-0.4.6.data\purelib\pyrnnoise\rnnoise.dll" .
+          }
+          Get-Item rnnoise.dll | Format-List Name, Length
+
+      - name: Tests Python
+        env:
+          BOOMSY_REQUIRE_RNNOISE: "1"
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest tests -v
+
+      - name: Tests de l'extension navigateur
+        run: node --test tests/extension/wav.test.mjs
+
+      - name: Compiler Boomsy.exe (PyInstaller)
+        working-directory: app
+        run: |
+          pyinstaller --noconfirm --onedir --windowed --name Boomsy --icon icon.ico `
+            --add-data "icon.png;." --add-data "logo_S.png;." --add-data "wordmark.png;." `
+            --add-data "tray_32.png;." --add-data "tray_64.png;." --add-data "tray_muted_32.png;." --add-data "tray_muted_64.png;." `
+            --add-binary "rnnoise.dll;." --add-data "THIRD-PARTY-NOTICES.txt;." --add-data "RNNOISE-LICENSE.txt;." --add-data "fonts;fonts" --add-data "extension;extension" `
+            --collect-data soundcard --hidden-import _cffi_backend `
+            main.py
+          Get-Item dist\Boomsy\Boomsy.exe | Format-List Name, Length
+
+      - name: Lancer l'exe compilé (autotest)
+        run: ./ci/smoke-exe.ps1 -Exe app\dist\Boomsy\Boomsy.exe -Out ci-out\shots-dist
+
+      - name: Installer NSIS
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+            "C:\Program Files (x86)\NSIS" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          }
+
+      - name: Construire l'installateur (non signé)
+        run: |
+          makensis -INPUTCHARSET UTF8 "-DSRC=$env:GITHUB_WORKSPACE\app\dist\Boomsy" installer\Boomsy.nsi
+          $setup = Get-ChildItem installer\Boomsy-Setup-*.exe | Select-Object -First 1
+          if (-not $setup) { throw "Installateur introuvable" }
+          "SETUP=$($setup.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          $setup | Format-List Name, Length
+
+      - name: Installation silencieuse
+        run: |
+          $p = Start-Process -FilePath $env:SETUP -ArgumentList "/S" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installateur : code $($p.ExitCode)" }
+          $dir = (Get-ItemProperty "HKLM:\Software\QRN Systems\Boomsy").InstallDir
+          if (-not (Test-Path "$dir\Boomsy.exe")) { throw "Boomsy.exe absent de $dir" }
+          if (-not (Test-Path "$dir\_internal\rnnoise.dll")) { throw "rnnoise.dll absent de l'installation" }
+          if (-not (Test-Path "$dir\Uninstall.exe")) { throw "Uninstall.exe absent" }
+          "INSTDIR=$dir" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          Write-Host "Installé dans $dir"
+
+      - name: Lancer l'app installée (autotest)
+        run: ./ci/smoke-exe.ps1 -Exe "$env:INSTDIR\Boomsy.exe" -Out ci-out\shots-installed
+
+      - name: Désinstallation silencieuse
+        run: |
+          $p = Start-Process -FilePath "$env:INSTDIR\Uninstall.exe" -ArgumentList "/S _?=$env:INSTDIR" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Désinstallateur : code $($p.ExitCode)" }
+          if (Test-Path "$env:INSTDIR\Boomsy.exe") { throw "Boomsy.exe toujours présent après désinstallation" }
+          if (Test-Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Boomsy") { throw "Clé de désinstallation toujours présente" }
+          Write-Host "Désinstallé"
+
+      - name: Copier le journal d'erreur éventuel
+        if: always()
+        run: |
+          New-Item -ItemType Directory -Force ci-out | Out-Null
+          Copy-Item "$env:APPDATA\Boomsy\erreur.log" ci-out\ -ErrorAction SilentlyContinue
+
+      # Un quota de stockage atteint ne doit pas faire échouer un build qui a réussi.
+      - name: Captures d'écran et journaux
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: boomsy-windows-captures
+          path: ci-out/
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Installateur (non signé, pour test)
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boomsy-Setup-non-signe
+          path: installer/Boomsy-Setup-*.exe
+          retention-days: 2

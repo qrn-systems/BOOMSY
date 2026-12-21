@@ -1,0 +1,293 @@
+# Publie une mise à jour de Boomsy quand un tag v* (ex. v4.1.0) est poussé :
+# tests, exécutable PyInstaller, installateur NSIS signé avec le certificat QRN Systems,
+# vérification de la signature (même empreinte que celle épinglée dans l'app), test d'installation,
+# puis création de la Release GitHub avec le Setup et les nouveautés de CHANGELOG.md.
+# Les Boomsy installés proposent alors la mise à jour (voir docs/PUBLIER-UNE-MISE-A-JOUR.md).
+#
+# Lancement manuel (Actions > Release > Run workflow) :
+#   - par défaut, fait tout sauf publier : le Setup signé est seulement dans les artefacts du run ;
+#   - avec « Publier » coché, sur main : crée le tag v<version de app/main.py> et publie la Release.
+#
+# Une version publiée est annoncée sur le serveur Fluxer (#announcements / #annonces et notes de version).
+# Secret facultatif : FLUXER_BOT_TOKEN, le jeton du bot Boomsy (sans lui, pas d'annonce sur Fluxer).
+#
+# Secrets requis (Settings > Secrets and variables > Actions) :
+#   QRN_PFX_BASE64   le fichier qrn-systems.pfx encodé en base64
+#   QRN_PFX_PASSWORD son mot de passe
+# Secret facultatif :
+#   VT_API_KEY       clé d'API VirusTotal (compte gratuit) : le Setup y est envoyé à la publication
+#
+# Code dans un dépôt privé (voir docs/DEPOT-PRIVE.md) : si la variable RELEASES_REPO est définie
+# (ex. qrn-systems/Boomsy), la Release est publiée dans ce dépôt public avec le secret RELEASES_TOKEN,
+# et le tag v<version> est aussi créé ici pour garder l'historique.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: "Publier la Release (crée le tag v<version>, seulement depuis main)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Le dépôt public open source reçoit ses Releases du dépôt de travail : rien à faire ici dans une copie.
+    if: github.repository != 'qrn-systems/Boomsy' && !github.event.repository.fork
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+      PUBLISH: ${{ (github.event_name == 'push' || (inputs.publier && github.ref == 'refs/heads/main')) && 'true' || 'false' }}
+      TAG_PUSH: ${{ startsWith(github.ref, 'refs/tags/') && 'true' || 'false' }}
+      # Dépôt où la Release est publiée : celui que les Boomsy installés interrogent.
+      RELEASES_REPO: ${{ vars.RELEASES_REPO != '' && vars.RELEASES_REPO || github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Ne pas laisser le jeton GitHub dans .git/config pendant les étapes suivantes
+          persist-credentials: false
+
+      - name: Vérifier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          $app = [regex]::Match((Get-Content -Raw app\main.py), '(?m)^VERSION\s*=\s*"([^"]+)"').Groups[1].Value
+          $nsi = [regex]::Match((Get-Content -Raw installer\Boomsy.nsi), '!define\s+VERSION\s+"([^"]+)"').Groups[1].Value
+          Write-Host "app/main.py : $app   installer/Boomsy.nsi : $nsi"
+          if (-not $app -or $app -ne $nsi) { throw "Les versions de app/main.py ($app) et installer/Boomsy.nsi ($nsi) ne correspondent pas" }
+          if ($env:PUBLISH -eq "true") {
+            $tag = if ($env:TAG_PUSH -eq "true") { "${{ github.ref_name }}" } else { "v$app" }
+            if ($tag -ne "v$app") { throw "Le tag $tag ne correspond pas à la version de l'app (v$app)" }
+            git merge-base --is-ancestor HEAD origin/main
+            if ($LASTEXITCODE -ne 0) { throw "Le tag $tag ne pointe pas sur un commit de main" }
+            if ($env:TAG_PUSH -ne "true") {
+              gh api "repos/${{ github.repository }}/git/refs/tags/$tag" *> $null
+              if ($LASTEXITCODE -eq 0) { throw "Le tag $tag existe déjà : augmente la version avant de publier" }
+            }
+            if ($env:RELEASES_REPO -ne "${{ github.repository }}") {
+              if (-not $env:PUBLIC_TOKEN) { throw "Secret RELEASES_TOKEN absent : voir docs/DEPOT-PRIVE.md" }
+              $env:GH_TOKEN = $env:PUBLIC_TOKEN
+            }
+            gh release view $tag --repo $env:RELEASES_REPO *> $null
+            if ($LASTEXITCODE -eq 0) { throw "La Release $tag existe déjà dans $env:RELEASES_REPO" }
+            $global:LASTEXITCODE = 0
+          }
+          "TAG=v$app" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "VERSION=$app" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+
+      - name: Nouveautés (CHANGELOG.md + CHANGELOG.fr.md)
+        run: python ci/release-notes.py $env:VERSION "$env:RUNNER_TEMP\notes.md"
+
+      - name: Dépendances Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r app/requirements.txt pytest
+
+      - name: Récupérer rnnoise.dll
+        working-directory: app
+        run: |
+          python get_rnnoise.py --windows
+          Get-Item rnnoise.dll | Format-List Name, Length
+
+      - name: Tests Python
+        env:
+          BOOMSY_REQUIRE_RNNOISE: "1"
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest tests -v
+
+      - name: Compiler Boomsy.exe (PyInstaller)
+        working-directory: app
+        run: |
+          pyinstaller --noconfirm --onedir --windowed --name Boomsy --icon icon.ico `
+            --add-data "icon.png;." --add-data "logo_S.png;." --add-data "wordmark.png;." `
+            --add-data "tray_32.png;." --add-data "tray_64.png;." --add-data "tray_muted_32.png;." --add-data "tray_muted_64.png;." `
+            --add-binary "rnnoise.dll;." --add-data "THIRD-PARTY-NOTICES.txt;." --add-data "RNNOISE-LICENSE.txt;." --add-data "fonts;fonts" --add-data "extension;extension" `
+            --collect-data soundcard --hidden-import _cffi_backend `
+            main.py
+          Get-Item dist\Boomsy\Boomsy.exe | Format-List Name, Length
+
+      - name: Lancer l'exe compilé (autotest)
+        run: ./ci/smoke-exe.ps1 -Exe app\dist\Boomsy\Boomsy.exe -Out ci-out\shots-dist
+
+      - name: Charger le certificat QRN Systems
+        env:
+          PFX_B64: ${{ secrets.QRN_PFX_BASE64 }}
+          PFX_PASS: ${{ secrets.QRN_PFX_PASSWORD }}
+        run: |
+          if (-not $env:PFX_B64 -or -not $env:PFX_PASS) {
+            throw "Secrets QRN_PFX_BASE64 / QRN_PFX_PASSWORD absents : voir docs/PUBLIER-UNE-MISE-A-JOUR.md"
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP "qrn-systems.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:PFX_B64 -replace '\s', '')))
+          ./ci/verify-signature.ps1 -Pfx $pfx -Password $env:PFX_PASS
+          "QRN_PFX=$pfx" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Signer Boomsy.exe
+        env:
+          QRN_PASS: ${{ secrets.QRN_PFX_PASSWORD }}
+          QRN_TSA: http://timestamp.digicert.com
+        run: |
+          ./installer/sign.ps1 app\dist\Boomsy\Boomsy.exe
+          ./ci/verify-signature.ps1 -File app\dist\Boomsy\Boomsy.exe
+
+      - name: Installer NSIS
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+            "C:\Program Files (x86)\NSIS" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          }
+
+      - name: Construire et signer l'installateur
+        env:
+          QRN_PASS: ${{ secrets.QRN_PFX_PASSWORD }}
+          QRN_TSA: http://timestamp.digicert.com
+        run: |
+          makensis -INPUTCHARSET UTF8 "-DSRC=$env:GITHUB_WORKSPACE\app\dist\Boomsy" "-DSIGN=$env:GITHUB_WORKSPACE\installer\sign.cmd" installer\Boomsy.nsi
+          if ($LASTEXITCODE -ne 0) { throw "makensis : code $LASTEXITCODE" }
+          $setup = Get-Item "installer\Boomsy-Setup-$env:VERSION.exe"
+          "SETUP=$($setup.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          $setup | Format-List Name, Length
+
+      - name: Supprimer le certificat de la machine
+        if: always()
+        run: Remove-Item -Force -ErrorAction SilentlyContinue "$env:RUNNER_TEMP\qrn-systems.pfx"
+
+      - name: Vérifier la signature (empreinte épinglée dans l'app)
+        run: ./ci/verify-signature.ps1 -File $env:SETUP
+
+      - name: Installation silencieuse
+        run: |
+          $p = Start-Process -FilePath $env:SETUP -ArgumentList "/S" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installateur : code $($p.ExitCode)" }
+          $dir = (Get-ItemProperty "HKLM:\Software\QRN Systems\Boomsy").InstallDir
+          if (-not (Test-Path "$dir\Boomsy.exe")) { throw "Boomsy.exe absent de $dir" }
+          if (-not (Test-Path "$dir\_internal\rnnoise.dll")) { throw "rnnoise.dll absent de l'installation" }
+          ./ci/verify-signature.ps1 -File "$dir\Boomsy.exe"
+          ./ci/verify-signature.ps1 -File "$dir\Uninstall.exe"
+          "INSTDIR=$dir" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Lancer l'app installée (autotest)
+        run: ./ci/smoke-exe.ps1 -Exe "$env:INSTDIR\Boomsy.exe" -Out ci-out\shots-installed
+
+      - name: Désinstallation silencieuse
+        run: |
+          $p = Start-Process -FilePath "$env:INSTDIR\Uninstall.exe" -ArgumentList "/S _?=$env:INSTDIR" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Désinstallateur : code $($p.ExitCode)" }
+          if (Test-Path "$env:INSTDIR\Boomsy.exe") { throw "Boomsy.exe toujours présent après désinstallation" }
+
+      - name: Setup signé (artefact)
+        # en publication, le Setup part dans la Release : un quota d'artefacts plein ne doit pas la bloquer
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: Boomsy-Setup-${{ env.VERSION }}-signe
+          path: installer/Boomsy-Setup-*.exe
+          retention-days: 14
+
+      - name: Empreinte SHA-256 et VirusTotal
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          # Empreinte ajoutée aux nouveautés avec le lien VirusTotal (voir docs/PUBLIER-UNE-MISE-A-JOUR.md).
+          $sha = (Get-FileHash -Algorithm SHA256 $env:SETUP).Hash.ToLower()
+          python ci/release-notes.py $env:VERSION "$env:RUNNER_TEMP\notes.md" --sha256 $sha
+          if ($LASTEXITCODE -ne 0) { throw "release-notes.py : code $LASTEXITCODE" }
+          # Envoi du Setup à VirusTotal (secret VT_API_KEY facultatif) pour que le lien affiche
+          # l'analyse dès la sortie. Seulement à la publication ; un échec n'empêche pas la Release.
+          if ($env:PUBLISH -eq 'true' -and $env:VT_API_KEY) {
+            try {
+              $h = @{ "x-apikey" = $env:VT_API_KEY }
+              $upload = (Invoke-RestMethod -Headers $h -Uri "https://www.virustotal.com/api/v3/files/upload_url").data
+              curl.exe -sS --fail -H "x-apikey: $env:VT_API_KEY" -F "file=@$env:SETUP" $upload | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw "curl : code $LASTEXITCODE" }
+              Write-Host "Envoyé à VirusTotal : https://www.virustotal.com/gui/file/$sha"
+            } catch {
+              Write-Host "::warning::Envoi à VirusTotal impossible ($_). Le lien marchera dès que le fichier y sera analysé."
+            }
+          }
+
+      - name: Essai sans publier (brouillon privé)
+        # Sans « Publier » : le Setup signé est mis dans un BROUILLON de Release du dépôt des Releases.
+        # Un brouillon n'est visible que des membres du dépôt et n'est jamais proposé par les apps
+        # (elles ne lisent que la dernière Release publiée). À supprimer après l'essai.
+        if: env.PUBLISH != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if ($env:RELEASES_REPO -ne "${{ github.repository }}" -and $env:PUBLIC_TOKEN) { $env:GH_TOKEN = $env:PUBLIC_TOKEN }
+          $tag = "essai-$env:VERSION-${{ github.run_number }}"
+          gh release create $tag $env:SETUP --repo $env:RELEASES_REPO --draft `
+            --title "Essai Boomsy $env:VERSION (non publié)" --notes-file "$env:RUNNER_TEMP\notes.md"
+          if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Brouillon d'essai non créé (code $LASTEXITCODE)" ; exit 0 }
+          Write-Host "Brouillon d'essai : https://github.com/$env:RELEASES_REPO/releases"
+
+      - name: Publier la Release GitHub
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if ($env:RELEASES_REPO -eq "${{ github.repository }}") {
+            # Sur un push de tag, le tag existe ; sinon gh le crée sur le commit testé.
+            gh release create $env:TAG $env:SETUP `
+              --repo $env:RELEASES_REPO --target $env:GITHUB_SHA --latest `
+              --title "Boomsy $env:VERSION" --notes-file "$env:RUNNER_TEMP\notes.md"
+          } else {
+            # Code privé : le tag est créé ici sur le commit testé (s'il n'existe pas déjà),
+            # puis la Release est publiée dans le dépôt public, sur sa branche principale.
+            if ($env:TAG_PUSH -ne "true") {
+              gh api "repos/${{ github.repository }}/git/refs" -f "ref=refs/tags/$env:TAG" -f "sha=$env:GITHUB_SHA" | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw "Création du tag $env:TAG : code $LASTEXITCODE" }
+            }
+            $env:GH_TOKEN = $env:PUBLIC_TOKEN
+            gh release create $env:TAG $env:SETUP `
+              --repo $env:RELEASES_REPO --latest `
+              --title "Boomsy $env:VERSION" --notes-file "$env:RUNNER_TEMP\notes.md"
+          }
+          if ($LASTEXITCODE -ne 0) { throw "gh release create : code $LASTEXITCODE" }
+          # brouillons d'essai devenus inutiles (jeton du dépôt des Releases)
+          if ($env:RELEASES_REPO -ne "${{ github.repository }}") { $env:GH_TOKEN = $env:PUBLIC_TOKEN }
+          $drafts = gh release list --repo $env:RELEASES_REPO --limit 100 --json name,tagName,isDraft | ConvertFrom-Json
+          foreach ($d in $drafts) {
+            if ($d.isDraft -and $d.name -like "Essai Boomsy*") { gh release delete $d.tagName --repo $env:RELEASES_REPO --yes }
+          }
+          $global:LASTEXITCODE = 0
+          Write-Host "Publiée : https://github.com/$env:RELEASES_REPO/releases/tag/$env:TAG"
+
+      - name: Annoncer sur le serveur Fluxer
+        if: env.PUBLISH == 'true'
+        env:
+          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
+        run: python ci/fluxer-announce.py $env:VERSION "https://github.com/$env:RELEASES_REPO/releases/tag/$env:TAG"
+
+      - name: Captures d'écran et journaux
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: boomsy-release-captures
+          path: ci-out/
+          if-no-files-found: ignore
+          retention-days: 14
