@@ -5,6 +5,9 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ## Boomsy 4.5.1
 
+### Nouveau
+- **Rejoindre la communauté** : un bouton au logo Fluxer dans la barre du haut (à côté de À propos) et dans la fenêtre À propos ouvre le serveur Boomsy Community sur Fluxer, pour l'aide, les presets et les nouveautés. Aucun compte n'est demandé pour utiliser Boomsy.
+
 ### Open source
 - **Boomsy redevient open source**, sous licence GNU GPL v3. Tout le code est maintenant sur GitHub (https://github.com/qrn-systems/Boomsy) : tu peux le lire, compiler Boomsy toi-même et proposer des améliorations avec une pull request. Boomsy reste gratuit, et les installateurs officiels sont toujours signés par QRN Systems.
 - L'installateur affiche la nouvelle licence, et la fenêtre À propos et l'écran de chargement la mentionnent, avec un lien vers le code source.

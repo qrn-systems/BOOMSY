@@ -901,4 +901,7 @@ EN = {
     'Vocal (câble)': 'Voice (cable)',
     'Vocal': 'Voice',
     'Chat vocal': 'Voice chat',
+    "Rejoindre la communauté Boomsy sur Fluxer": "Join the Boomsy community on Fluxer",
+    "Rejoindre la communauté": "Join the community",
+    "Boomsy Community sur Fluxer : aide, presets, nouveautés": "Boomsy Community on Fluxer: help, presets, news",
 }

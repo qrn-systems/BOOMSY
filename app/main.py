@@ -46,7 +46,7 @@ import applog
 from applog import log
 from dsp import PRESETS, DEFAULT_FX, merged_preset
 from splash import Splash, paint_wordmark, paint_qrn_mark, spaced, BRAND, YEAR, draw_pix, wordmark_rect, paint_brand_text, asset
-from widgets import (ACCENT_FG, install_wheel_guard, load_fonts, mono_font, sentence, BG, SURFACE, SURFACE2, SURFACE3, BORDER, TEXT, MUTED, DIM, ACCENT, ACCENT2, OK, DANGER, WARN,
+from widgets import (ACCENT_FG, FLUXER_BLUE, install_wheel_guard, load_fonts, mono_font, sentence, BG, SURFACE, SURFACE2, SURFACE3, BORDER, TEXT, MUTED, DIM, ACCENT, ACCENT2, OK, DANGER, WARN,
                      PAD_GRADIENTS, font, icon, icon_pixmap, Button, Toggle, Knob, Meter, Pad, FlowGrid, Chip, Scope,
                      FlowRow, Segmented, Toast, shadow, SideItem, FolderItem, ParamSlider, PresetTile, install_reset,
                      HoverAnim, mix, accent_border, value_anim, run_anim, animated_switch, crossfade, reveal, fade_window_in,
@@ -61,6 +61,8 @@ APP_NAME = "Boomsy"
 VERSION = "4.5.1"
 # Page de Boomsy Clip sur le Chrome Web Store, une fois publiée (vide : installation en mode développeur).
 EXTENSION_STORE_URL = ""
+# Serveur Fluxer « Boomsy Community » (invitation permanente)
+COMMUNITY_URL = "https://fluxer.gg/3VUMqnJb"
 
 # ----------------------------------------------------------------------------- chemins
 def resource(name):
@@ -825,6 +827,9 @@ class TitleBar(QFrame):
         for d in self.dots:
             h.addWidget(d); h.addSpacing(8)
         h.addSpacing(6)
+        comm = WinButton("fluxer"); comm.setToolTip(_("Rejoindre la communauté Boomsy sur Fluxer"))
+        comm.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
+        h.addWidget(comm)
         info = WinButton("info"); info.setToolTip(_('À propos de {a0}', a0=(APP_NAME)))
         info.clicked.connect(win.show_about)
         h.addWidget(info)
@@ -941,8 +946,12 @@ class AboutDialog(QDialog):
         outer.addWidget(body, 1)
         chk = Button(_("Rechercher des mises à jour"), "refresh", "ghost")
         chk.clicked.connect(lambda: (self.accept(), parent.updates_button()))
+        comm = Button(_("Rejoindre la communauté"), None, "ghost")
+        comm.setIcon(icon("fluxer", FLUXER_BLUE, 18)); comm.setIconSize(QSize(18, 18))
+        comm.setToolTip(_("Boomsy Community sur Fluxer : aide, presets, nouveautés"))
+        comm.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
         ok = Button(_("Fermer"), None, "primary"); ok.setFixedWidth(130); ok.clicked.connect(self.accept)
-        outer.addWidget(dialog_footer([chk], [ok]))
+        outer.addWidget(dialog_footer([chk, comm], [ok]))
 
     def _paint_hdr(self, w):
         p = QPainter(w)

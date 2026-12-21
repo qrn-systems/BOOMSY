@@ -44,7 +44,7 @@
     <td width="33%" valign="top"><h4>🎮 Made for gaming</h4>A mini player and a sound wheel that stay on top of your game.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><h4>📦 Easy to share</h4>Export your board as a <code>.boomsy</code> file. Your friends open it with a double-click.</td>
+    <td width="33%" valign="top"><h4>📦 Easy to share</h4>Export your board as a <code>.boomsy</code> file. Your friends open it with a double-click. The <b>Join the community</b> button in the app opens our Fluxer server.</td>
     <td width="33%" valign="top"><h4>💚 Free and open source</h4>All the code is here under the GNU GPL v3. The interface is in English and French.</td>
     <td width="33%" valign="top"><h4>🔐 Signed and safe</h4>Installer and automatic updates signed by QRN Systems, checked before anything is installed.</td>
   </tr>

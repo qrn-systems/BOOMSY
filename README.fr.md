@@ -44,7 +44,7 @@
     <td width="33%" valign="top"><h4>🎮 Pensé pour le jeu</h4>Un mini lecteur et une roue de sons qui restent au-dessus du jeu.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><h4>📦 Facile à partager</h4>Exporte ton board en fichier <code>.boomsy</code> : tes potes l'ouvrent d'un double-clic.</td>
+    <td width="33%" valign="top"><h4>📦 Facile à partager</h4>Exporte ton board en fichier <code>.boomsy</code> : tes potes l'ouvrent d'un double-clic. Le bouton <b>Rejoindre la communauté</b> de l'app ouvre notre serveur Fluxer.</td>
     <td width="33%" valign="top"><h4>💚 Gratuit et open source</h4>Tout le code est ici, sous licence GNU GPL v3. L'interface est en français et en anglais.</td>
     <td width="33%" valign="top"><h4>🔐 Signé et sûr</h4>Installateur et mises à jour automatiques signés par QRN Systems, vérifiés avant toute installation.</td>
   </tr>

@@ -4,6 +4,9 @@ The text under each version heading goes into the GitHub Release description, fo
 
 ## Boomsy 4.5.1
 
+### New
+- **Join the community**: a button with the Fluxer logo in the top bar (next to About) and in the About window opens the Boomsy Community server on Fluxer, for help, presets and news. No account is needed to use Boomsy.
+
 ### Open source
 - **Boomsy is open source again**, under the GNU GPL v3. All the code is now on GitHub (https://github.com/qrn-systems/Boomsy): you can read it, build Boomsy yourself, and propose improvements with a pull request. Boomsy stays free, and official installers are still signed by QRN Systems.
 - The installer shows the new license, and the About window and loading screen mention it, with a link to the source code.
