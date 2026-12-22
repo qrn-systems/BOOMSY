@@ -41,7 +41,7 @@
   <tr>
     <td width="33%" valign="top"><h4>✂️ Éditeur de son</h4>Découpe, hauteur, vitesse, effets et répétition, entendus en direct. Capture le son du PC et garde-le comme son.</td>
     <td width="33%" valign="top"><h4>📱 Télécommande et streaming</h4>Ton board sur ton téléphone avec un QR code. Compatible Stream Deck, overlay OBS, manette et pad MIDI.</td>
-    <td width="33%" valign="top"><h4>🎮 Pensé pour le jeu</h4>Un mini lecteur et une roue de sons qui restent au-dessus du jeu.</td>
+    <td width="33%" valign="top"><h4>🎮 Pensé pour le jeu</h4>Un mini lecteur et une roue de sons qui restent au-dessus du jeu. De petits sons, dans ton casque seulement, te disent si ton micro est coupé.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><h4>📦 Facile à partager</h4>Exporte ton board en fichier <code>.boomsy</code> : tes potes l'ouvrent d'un double-clic. Le bouton <b>Communauté</b>, en haut de l'app, ouvre notre serveur Fluxer.</td>

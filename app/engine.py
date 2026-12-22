@@ -20,6 +20,7 @@ else:
 
 from dsp import VoiceFX, MicEQ, SR
 from i18n import _
+from vbcable import is_installed
 
 BLOCK = 480  # 10 ms
 log = logging.getLogger("boomsy.audio")
@@ -460,6 +461,7 @@ class Bus:
     def __init__(self, engine, device, kind):
         self.engine, self.kind = engine, kind
         self.voices = []          # Voice en cours
+        self.ui_voices = []       # sons de l'interface (casque seulement, volume à part)
         self.voice_ring = JitterBuffer(engine.jitter_frames())
         info = sd.query_devices(device)
         self.device_name = info["name"]
@@ -494,6 +496,9 @@ class Bus:
             out *= e.monitor_vol
             if e.hear_self:
                 out += self.voice_ring.read(frames) * e.self_monitor_vol
+            if self.ui_voices:
+                with e.lock:
+                    self.ui_voices = [v for v in self.ui_voices if v.mix_into(out, frames)]
         if self.limiter is not None:
             try:
                 out = np.ascontiguousarray(self.limiter.process(out.T, SR, reset=False).T)
@@ -551,6 +556,7 @@ class AudioEngine:
         self.rec_chunks = []
         self._fx_error_logged = False
         self.replay = ReplayBuffer(30)
+        self.last_play = 0.0      # moment du dernier son lancé (évite un clic d'interface par-dessus)
 
     def latency_s(self):
         return self.buffer_ms / 1000.0
@@ -617,6 +623,7 @@ class AudioEngine:
         """mode : « restart » relance ce son s'il joue déjà, « overlap » le superpose à lui-même,
         « solo » arrête tous les autres sons d'abord (avec un fondu)."""
         sid = next(self._ids)
+        self.last_play = time.monotonic()
         with self.lock:
             for b in self.buses:
                 if monitor_only and b.kind != "monitor":
@@ -626,6 +633,15 @@ class AudioEngine:
                         v.stop(FADE_OUT if mode == "solo" else 480)
                 b.voices.append(Voice(arr, gain, sid, exclusive_key, loop))
         return sid
+
+    def play_ui(self, arr, gain=1.0):
+        """Son de l'interface : dans le casque et nulle part ailleurs. Ni « Couper tous les sons », ni le
+        ducking, ni le volume des sons n'y touchent. Un casque réglé par erreur sur le câble vocal est ignoré."""
+        with self.lock:
+            for b in self.buses:
+                if b.kind == "monitor" and not is_installed([b.device_name]):
+                    del b.ui_voices[:-3]        # clics en rafale : quelques sons superposés au maximum
+                    b.ui_voices.append(Voice(arr, gain, 0, None))
 
     def duration(self, path):
         return len(self.load(path)) / SR

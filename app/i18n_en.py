@@ -903,6 +903,10 @@ EN = {
     'Chat vocal': 'Voice chat',
     "Rejoindre la communauté Boomsy sur Fluxer": "Join the Boomsy community on Fluxer",
     "Rejoindre la communauté": "Join the community",
+    "Sons de l'interface": "Interface sounds",
+    "Volume des sons de l'interface": "Interface sounds volume",
+    "Un petit son quand tu cliques, coupes ton micro ou enregistres. Dans ton casque seulement : tes amis ne les entendent pas.":
+        "A small sound when you click, mute your mic or record. In your headphones only: your friends don't hear them.",
     "Aide, presets et nouveautés sur Fluxer": "Help, presets and news on Fluxer",
     "Rejoindre": "Join",
     "Communauté": "Community",

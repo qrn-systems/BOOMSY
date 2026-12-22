@@ -4,6 +4,10 @@ The text under each version heading goes into the GitHub Release description, fo
 
 ## Boomsy 4.5.2
 
+### New
+- **Interface sounds**: Boomsy now answers with small round sounds when you click, flip a switch, add a sound to the board, change voice or record. Mic muted: two notes going down; mic back on: the same two going up, so you know where you stand without taking your eyes off your game.
+- They only play in your headphones, never in voice chat. Volume and on/off switch in Settings → General → Interface sounds.
+
 ### Explore
 - **Sounds from around the world**: trending sounds are no longer limited to France, they mix the charts of 18 countries. The "Trending FR" and "French memes" categories are now **Trending** and **Memes**.
 

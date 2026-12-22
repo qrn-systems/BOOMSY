@@ -41,6 +41,7 @@ import browserlink as browserlink_mod
 import profiles as profiles_mod
 import discord_rpc
 import padinput
+import uisounds
 import updater
 import applog
 from applog import log
@@ -78,6 +79,7 @@ DEFAULT_CFG = {
     "mic": None, "cable": None, "monitor": None,
     "sound_vol": 0.6, "monitor_vol": 0.5, "mic_vol": 1.0, "self_vol": 0.8,
     "mic_on": True, "hear_self": False, "fx_enabled": True, "normalize": True,
+    "ui_sounds": True, "ui_sounds_vol": 0.75,
     "hover_preview": True, "tour_done": False, "mic_eq": None, "preset_folders": {},
     "fx": None, "fx_preset": "Naturelle", "user_presets": {},
     "hotkeys": {"stop": "ctrl+alt+s", "mute": "ctrl+alt+m", "fx": "ctrl+alt+e", "random": None,
@@ -377,6 +379,7 @@ def _sanitize_config(cfg):
         favs.append(f)
     cfg["favorites"] = favs
     cfg["folders"] = [str(x)[:30] for x in cfg["folders"] if isinstance(x, str) and x.strip()]
+    cfg["ui_sounds_vol"] = max(0.05, min(1.0, cfg["ui_sounds_vol"]))
     if cfg.get("pad_size") not in PAD_SIZES:
         cfg["pad_size"] = "m"
     if cfg.get("board_view") not in ("grid", "list"):
@@ -1179,6 +1182,7 @@ class MainWindow(QMainWindow):
         e.mic_eq.set_params(c["mic_eq"])
         e.buffer_ms = int(c.get("buffer_ms", 40))
         e.duck_on, e.duck_db = bool(c.get("duck_on")), float(c.get("duck_db", -10.0))
+        self.ui_sounds = uisounds.install(uisounds.UiSounds(e, c["ui_sounds"], c["ui_sounds_vol"]))
         self._glitch_seen = 0
         self._glitch_hint_done = False
         e.fx.set_params(c["fx"])
@@ -1572,6 +1576,8 @@ class MainWindow(QMainWindow):
 
     def _toast(self, msg, err):
         self.toastw.show_msg(msg, err)
+        if err:
+            uisounds.play("erreur")
 
     def ui(self, fn):
         self.bridge.call.emit(fn)
@@ -2346,6 +2352,28 @@ class MainWindow(QMainWindow):
         sg.setColumnStretch(0, 1)
         il.addWidget(so)
 
+        us = card(); ug_ = QGridLayout(us); ug_.setContentsMargins(24, 20, 24, 20); ug_.setVerticalSpacing(12)
+        tv = QVBoxLayout(); tv.setSpacing(1)
+        tv.addWidget(label(_("Sons de l'interface"), 12, QFont.Bold))
+        tv.addWidget(label(_("Un petit son quand tu cliques, coupes ton micro ou enregistres. Dans ton casque seulement : "
+                             "tes amis ne les entendent pas."), 9, color=MUTED, wrap=True))
+        w_ = QWidget(); w_.setLayout(tv); ug_.addWidget(w_, 0, 0)
+        uv = QHBoxLayout(); uv.setSpacing(8)
+        self.ui_vol_sl = QSlider(Qt.Horizontal); self.ui_vol_sl.setRange(5, 100); self.ui_vol_sl.setFixedWidth(140)
+        self.ui_vol_sl.setValue(int(round(self.cfg["ui_sounds_vol"] * 100)))
+        self.ui_vol_sl.setToolTip(_("Volume des sons de l'interface"))
+        install_reset(self.ui_vol_sl, 75, text="75%")
+        self.ui_vol_sl.setEnabled(self.cfg["ui_sounds"])
+        self.ui_vol_lbl = label(f"{self.ui_vol_sl.value()}%", 9, color=MUTED); self.ui_vol_lbl.setFixedWidth(48)
+        self._ui_vol_timer = QTimer(self, singleShot=True, interval=250, timeout=lambda: uisounds.play("reussite"))
+        self.ui_vol_sl.valueChanged.connect(self.set_ui_sounds_vol)
+        uv.addWidget(self.ui_vol_sl); uv.addWidget(self.ui_vol_lbl)
+        w_ = QWidget(); w_.setLayout(uv); ug_.addWidget(w_, 0, 1)
+        self.ui_sounds_t = Toggle(self.cfg["ui_sounds"]); self.ui_sounds_t.toggled.connect(self.set_ui_sounds)
+        ug_.addWidget(self.ui_sounds_t, 0, 2, Qt.AlignRight)
+        ug_.setColumnStretch(0, 1)
+        il.addWidget(us)
+
         bk = card(); bkl = QVBoxLayout(bk); bkl.setContentsMargins(24, 20, 24, 20); bkl.setSpacing(10)
         bkl.addWidget(label(_("Sauvegarde et transfert"), 12, QFont.Bold))
         bkl.addWidget(label(_("Un seul fichier avec tous tes sons, ton board, tes dossiers, tes presets, tes combos, "
@@ -2676,7 +2704,8 @@ class MainWindow(QMainWindow):
                          _("Micro") if self.engine.mic_on else _("Micro coupé"))
         self.toast(_("Micro activé") if self.engine.mic_on else _("Micro coupé"))
         self.update_tray()
-        self.play_reaction("unmute" if self.engine.mic_on else "mute")
+        if not self.play_reaction("unmute" if self.engine.mic_on else "mute"):
+            uisounds.play("micro-actif" if self.engine.mic_on else "micro-coupe")
 
     def _ptt_poll(self, pressed=None):
         """Ouvre la voix tant que la touche push-to-talk est enfoncée (+ PTT_TAIL_S après)."""
@@ -2824,6 +2853,7 @@ class MainWindow(QMainWindow):
             self.fx_toggle.setCheckedSilent(on)
         self.update_fx_dot(); self.update_knob_looks(); self.save_later()
         self.update_tray()
+        uisounds.play("inter-on" if on else "inter-off")
 
     def set_hear_self(self, on):
         self.engine.hear_self = on
@@ -2872,8 +2902,20 @@ class MainWindow(QMainWindow):
         self.cfg["normalize"] = on
         self.save_later()
 
+    def set_ui_sounds(self, on):
+        self.ui_sounds.enabled = self.cfg["ui_sounds"] = bool(on)
+        self.ui_vol_sl.setEnabled(on)
+        self.save_later()
+
+    def set_ui_sounds_vol(self, v):
+        self.ui_vol_lbl.setText(f"{v}%")
+        self.ui_sounds.volume = self.cfg["ui_sounds_vol"] = v / 100
+        self.save_later()
+        self._ui_vol_timer.start()      # exemple au nouveau volume, une fois le curseur posé
+
     def stop_all(self):
         self.engine.stop_all()
+        uisounds.play("tout-couper")
         self.np_title.setText(_("Stop")); self.np_sub.setText(_("Tous les sons sont coupés"))
 
     def _set_stop_active(self, on):
@@ -2966,6 +3008,7 @@ class MainWindow(QMainWindow):
         self.refresh_presets(select=name)
         self.update_knob_looks(); self.update_fx_dot(); self.save_later()
         self.update_tray()
+        uisounds.play("effet-voix")
 
     def _mark_preset(self, select):
         """Change seulement le preset coché, sans reconstruire les listes (pas de saut pendant un réglage)."""
@@ -3766,6 +3809,7 @@ class MainWindow(QMainWindow):
         self.cfg["favorites"].append(fav)
         self.save_later(); self.refresh_board(); self.refresh_result_stars()
         self.toast(_('★ « {a0} » ajouté au board', a0=(name)))
+        uisounds.play("reussite")
 
         def job():
             try:
@@ -3804,6 +3848,7 @@ class MainWindow(QMainWindow):
         if not quiet:
             self.save_later(); self.refresh_board()
             self.toast(_("« {n} » ajouté au board", n=self.cfg["favorites"][-1]["name"]))
+            uisounds.play("reussite")
         return True
 
     def add_local_files(self, paths=None):
@@ -3813,6 +3858,7 @@ class MainWindow(QMainWindow):
         if n:
             self.save_later(); self.refresh_board()
             self.toast(_("{n} son(s) ajouté(s) dans « {f} »", n=n, f=self.current_folder_for_new()))
+            uisounds.play("reussite")
 
     def export_board(self, folder=None):
         favs = [f for f in self.cfg["favorites"] if folder is None or f.get("folder") == folder]
@@ -3858,6 +3904,8 @@ class MainWindow(QMainWindow):
         if skipped:
             msg += " • " + _("{n} déjà présent(s) ou illisible(s)", n=skipped)
         self.toast(msg + " ✓")
+        if new:
+            uisounds.play("reussite")
 
     # ------------------------------------------------------------------ sauvegarde complète
     def _with_progress(self, title, job, on_done):
@@ -4322,6 +4370,7 @@ class MainWindow(QMainWindow):
         if self.add_local_sound(path, name=name, folder=_("Replays"), quiet=True):
             self.save_later(); self.refresh_board()
             self.toast(_("Replay ajouté au board (dossier « {f} ») : clic droit → Découper pour garder le meilleur", f=_("Replays")))
+            uisounds.play("reussite")
         return path
 
     # ------------------------------------------------------------------ télécommande
@@ -4619,6 +4668,7 @@ class MainWindow(QMainWindow):
         fav = self.cfg["favorites"][-1]
         self.save_later(); self.refresh_board()
         self.toast(_("« {n} » reçu du navigateur (dossier « {f} »)", n=fav["name"], f=folder))
+        uisounds.play("reussite")
         if edit and self.cfg.get("ext_edit", True):
             def open_editor():
                 i = self.fav_index(fav["id"])

@@ -41,7 +41,7 @@
   <tr>
     <td width="33%" valign="top"><h4>✂️ Sound editor</h4>Trim, pitch, speed, effects and repeat, heard live. Capture what your PC is playing and keep it as a sound.</td>
     <td width="33%" valign="top"><h4>📱 Remote and streaming</h4>Your board on your phone with a QR code. Stream Deck, OBS overlay, controller and MIDI pad support.</td>
-    <td width="33%" valign="top"><h4>🎮 Made for gaming</h4>A mini player and a sound wheel that stay on top of your game.</td>
+    <td width="33%" valign="top"><h4>🎮 Made for gaming</h4>A mini player and a sound wheel that stay on top of your game. Small sounds, in your headphones only, tell you when your mic is muted.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><h4>📦 Easy to share</h4>Export your board as a <code>.boomsy</code> file. Your friends open it with a double-click. The <b>Community</b> button at the top of the app opens our Fluxer server.</td>

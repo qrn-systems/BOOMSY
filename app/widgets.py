@@ -15,6 +15,13 @@ from PySide6.QtWidgets import (QWidget, QAbstractButton, QSizePolicy, QLabel, QG
                                QAbstractSlider, QAbstractScrollArea, QScrollBar)
 from PySide6.QtSvg import QSvgRenderer
 
+import uisounds
+
+
+def ui_click(*_a):
+    uisounds.play("clic")
+
+
 # ------------------------------------------------------------------ palette
 BG = "#0c0d11"
 SURFACE = "#111318"
@@ -290,6 +297,8 @@ class HoverAnim:
         self._hover = False
         self._hv = 0.0
         self._hv_anim = value_anim(self, self._set_hv, duration)
+        if isinstance(self, QAbstractButton):
+            self.clicked.connect(ui_click)
 
     def _set_hv(self, v):
         self._hv = float(v)
@@ -460,6 +469,7 @@ class Button(QPushButton):
             self.setIconSize(QSize(18, 18))
         self.setProperty("kind", kind)
         self.setMinimumHeight(36)
+        self.clicked.connect(ui_click)
 
 
 # ------------------------------------------------------------------ interrupteur animé
@@ -477,6 +487,7 @@ class Toggle(QAbstractButton):
         self._anim.setDuration(160)
         self._anim.setEasingCurve(QEasingCurve.OutCubic)
         self.toggled.connect(self._animate)
+        self.clicked.connect(lambda on: uisounds.play("inter-on" if on else "inter-off"))
 
     def _animate(self, on):
         self._anim.stop()
@@ -1544,6 +1555,7 @@ class Segmented(QWidget):
     def mousePressEvent(self, e):
         n = len(self.options)
         i = int(e.position().x() / (self.width() / n))
+        ui_click()
         self.setIndex(max(0, min(n - 1, i)), emit=True)
 
     def paintEvent(self, e):

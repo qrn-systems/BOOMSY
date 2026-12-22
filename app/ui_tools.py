@@ -15,6 +15,7 @@ from PySide6.QtGui import QPainter, QColor, QLinearGradient, QRadialGradient, QP
 from PySide6.QtWidgets import (QDialog, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QComboBox, QSlider,
                                QTextEdit, QProgressBar, QGridLayout, QAbstractButton, QFrame)
 
+import uisounds
 from i18n import _
 from widgets import (SURFACE, SURFACE2, SURFACE3, BORDER, TEXT, MUTED, DIM, ACCENT, ACCENT2, OK, DANGER, WARN,
                      PAD_GRADIENTS, font, emoji_font, sentence, icon, icon_pixmap, Button, Toggle, Meter, Pad,
@@ -932,7 +933,9 @@ class RecordDialog(BaseDialog):
                     self.win.toast(_("Capture du son du PC impossible : {e}", e=self.cap.error or "?"), True)
                     self.cap = None
                     return
+                uisounds.pause(True)        # sinon la capture enregistrerait les sons de l'interface
             else:
+                uisounds.play("enreg-debut")
                 self.win.engine.start_recording(self.fx_t.isChecked())
             self.wave.set_live([])
             # pendant une nouvelle prise, on ne peut ni écouter ni ajouter l'ancienne
@@ -950,6 +953,7 @@ class RecordDialog(BaseDialog):
         if self.cap is not None:
             y = self.cap.stop()             # stéréo, blancs déjà retirés
             self.cap = None
+            uisounds.pause(False)
         else:
             y = self.win.engine.stop_recording()
             # coupe les blancs au début et à la fin
@@ -957,6 +961,7 @@ class RecordDialog(BaseDialog):
             idx = np.flatnonzero(a > max(a.max() * 0.03, 1e-4)) if len(a) else np.array([])
             if idx.size:
                 y = y[max(0, idx[0] - 2400):min(len(y), idx[-1] + 4800)]
+        uisounds.play("enreg-fin")
         self.rec_btn.setText(_("Recommencer"))
         self.rec_btn.setIcon(icon("monitor" if self.pc else "mic", "#ffffff", 18))
         self.audio = y
@@ -1020,6 +1025,7 @@ class RecordDialog(BaseDialog):
         self.timer.stop()
         if self.cap is not None:
             self.cap.stop(); self.cap = None
+            uisounds.pause(False)
         if self.win.engine.rec_on:
             self.win.engine.stop_recording()
         self.win.engine.stop_key("__rec")

@@ -5,6 +5,10 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ## Boomsy 4.5.2
 
+### Nouveau
+- **Sons de l'interface** : Boomsy répond maintenant par de petits sons ronds quand tu cliques, actives un interrupteur, ajoutes un son au board, changes de voix ou enregistres. Micro coupé : deux notes qui descendent ; micro réactivé : les mêmes qui remontent, donc tu sais où tu en es sans quitter ton jeu des yeux.
+- Ils sortent seulement dans ton casque, jamais dans le chat vocal. Volume et interrupteur dans Réglages → Général → Sons de l'interface.
+
 ### Explorer
 - **Les sons du monde entier** : les tendances ne se limitent plus à la France, elles mélangent les classements de 18 pays. Les catégories « Tendances FR » et « Memes FR » deviennent **Tendances** et **Memes**.
 
