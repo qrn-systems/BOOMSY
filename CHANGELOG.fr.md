@@ -12,6 +12,11 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 - **Plus simple** : ouvrir Boomsy Clip sur une vidéo lance tout de suite le rewind, donc **Garder** et **Enregistrer** sont là en un clic, sans connaître le raccourci Alt+Maj+S. Tu peux le couper avec *Rewind dès l'ouverture*.
 - Sur une page du navigateur (nouvel onglet, réglages…), Boomsy Clip explique maintenant quoi faire : va sur ta vidéo YouTube, TikTok ou Twitch et clique sur son icône. Les boutons qu'elle proposera sont affichés.
 
+### Interface
+- **Logo net et entier** : le logo Boomsy n'est plus coupé à gauche ni crénelé, dans la barre du haut, la fenêtre À propos, la fenêtre de mise à jour, le mini-lecteur rapide, l'assistant de configuration et les notifications.
+- **Communauté plus visible** : le bouton de la barre du haut affiche maintenant le logo Fluxer en couleur et le mot *Communauté*, et la fenêtre À propos a un encart **Rejoindre la communauté**.
+- Dans la fenêtre À propos, les textes des boutons du bas ne sont plus coupés : le bouton s'appelle simplement **Mise à jour**.
+
 ## Boomsy 4.5.1
 
 ### Nouveau

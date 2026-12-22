@@ -156,9 +156,9 @@ def recap_stats(favs):
 
 def render_recap(favs, colors, w=1200, h=675):
     """Image du bilan (format paysage, s'affiche en grand dans Fluxer)."""
-    from PySide6.QtGui import QImage, QPixmap
+    from PySide6.QtGui import QImage
     from widgets import PAD_GRADIENTS, SURFACE
-    from splash import asset
+    from splash import draw_pix
     st = recap_stats(favs)
     img = QImage(w, h, QImage.Format_ARGB32_Premultiplied)
     img.fill(QColor(SURFACE))
@@ -173,9 +173,7 @@ def render_recap(favs, colors, w=1200, h=675):
     p.fillRect(img.rect(), g)
     m = 64
     # en-tête : logo S + Boomsy
-    logo = QPixmap(asset("logo_S.png"))
-    if not logo.isNull():
-        p.drawPixmap(QRectF(m, m - 8, 56, 56), logo, QRectF(logo.rect()))
+    draw_pix(p, "logo_S.png", QRectF(m, m - 8, 56, 56))
     p.setPen(QColor(TEXT)); p.setFont(font(26, QFont.Black))
     p.drawText(QRectF(m + 72, m - 8, 400, 56), Qt.AlignVCenter | Qt.AlignLeft, "Boomsy")
     p.setPen(QColor(MUTED)); p.setFont(font(15, QFont.DemiBold))

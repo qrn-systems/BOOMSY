@@ -11,6 +11,11 @@ The text under each version heading goes into the GitHub Release description, fo
 - **Easier to use**: opening Boomsy Clip on a video now starts rewind right away, so **Keep** and **Record** are there in one click, without knowing the Alt+Shift+S shortcut. You can turn it off with *Rewind as soon as I open it*.
 - On a browser page (new tab, settings…), Boomsy Clip now explains what to do: go to your YouTube, TikTok or Twitch video and click its icon. The buttons it will offer are shown.
 
+### Interface
+- **Sharp, complete logo**: the Boomsy logo is no longer cut off on the left or jagged, in the top bar, the About window, the update window, the quick panel, the setup wizard and notifications.
+- **Community easier to find**: the top bar button now shows the Fluxer logo in color with the word *Community*, and the About window has a **Join the community** card.
+- In the About window, the bottom buttons are no longer cut off: the button is now simply called **Update**.
+
 ## Boomsy 4.5.1
 
 ### New

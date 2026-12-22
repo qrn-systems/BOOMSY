@@ -903,5 +903,8 @@ EN = {
     'Chat vocal': 'Voice chat',
     "Rejoindre la communauté Boomsy sur Fluxer": "Join the Boomsy community on Fluxer",
     "Rejoindre la communauté": "Join the community",
-    "Boomsy Community sur Fluxer : aide, presets, nouveautés": "Boomsy Community on Fluxer: help, presets, news",
+    "Aide, presets et nouveautés sur Fluxer": "Help, presets and news on Fluxer",
+    "Rejoindre": "Join",
+    "Communauté": "Community",
+    "Mise à jour": "Update",
 }

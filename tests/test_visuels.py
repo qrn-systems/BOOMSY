@@ -102,3 +102,51 @@ def test_active_effect_border_follows_theme_accent():
     import widgets
     assert widgets.accent_border() != "#2b4a7a"
     assert widgets.mix("#000000", "#ffffff", 0.5).red() in (127, 128)
+
+
+@pytest.mark.parametrize("lang", ["fr", "en"])
+def test_about_buttons_are_not_cut(qapp, monkeypatch, lang):
+    """Les textes des boutons de la fenêtre À propos tiennent en entier, en français et en anglais."""
+    import i18n
+    import main
+    from PySide6.QtWidgets import QPushButton
+    monkeypatch.setattr(i18n, "LANG", lang)
+    main.apply_app_style(qapp)
+    w = _window(qapp)
+    d = main.AboutDialog(w)
+    try:
+        d.show(); _pump(qapp, 0.1)
+        assert d.minimumSizeHint().width() <= d.width() and d.minimumSizeHint().height() <= d.height()
+        for b in d.findChildren(QPushButton):
+            assert b.width() >= b.sizeHint().width() or not b.text(), b.text()
+    finally:
+        d.close(); w.hide()
+
+
+@pytest.mark.parametrize("update", [False, True])
+def test_title_bar_fits_at_every_width(qapp, update):
+    """Barre du haut : le bouton communauté et les voyants se réduisent avant que quelque chose soit coupé."""
+    w = _window(qapp)
+    bar = w.titlebar
+    try:
+        if update:
+            bar.upd.set_version("10.10.10")
+        for width in (980, 1100, 1200, 1280, 1500):
+            w.resize(width, 820); _pump(qapp, 0.05)
+            assert bar.layout().sizeHint().width() <= bar.width(), width
+        assert not bar.comm.compact and not bar.dots[0].compact
+    finally:
+        w.hide()
+
+
+def test_logo_is_whole_and_smooth(qapp):
+    """Le logo réduit garde ses quatre bords et correspond à une vraie moyenne de l'image d'origine."""
+    from PySide6.QtCore import QRectF, Qt
+    from PySide6.QtGui import QImage, QPainter
+    from splash import draw_pix
+    img = QImage(44, 44, QImage.Format_ARGB32_Premultiplied); img.fill(Qt.transparent)
+    p = QPainter(img); draw_pix(p, "logo_S.png", QRectF(0, 0, 44, 44)); p.end()
+    a = [[img.pixelColor(x, y).alpha() for x in range(44)] for y in range(44)]
+    assert max(a[0]) < 128 and max(a[-1]) < 128 and max(r[0] for r in a) < 128 and max(r[-1] for r in a) < 128
+    partial = sum(0 < v < 255 for r in a for v in r)
+    assert partial > 150          # contours adoucis (lissage), pas de marches d'escalier

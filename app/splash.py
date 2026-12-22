@@ -6,7 +6,7 @@ import sys
 import time
 
 from PySide6.QtCore import Qt, QRectF, QPointF, QTimer, QPropertyAnimation, QEasingCurve, Signal
-from PySide6.QtGui import QPainter, QColor, QLinearGradient, QRadialGradient, QPen, QFont, QPainterPath, QFontMetrics, QPixmap
+from PySide6.QtGui import QPainter, QColor, QLinearGradient, QRadialGradient, QPen, QFont, QPainterPath, QFontMetrics, QImage, QPixmap
 from PySide6.QtWidgets import QWidget, QApplication
 
 from i18n import _
@@ -31,10 +31,26 @@ def pix(name):
     return _PIX[name]
 
 
+def scaled_pix(name, w, h, dpr=1.0):
+    """Image réduite à la taille exacte en pixels de l'écran. Réduire un grand PNG au moment du dessin
+    saute des pixels (contours crénelés) ; ici la réduction fait une vraie moyenne, une seule fois par taille."""
+    size = (max(1, round(w * dpr)), max(1, round(h * dpr)))
+    key = (name, *size, dpr)
+    if key not in _PIX:
+        pm = pix(name)
+        if not pm.isNull():
+            pm = QPixmap.fromImage(pm.toImage().convertToFormat(QImage.Format_ARGB32_Premultiplied)
+                                   .scaled(*size, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
+            pm.setDevicePixelRatio(dpr)
+        _PIX[key] = pm
+    return _PIX[key]
+
+
 def draw_pix(p, name, rect):
-    pm = pix(name)
-    if not pm.isNull():
-        p.drawPixmap(rect, pm, QRectF(pm.rect()))
+    dpr = p.device().devicePixelRatioF()
+    pm = scaled_pix(name, rect.width(), rect.height(), dpr)
+    if not pm.isNull():                                                # calée sur les pixels de l'écran : reste nette
+        p.drawPixmap(QPointF(round(rect.x() * dpr) / dpr, round(rect.y() * dpr) / dpr), pm)
 
 
 def wordmark_rect(x, y, h):

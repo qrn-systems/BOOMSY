@@ -235,8 +235,8 @@ class MiniPlayer(_Popup):
         p = QPainter(w)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
-        draw_pix(p, "logo_S.png", QRectF(-2, 0, 24, 24))
-        draw_pix(p, "wordmark.png", wordmark_rect(26, 6, 12))
+        draw_pix(p, "logo_S.png", QRectF(0, 0, 24, 24))
+        draw_pix(p, "wordmark.png", wordmark_rect(28, 6, 12))
 
     def favs(self):
         q = self.q.text().strip()

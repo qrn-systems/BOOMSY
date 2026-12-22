@@ -187,7 +187,7 @@ class SetupWizard(BaseDialog):
         p = QPainter(w)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
-        draw_pix(p, "logo_S.png", QRectF(-2, -2, 32, 32))
+        draw_pix(p, "logo_S.png", QRectF(w.rect()))
 
     # ------------------------------------------------------------------ pages
     def _page(self, title, intro):

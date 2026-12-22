@@ -547,6 +547,39 @@ class WinButton(HoverAnim, QAbstractButton):
         p.drawPixmap(int(self.width() / 2 - 7), int(self.height() / 2 - 7), icon_pixmap(self.icon_name, col, 14))
 
 
+class CommunityButton(HoverAnim, QAbstractButton):
+    """Accès à la communauté dans la barre du haut : logo Fluxer + texte, ou logo seul si la place manque."""
+    def __init__(self):
+        super().__init__()
+        self.setText(_("Communauté"))
+        self.setCursor(Qt.PointingHandCursor)
+        self.setToolTip(_("Rejoindre la communauté Boomsy sur Fluxer"))
+        self._f = font(9, QFont.DemiBold)
+        self.full_w = QFontMetrics(self._f).horizontalAdvance(self.text()) + 48
+        self.compact_w = 40
+        self.compact = False
+        self.setFixedSize(self.full_w, 56)
+        self._init_hover()
+
+    def set_compact(self, c):
+        if c != self.compact:
+            self.compact = c
+            self.setFixedWidth(self.compact_w if c else self.full_w)
+            self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(2.5, 13.5, self.width() - 5, 29)
+        p.setPen(QPen(mix(BORDER, FLUXER_BLUE, self._hv), 1)); p.setBrush(mix(SURFACE2, SURFACE3, self._hv))
+        p.drawRoundedRect(r, 8, 8)
+        x = (self.width() - 16) // 2 if self.compact else 12
+        p.drawPixmap(x, 20, icon_pixmap("fluxer", FLUXER_BLUE, 16))
+        if not self.compact:
+            p.setPen(QColor(TEXT)); p.setFont(self._f)
+            p.drawText(QRectF(35, 0, self.width() - 35, 56), Qt.AlignVCenter | Qt.AlignLeft, self.text())
+
+
 class MiniStatus(HoverAnim, QWidget):
     """Pastille d'état compacte (barre de titre)."""
     def __init__(self, text):
@@ -555,8 +588,8 @@ class MiniStatus(HoverAnim, QWidget):
         self.compact = False
         self.on_click = None
         self.setFixedHeight(56)
-        self._full_w = QFontMetrics(font(9, QFont.DemiBold)).horizontalAdvance(text) + 26
-        self.setFixedWidth(self._full_w)
+        self.full_w = QFontMetrics(font(9, QFont.DemiBold)).horizontalAdvance(text) + 26
+        self.setFixedWidth(self.full_w)
         self.setToolTip(text)
         self.setCursor(Qt.PointingHandCursor)
         self._init_hover()
@@ -570,7 +603,7 @@ class MiniStatus(HoverAnim, QWidget):
     def set_compact(self, c):
         if c != self.compact:
             self.compact = c
-            self.setFixedWidth(18 if c else self._full_w)
+            self.setFixedWidth(18 if c else self.full_w)
             self.update()
 
     def set(self, state, text=None):
@@ -601,6 +634,8 @@ class UpdatePill(QAbstractButton):
         super().__init__()
         self.setCursor(Qt.PointingHandCursor)
         self.version = ""
+        self.compact = False
+        self.full_w = self.compact_w = 34
         self._t = 0.0
         self._timer = QTimer(self, interval=40, timeout=self._anim)
         self.setFixedHeight(56)
@@ -609,11 +644,20 @@ class UpdatePill(QAbstractButton):
     def set_version(self, v):
         self.version = v
         f = font(9, QFont.Bold)
-        self.setFixedWidth(QFontMetrics(f).horizontalAdvance(sentence(_("MISE À JOUR {v}", v=v))) + 44)
+        text = sentence(_("MISE À JOUR {v}", v=v))
+        self.full_w = QFontMetrics(f).horizontalAdvance(text) + 44
+        self.setFixedWidth(self.compact_w if self.compact else self.full_w)
+        self.setToolTip(text)
         self.show()
         self._timer.start()
         if hasattr(self.parent(), "relayout_status"):
             self.parent().relayout_status()
+
+    def set_compact(self, c):
+        if c != self.compact:
+            self.compact = c
+            self.setFixedWidth(self.compact_w if c else self.full_w)
+            self.update()
 
     def _anim(self):
         self._t += 0.04
@@ -628,7 +672,10 @@ class UpdatePill(QAbstractButton):
         c1 = QColor(ACCENT); c1.setAlpha(int(200 + 55 * glow))
         p.setPen(Qt.NoPen); p.setBrush(c1)
         p.drawRoundedRect(r, 8, 8)
-        p.drawPixmap(int(r.left() + 10), int(r.center().y() - 7), icon_pixmap("refresh", "#ffffff", 14))
+        x = r.center().x() - 7 if self.compact else r.left() + 10
+        p.drawPixmap(int(x), int(r.center().y() - 7), icon_pixmap("refresh", "#ffffff", 14))
+        if self.compact:
+            return
         p.setPen(QColor("#ffffff"))
         p.setFont(font(9, QFont.Bold))
         p.drawText(r.adjusted(28, 0, -8, 0), Qt.AlignVCenter | Qt.AlignLeft, sentence(_("MISE À JOUR {v}", v=self.version)))
@@ -695,7 +742,7 @@ class UpdateDialog(QDialog):
         p = QPainter(w)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
-        draw_pix(p, "logo_S.png", QRectF(-2, -2, 44, 44))
+        draw_pix(p, "logo_S.png", QRectF(w.rect()))
 
     def paintEvent(self, e):
         paint_dialog_bg(self)
@@ -827,9 +874,9 @@ class TitleBar(QFrame):
         for d in self.dots:
             h.addWidget(d); h.addSpacing(8)
         h.addSpacing(6)
-        comm = WinButton("fluxer"); comm.setToolTip(_("Rejoindre la communauté Boomsy sur Fluxer"))
-        comm.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
-        h.addWidget(comm)
+        self.comm = CommunityButton()
+        self.comm.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
+        h.addWidget(self.comm)
         info = WinButton("info"); info.setToolTip(_('À propos de {a0}', a0=(APP_NAME)))
         info.clicked.connect(win.show_about)
         h.addWidget(info)
@@ -852,9 +899,18 @@ class TitleBar(QFrame):
         QTimer.singleShot(0, lambda: self.indicator.move_to(self.group.checkedButton(), animate=False))
 
     def relayout_status(self):
-        need = 1330 if self.upd.isVisible() else 1150
+        """Réduit ce qu'il faut pour que rien ne soit coupé : les voyants, puis le bouton communauté, puis la mise à jour."""
+        if not hasattr(self, "b_close"):
+            return
+        gain_dots = sum(d.full_w - 18 for d in self.dots)
+        gain_comm = self.comm.full_w - self.comm.compact_w
+        upd = self.upd.full_w - self.upd.width() if not self.upd.isHidden() else 0
+        full = (self.layout().sizeHint().width() + sum(d.full_w - d.width() for d in self.dots)
+                + self.comm.full_w - self.comm.width() + upd)
         for d in self.dots:
-            d.set_compact(self.width() < need)
+            d.set_compact(full > self.width())
+        self.comm.set_compact(full - gain_dots > self.width())
+        self.upd.set_compact(full - gain_dots - gain_comm > self.width())
 
     def toggle_max(self):
         if self.win.isMaximized():
@@ -903,7 +959,7 @@ class AboutDialog(QDialog):
     def __init__(self, parent):
         super().__init__(parent, Qt.FramelessWindowHint | Qt.Dialog)
         self.setModal(True)
-        self.setFixedSize(600, 560)
+        self.setFixedSize(600, 610)
         outer = QVBoxLayout(self); outer.setContentsMargins(0, 0, 0, 0); outer.setSpacing(0)
         top = QWidget(); tl = QVBoxLayout(top); tl.setContentsMargins(32, 26, 32, 20); tl.setSpacing(6)
         hr = QHBoxLayout()
@@ -943,22 +999,37 @@ class AboutDialog(QDialog):
             tg.addWidget(row)
         lay.addWidget(tbl)
         lay.addStretch(1)
+        lay.addWidget(self._community_card())
         outer.addWidget(body, 1)
-        chk = Button(_("Rechercher des mises à jour"), "refresh", "ghost")
+        chk = Button(_("Mise à jour"), "refresh", "ghost")
+        chk.setToolTip(_("Rechercher des mises à jour"))
         chk.clicked.connect(lambda: (self.accept(), parent.updates_button()))
-        comm = Button(_("Rejoindre la communauté"), None, "ghost")
-        comm.setIcon(icon("fluxer", FLUXER_BLUE, 18)); comm.setIconSize(QSize(18, 18))
-        comm.setToolTip(_("Boomsy Community sur Fluxer : aide, presets, nouveautés"))
-        comm.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
         ok = Button(_("Fermer"), None, "primary"); ok.setFixedWidth(130); ok.clicked.connect(self.accept)
-        outer.addWidget(dialog_footer([chk, comm], [ok]))
+        outer.addWidget(dialog_footer([chk], [ok]))
+
+    def _community_card(self):
+        """Encart « Rejoindre la communauté » : logo Fluxer, à quoi sert le serveur, bouton Rejoindre."""
+        card = QFrame(); card.setObjectName("community")
+        card.setStyleSheet(f"QFrame#community{{background:{SURFACE2}; border:1px solid {FLUXER_BLUE}; border-radius:8px;}}")
+        h = QHBoxLayout(card); h.setContentsMargins(14, 12, 12, 12); h.setSpacing(12)
+        ic = QLabel(); ic.setPixmap(icon_pixmap("fluxer", FLUXER_BLUE, 32)); ic.setFixedSize(32, 32)
+        h.addWidget(ic)
+        tx = QVBoxLayout(); tx.setSpacing(2)
+        tx.addWidget(label(_("Rejoindre la communauté"), 10.5, QFont.DemiBold))
+        tx.addWidget(label(_("Aide, presets et nouveautés sur Fluxer"), 9, color=MUTED))
+        h.addLayout(tx, 1)
+        self.b_community = Button(_("Rejoindre"), None, "ghost")
+        self.b_community.setToolTip(_("Rejoindre la communauté Boomsy sur Fluxer"))
+        self.b_community.clicked.connect(lambda: webbrowser.open(COMMUNITY_URL))
+        h.addWidget(self.b_community)
+        return card
 
     def _paint_hdr(self, w):
         p = QPainter(w)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
-        draw_pix(p, "logo_S.png", QRectF(-6, 0, 72, 72))
-        draw_pix(p, "wordmark.png", wordmark_rect(72, 20, 34))
+        draw_pix(p, "logo_S.png", QRectF(0, 0, 72, 72))
+        draw_pix(p, "wordmark.png", wordmark_rect(80, 19, 34))
 
     def paintEvent(self, e):
         paint_dialog_bg(self)

@@ -67,7 +67,7 @@ class Notification(QWidget):
     def _paint_logo(self, w):
         p = QPainter(w)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
-        draw_pix(p, "logo_S.png", QRectF(-1, -1, 18, 18))
+        draw_pix(p, "logo_S.png", QRectF(w.rect()))
 
     def _paint_icon(self, w):
         name, col = KINDS[self.kind]
