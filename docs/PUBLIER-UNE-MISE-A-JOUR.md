@@ -94,6 +94,9 @@ C'est tout : les utilisateurs reçoivent la proposition au prochain démarrage o
 développeur de Fluxer) dans Settings → Secrets and variables → Actions. Sans lui, la Release est publiée
 mais rien n'est posté sur Fluxer.
 
+Pour annoncer après coup une version déjà publiée (secret ajouté plus tard, salon en panne…) : Actions →
+**Annonce Fluxer** → Run workflow, avec le numéro de version. La case *essai* affiche les messages sans les envoyer.
+
 ## Annuler une mise à jour ratée
 Supprime la Release (ou repasse-la en brouillon). Les apps qui ne l'ont pas encore installée ne la verront plus.
 Pour corriger, publie une version plus récente (ex. 3.3.1).

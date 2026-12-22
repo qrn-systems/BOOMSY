@@ -1,0 +1,38 @@
+# Annonce une version déjà publiée sur le serveur Fluxer « Boomsy Community », sans la republier.
+# Utile si l'annonce n'est pas partie pendant la publication (par exemple, secret FLUXER_BOT_TOKEN ajouté après coup).
+# Lancement : Actions > Annonce Fluxer > Run workflow, avec le numéro de version (ex. 4.5.2).
+name: Annonce Fluxer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version déjà publiée à annoncer (ex. 4.5.2)"
+        required: true
+      essai:
+        description: "Afficher les messages sans les envoyer"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  annonce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Annoncer sur le serveur Fluxer
+        env:
+          FLUXER_BOT_TOKEN: ${{ secrets.FLUXER_BOT_TOKEN }}
+          VERSION: ${{ inputs.version }}
+          ESSAI: ${{ inputs.essai }}
+        run: |
+          case "$VERSION" in (*[!0-9.]*|"") echo "::error::Version invalide : $VERSION"; exit 1;; esac
+          if [ -z "$FLUXER_BOT_TOKEN" ] && [ "$ESSAI" != "true" ]; then echo "::error::Secret FLUXER_BOT_TOKEN absent"; exit 1; fi
+          args=""; [ "$ESSAI" = "true" ] && args="--dry-run"
+          python ci/fluxer-announce.py "$VERSION" "https://github.com/qrn-systems/Boomsy/releases/tag/v$VERSION" $args | tee sortie.txt
+          if grep -q "annonce Fluxer ratée" sortie.txt; then echo "::error::Au moins un salon a refusé l'annonce (voir plus haut)"; exit 1; fi
