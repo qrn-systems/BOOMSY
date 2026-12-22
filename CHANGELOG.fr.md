@@ -3,6 +3,18 @@
 Version française de CHANGELOG.md. Chaque section « ## Boomsy x.y.z » est ajoutée à la Release GitHub
 avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
 
+## Boomsy 4.6.0
+
+### Convertisseur
+- **Nouvel onglet Convertir** : glisse tes fichiers audio ou vidéo, choisis MP3, WAV, OGG, FLAC ou M4A et la qualité, et Boomsy les enregistre dans ton dossier Musique (ou celui de ton choix). D'une vidéo, il garde seulement le son. Tout se fait sur ton PC, et aucun fichier n'est écrasé.
+- Un son converti s'ajoute au board en un clic (10 minutes au plus). Une vidéo ou un M4A déposé sur la fenêtre ouvre directement le convertisseur.
+- L'installateur est plus lourd d'environ 30 Mo : il contient maintenant FFmpeg, qui lit les vidéos.
+
+### Boomsy Clip 1.1.0
+- **Télécharger** : à côté de Garder, télécharge le rewind ou l'enregistrement en MP3, WAV, OGG, FLAC ou M4A, sous le nom de la page. MP3 et WAV marchent même quand Boomsy est fermé ; les autres formats sont convertis par l'app.
+- **Installer Boomsy** : si tu as l'extension mais pas encore l'app, un bouton ouvre la page de téléchargement.
+- Quand Boomsy est fermé, la capture est maintenant enregistrée en MP3 au lieu du WAV (sauf si tu as choisi WAV).
+
 ## Boomsy 4.5.2
 
 ### Nouveau

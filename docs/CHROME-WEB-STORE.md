@@ -50,7 +50,8 @@ Boomsy Clip is the companion of Boomsy, the free and open source soundboard and 
 • Only the tab's sound: no voice chat voices, no notifications, no music from other apps.
 • Right-click → Add to Boomsy on an audio link (MP3, WAV, OGG, FLAC).
 • The sound lands by itself in the "Captures" folder of Boomsy, named after the page, silence trimmed, and opens in the editor so you can cut it.
-• Boomsy closed? The capture is saved as a WAV in your downloads.
+• Download: save the capture as MP3 or WAV, or as OGG, FLAC or M4A with Boomsy open.
+• Boomsy closed? The capture is saved in your downloads.
 • The tab keeps playing normally, and the extension follows your Boomsy theme color.
 
 Requires the Boomsy app on Windows: https://github.com/qrn-systems/Boomsy
@@ -70,7 +71,7 @@ Private by design: the sound goes from your browser to Boomsy on your own PC (12
 | `contextMenus` | Adds "Add to Boomsy" to the right-click menu of audio links and players. |
 | `storage` | Remembers the connection code to the Boomsy app, the rewind length and the "open in editor" option. |
 | `notifications` | Tells the user when a sound has been sent to Boomsy, saved, or could not be captured. |
-| `downloads` | Saves the capture as a WAV file in the user's downloads when the Boomsy app is not running. |
+| `downloads` | Saves the capture in the user's downloads, in the format they picked, when they click Download or when the Boomsy app is not running. |
 | Host `http://127.0.0.1/*` (`127.0.0.1`) | Sends the captured sound to the Boomsy app running on the user's own computer. No remote server is contacted. |
 
 **Remote code:** No, I am not using remote code.
@@ -143,7 +144,8 @@ Boomsy Clip accompagne Boomsy, le soundboard et studio voix gratuit et open sour
 • Seulement le son de l'onglet : ni les voix du chat vocal, ni les notifications, ni la musique d'autres applications.
 • Clic droit → Ajouter à Boomsy sur un lien audio (MP3, WAV, OGG, FLAC).
 • Le son arrive tout seul dans le dossier « Captures » de Boomsy, avec le titre de la page, sans les blancs, et s'ouvre dans l'éditeur pour être découpé.
-• Boomsy fermé ? La capture est enregistrée en WAV dans tes téléchargements.
+• Télécharger : enregistre la capture en MP3 ou WAV, ou en OGG, FLAC ou M4A avec Boomsy ouvert.
+• Boomsy fermé ? La capture est enregistrée dans tes téléchargements.
 • L'onglet continue de s'entendre normalement, et l'extension suit la couleur de ton thème Boomsy.
 
 Nécessite l'app Boomsy pour Windows : https://github.com/qrn-systems/Boomsy
@@ -163,7 +165,7 @@ Privée par conception : le son va de ton navigateur à Boomsy sur ton propre PC
 | `contextMenus` | Ajoute « Ajouter à Boomsy » au clic droit sur les liens et lecteurs audio. |
 | `storage` | Retient le code de connexion à l'app Boomsy, la durée du rewind et l'option « ouvrir dans l'éditeur ». |
 | `notifications` | Prévient quand un son a été envoyé à Boomsy, enregistré, ou n'a pas pu être capté. |
-| `downloads` | Enregistre la capture en WAV dans les téléchargements quand l'app Boomsy n'est pas ouverte. |
+| `downloads` | Enregistre la capture dans les téléchargements, au format choisi, quand l'utilisateur clique sur Télécharger ou quand l'app Boomsy n'est pas ouverte. |
 | Hôte `http://127.0.0.1/*` (`127.0.0.1`) | Envoie le son capté à l'app Boomsy sur l'ordinateur de l'utilisateur. Aucun serveur distant n'est contacté. |
 
 **Code distant :** Non, je n'utilise pas de code distant.

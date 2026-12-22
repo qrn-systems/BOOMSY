@@ -1,11 +1,13 @@
-// Boomsy Clip : capte le son d'un onglet et l'envoie à l'app Boomsy (127.0.0.1).
+// Boomsy Clip : capte le son d'un onglet et l'envoie à l'app Boomsy (127.0.0.1), ou l'enregistre dans le format choisi.
+import { fileName } from "./formats.js";
+
 const PORTS = [8788, 8789, 8790, 8791];
 const t = (k, sub) => chrome.i18n.getMessage(k, sub) || k;
 const KEEP_KEY = "Alt+Shift+S";
 
 // ------------------------------------------------------------------ réglages
 async function settings() {
-  const s = await chrome.storage.local.get({ token: null, port: null, seconds: 30, edit: true, autoRewind: true });
+  const s = await chrome.storage.local.get({ token: null, port: null, seconds: 30, edit: true, autoRewind: true, format: "mp3" });
   return s;
 }
 
@@ -111,23 +113,31 @@ function notify(title, message) {
   chrome.notifications.create({ type: "basic", iconUrl: "icons/icon128.png", title, message, priority: 0 });
 }
 
-/** Garde le rewind (ou la prise en cours) et l'envoie à Boomsy. */
-async function keep({ seconds, fromRecord } = {}) {
+/** Garde le rewind (ou la prise en cours) et l'envoie à Boomsy, ou le télécharge dans le format choisi. */
+async function keep({ seconds, fromRecord, download } = {}) {
   const s = await settings();
   const st = await captureState();
   if (!st.capturing) return { ok: false, error: "no-capture" };
   const app = await findBoomsy();
   const boomsy = app.online && app.paired ? { port: app.port, token: s.token } : null;
   const name = st.title;
-  const r = await offscreen("take", { seconds: seconds || s.seconds, fromRecord: !!fromRecord, boomsy, name, edit: s.edit });
+  const r = await offscreen("take", { seconds: seconds || s.seconds, fromRecord: !!fromRecord, boomsy, name, edit: s.edit, download: !!download, format: s.format });
   if (!r.ok) {
     notify(t("errTitle"), r.error === "silence" ? t("errSilence") : t("errGeneric", [r.error || "?"]));
   } else if (r.sent) {
     notify(t("sentTitle"), t("sentBody", [name.slice(0, 60)]));
   } else if (r.url) {
-    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
-    await chrome.downloads.download({ url: r.url, filename: `Boomsy/capture-${stamp}.wav` });
-    notify(t("savedTitle"), app.online ? t("errUnpaired") : t("savedBody"));
+    const file = fileName(name, r.format);
+    try {
+      await chrome.downloads.download({ url: r.url, filename: `Boomsy/${file}` });
+    } catch (e) {                       // nom refusé par le navigateur : date et heure à la place
+      await chrome.downloads.download({ url: r.url, filename: `Boomsy/${fileName("", r.format)}` });
+    }
+    const fallback = download && r.format !== s.format;
+    notify(t("savedTitle"), fallback ? t("savedFallback", [s.format.toUpperCase()])
+      : download ? t("savedAs", [file]) : app.online ? t("errUnpaired") : t("savedBody"));
+    await setBadge();
+    return { ...r, download: !!download, fallback, wanted: s.format, file };
   }
   await setBadge();
   return r;

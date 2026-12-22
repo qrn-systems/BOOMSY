@@ -17,7 +17,7 @@ A modified version that you redistribute must use a different name and logo.
 
 OPEN-SOURCE COMPONENTS INCLUDED
 Boomsy contains open-source components, each under its own license (list and notices in THIRD-PARTY-NOTICES.txt,
-installed with Boomsy): Qt / PySide6 (GNU LGPL v3), libsndfile (GNU LGPL v2.1), RNNoise (BSD), PortAudio (MIT),
+installed with Boomsy): Qt / PySide6 (GNU LGPL v3), libsndfile (GNU LGPL v2.1), FFmpeg (GNU GPL), RNNoise (BSD), PortAudio (MIT),
 NumPy and SciPy (BSD), Requests (Apache 2.0), keyboard (MIT), Python (PSF).
 
 THIRD-PARTY CONTENT

@@ -17,7 +17,7 @@ QRN Systems. Une version modifiée redistribuée doit porter un autre nom et un 
 
 COMPOSANTS OPEN SOURCE INCLUS
 Boomsy contient des composants open source, chacun sous sa propre licence (liste et avis dans
-THIRD-PARTY-NOTICES.txt, installé avec Boomsy) : Qt / PySide6 (GNU LGPL v3), libsndfile (GNU LGPL v2.1),
+THIRD-PARTY-NOTICES.txt, installé avec Boomsy) : Qt / PySide6 (GNU LGPL v3), libsndfile (GNU LGPL v2.1), FFmpeg (GNU GPL),
 RNNoise (BSD), PortAudio (MIT), NumPy et SciPy (BSD), Requests (Apache 2.0), keyboard (MIT), Python (PSF).
 
 CONTENUS TIERS

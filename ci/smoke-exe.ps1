@@ -34,7 +34,7 @@ if (-not (Test-Path $ok)) {
   exit 1
 }
 Write-Host "Autotest OK : $(Get-Content $ok)"
-foreach ($n in "splash", "board", "explore", "studio", "settings", "about") {
+foreach ($n in "splash", "board", "explore", "studio", "settings", "convert", "about") {
   if (-not (Test-Path "${prefix}_$n.png")) { Write-Host "::error::Capture manquante : $n"; exit 1 }
 }
 exit 0

@@ -19,4 +19,12 @@ Qt / PySide6 - GNU LGPL v3
   with a modified version. Source : https://download.qt.io/official_releases/ et https://code.qt.io/
 PortAudio - MIT
 libsndfile - GNU LGPL v2.1
+
+FFmpeg, x264, x265, LAME (convertisseur / converter) - GNU GPL v2 ou ultérieure / or later, GNU LGPL
+  Livrés en fichiers séparés (_internal/av.libs) par la bibliothèque PyAV (BSD 3 clauses, Copyright PyAV contributors).
+  Shipped as separate files (_internal/av.libs) by the PyAV library (BSD 3-Clause, Copyright PyAV contributors).
+  Sources : https://ffmpeg.org/download.html, https://github.com/PyAV-Org/pyav-ffmpeg et https://github.com/PyAV-Org/PyAV
+lamejs 1.2.7 (extension Boomsy Clip) - GNU LGPL v3, non modifié / unmodified
+  Portage JavaScript de LAME / JavaScript port of LAME : https://lame.sourceforge.net
+  Source : https://github.com/shijinyu/lamejs
 NumPy - BSD ; SciPy - BSD ; soundfile - BSD ; sounddevice - MIT ; Requests - Apache 2.0 ; keyboard - MIT ; qrcode - BSD ; Python - PSF

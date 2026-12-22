@@ -19,7 +19,11 @@ Browsers: Chrome, Edge, Brave, Opera (Chromium 116 or newer). Firefox does not h
 | **Record** | Record / Stop and send, like "Capture PC sound" in the app (2 min max). Shortcut `Alt+Shift+R`. |
 | **Right-click → Add to Boomsy** | On an audio link or player (MP3, WAV, OGG, FLAC): Boomsy downloads the file. |
 | **In the app** | The sound lands in "Captures" with the page title, silence at the start and end is trimmed, then it opens in the editor so you can cut it (can be turned off). |
-| **Boomsy closed?** | The capture is saved as a WAV in your downloads (`Boomsy/capture-….wav`). |
+| **Download** | Saves the rewind or the recording in your downloads (`Boomsy/<page title>.mp3`) as MP3, WAV, OGG, FLAC or M4A. MP3 and WAV are made in the extension; OGG, FLAC and M4A need Boomsy open and connected. |
+| **Boomsy closed?** | The capture is saved in your downloads, as an MP3 (or WAV if you picked it). |
+| **No Boomsy yet?** | Until the extension has been connected once, **Get Boomsy (Windows)** opens the app's download page. |
+
+Only capture and convert content that is yours or that you have the right to use.
 
 The tab keeps playing normally during the capture. The icon badge shows `REW` (rewind on) or `REC` (recording).
 
@@ -60,7 +64,11 @@ Navigateurs : Chrome, Edge, Brave, Opera (Chromium 116 ou plus récent). Firefox
 | **Enregistrer** | Enregistrer / Arrêter et envoyer, comme « Capturer le son du PC » dans l'app (2 min au plus). Raccourci `Alt+Maj+R`. |
 | **Clic droit → Ajouter à Boomsy** | Sur un lien ou un lecteur audio (MP3, WAV, OGG, FLAC) : Boomsy télécharge le fichier. |
 | **Arrivée dans l'app** | Le son est rangé dans « Captures » avec le titre de la page, les blancs du début et de la fin sont retirés, puis il s'ouvre dans l'éditeur pour être découpé (désactivable). |
-| **Boomsy fermé ?** | La capture est enregistrée en WAV dans les téléchargements (`Boomsy/capture-….wav`). |
+| **Télécharger** | Enregistre le rewind ou l'enregistrement dans les téléchargements (`Boomsy/<titre de la page>.mp3`) en MP3, WAV, OGG, FLAC ou M4A. MP3 et WAV sont faits dans l'extension ; OGG, FLAC et M4A demandent Boomsy ouvert et connecté. |
+| **Boomsy fermé ?** | La capture est enregistrée dans les téléchargements, en MP3 (ou WAV si tu l'as choisi). |
+| **Pas encore Boomsy ?** | Tant que l'extension n'a jamais été connectée, **Installer Boomsy (Windows)** ouvre la page de téléchargement de l'app. |
+
+Capte et convertis seulement tes contenus, ou ceux que tu as le droit d'utiliser.
 
 L'onglet continue de s'entendre normalement pendant la capture. Le badge de l'icône indique `REW` (rewind actif)
 ou `REC` (enregistrement).
@@ -89,6 +97,7 @@ Une fois Boomsy Clip sur le Chrome Web Store, **Réglages → Extension navigate
 | `POST /status` | — | `{app, version, folder, paired}` |
 | `POST /pair` | `{"browser": "Chrome"}` | `{ok, token}` après « Autoriser » |
 | `POST /clip` | WAV ; en-têtes `X-Boomsy-Token`, `X-Boomsy-Name` (encodé URL), `X-Boomsy-Edit: 1` | `{ok, id, seconds}` |
+| `POST /convert` | WAV ; en-têtes `X-Boomsy-Token`, `X-Boomsy-Format` (`mp3`, `wav`, `ogg`, `flac`, `m4a`), `X-Boomsy-Name` | le fichier converti (rien n'est gardé dans Boomsy) |
 | `POST /url` | `{"url", "name", "edit"}` + `X-Boomsy-Token` | `{ok, id}` |
 
 ## Fichiers
@@ -99,6 +108,7 @@ Une fois Boomsy Clip sur le Chrome Web Store, **Réglages → Extension navigate
 - `offscreen.html/js` : document offscreen qui garde la capture de l'onglet ouverte ;
 - `tap-worklet.js` : AudioWorklet qui copie le son vers la mémoire du rewind ;
 - `wav.js` : mémoire circulaire et encodage WAV (testés par `node --test tests/extension/wav.test.mjs`) ;
+- `formats.js` : encodage MP3 et noms des fichiers (`node --test tests/extension/formats.test.mjs`) ; `vendor/lame.js` : lamejs, non modifié ;
 - `popup.*` : la fenêtre de l'extension ; `_locales/` : français et anglais.
 
 Côté app : `app/browserlink.py` (serveur local) et la carte « Extension navigateur » des réglages

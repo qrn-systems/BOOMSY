@@ -169,3 +169,17 @@ def test_app_receives_a_browser_sound(qapp, monkeypatch):
     finally:
         if w.browserlink is not None:
             w.browserlink.stop()
+
+
+def test_convert_returns_the_file_and_keeps_nothing(link, tmp_path):
+    srv, a = link
+    ok = {"X-Boomsy-Token": srv.token, "X-Boomsy-Format": "flac"}
+    assert _post(srv, "/convert", _wav(), headers={"X-Boomsy-Format": "flac"})[0] == 401
+    assert _post(srv, "/convert", _wav(), headers={**ok, "X-Boomsy-Format": "../exe"})[0] == 415
+    assert _post(srv, "/convert", b"#EXTM3U\nhttp://example.com/a.ts", headers=ok)[0] == 400
+    req = urllib.request.Request(f"http://127.0.0.1:{srv.port}/convert", data=_wav(), method="POST",
+                                 headers={**ok, "Origin": EXT})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        assert r.headers["Content-Type"] == "audio/flac"
+        assert r.read(4) == b"fLaC"
+    assert a.clips == [] and os.listdir(tmp_path) == []

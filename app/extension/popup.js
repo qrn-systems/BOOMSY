@@ -7,6 +7,9 @@ let tab = null;
 let status = null;
 let seconds = 30;
 let busy = false;
+let format = "mp3";
+const APP_URL = "https://github.com/qrn-systems/Boomsy/releases/latest";
+const LOCAL_FORMATS = ["mp3", "wav"];      // les autres sont convertis par l'app Boomsy
 
 for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
 for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
@@ -49,7 +52,10 @@ function renderApp(app) {
   pill.title = app.online && app.paired ? t("appOnline") : "";
   const needPair = app.online && !app.paired;
   $("pairbox").hidden = !(needPair || !app.online);
-  $("pairtext").textContent = needPair ? t("appUnpaired") : t("appOfflineHint");
+  // jamais connectée à Boomsy : l'app n'est peut-être pas installée (impossible à distinguer d'une app fermée)
+  const fresh = !app.online && !status.settings.token;
+  $("pairtext").textContent = needPair ? t("appUnpaired") : fresh ? t("getAppHint") : t("appOfflineHint");
+  $("getapp").hidden = !fresh;
   $("pair").hidden = !needPair;
 }
 
@@ -62,8 +68,24 @@ function renderSeconds(buffered) {
   $("keeplbl2").textContent = t("keepLast", [String(seconds)]);
 }
 
+/** OGG, FLAC et M4A se choisissent seulement quand Boomsy est connecté. */
+function renderFormats(app) {
+  const ready = app.online && app.paired;
+  for (const sel of document.querySelectorAll(".fmt")) {
+    for (const o of sel.options) {
+      const locked = !ready && !LOCAL_FORMATS.includes(o.value);
+      o.disabled = locked;
+      const text = o.value.toUpperCase() + (locked ? ` (${t("needsApp")})` : "");
+      if (o.textContent !== text) o.textContent = text;       // ne pas redessiner une liste ouverte
+    }
+    const v = ready || LOCAL_FORMATS.includes(format) ? format : "mp3";
+    if (sel.value !== v) sel.value = v;
+  }
+}
+
 function render() {
   if (!status) return;
+  renderFormats(status.app);
   const { app, capture: c } = status;
   renderApp(app);
   if (!busy) {
@@ -102,7 +124,8 @@ async function act(fn) {
 function afterKeep(r) {
   if (!r || !r.ok) say(r && r.error === "silence" ? t("errSilence") : t("errGeneric", [r && r.error || "?"]), "err");
   else if (r.sent) say(`✓ ${t("sentTitle")}`, "ok");
-  else say(t("savedBody"), "ok");
+  else if (r.fallback) say(t("savedFallback", [r.wanted.toUpperCase()]), "ok");
+  else say(r.download ? `✓ ${t("savedAs", [r.file])}` : t("savedBody"), "ok");
 }
 
 async function start(record) {
@@ -119,11 +142,30 @@ $("stop").onclick = () => act(() => bg("stop"));
 $("keep").onclick = () => act(async () => { say(t("sending")); afterKeep(await bg("keep", { seconds })); });
 $("keepother").onclick = $("keep").onclick;
 $("send").onclick = () => act(async () => { say(t("sending")); afterKeep(await bg("keep", { fromRecord: true })); });
+async function download(extra) {
+  say(t("converting"));
+  // le format affiché : MP3 si celui gardé en mémoire demande Boomsy et qu'il est fermé
+  const shown = document.querySelector(".fmt").value;
+  if (shown !== format) await setFormat(shown);
+  afterKeep(await bg("keep", { download: true, ...extra }));
+}
+async function setFormat(f) {
+  format = f;
+  await bg("set", { values: { format } });
+  render();
+}
+$("dl").onclick = () => act(() => download({ seconds }));
+$("dlrec").onclick = () => act(() => download({ fromRecord: true }));
+for (const sel of document.querySelectorAll(".fmt")) {
+  for (const o of sel.options) o.value = o.textContent;
+  sel.onchange = () => setFormat(sel.value);
+}
 $("pair").onclick = () => act(async () => {
   say(t("connecting"));
   const r = await bg("pair");
   say(r.ok ? `✓ ${t("appOnline")}` : t("pairDenied"), r.ok ? "ok" : "err");
 });
+$("getapp").onclick = () => chrome.tabs.create({ url: APP_URL });
 $("edit").onchange = (e) => bg("set", { values: { edit: e.target.checked } });
 $("auto").onchange = (e) => bg("set", { values: { autoRewind: e.target.checked } });
 for (const b of $("secs").querySelectorAll("button")) {
@@ -137,6 +179,7 @@ for (const b of $("secs").querySelectorAll("button")) {
   $("favicon").onerror = () => { $("favicon").src = "icons/icon16.png"; };
   await refresh();
   seconds = status.settings.seconds || 30;
+  format = status.settings.format || "mp3";
   $("edit").checked = status.settings.edit !== false;
   $("auto").checked = status.settings.autoRewind !== false;
   // ouvrir Boomsy Clip sur une vidéo lance le rewind tout de suite : « Garder » et « Enregistrer » sont là

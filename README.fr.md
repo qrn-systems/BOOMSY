@@ -50,7 +50,9 @@
   </tr>
 </table>
 
-**🌐 Extension navigateur Boomsy Clip** (Chrome, Edge, Brave, Opera) : rewind des 10 à 60 dernières secondes d'un onglet YouTube, TikTok ou Twitch, ou enregistrement, et le son arrive direct dans ton board. Seul le son de l'onglet est capté, jamais ton chat vocal. [Comment ça marche](docs/EXTENSION.md#français)
+**🔄 Convertisseur** : transforme tes fichiers audio en MP3, WAV, OGG, FLAC ou M4A, ou garde seulement le son d'une vidéo (MP4, MKV, WebM, MOV…). Plusieurs fichiers à la fois, tout sur ton PC, puis un clic pour les ajouter au board.
+
+**🌐 Extension navigateur Boomsy Clip** (Chrome, Edge, Brave, Opera) : rewind des 10 à 60 dernières secondes d'un onglet YouTube, TikTok ou Twitch, ou enregistrement, et le son arrive direct dans ton board, ou se télécharge en MP3, WAV, OGG, FLAC ou M4A. Seul le son de l'onglet est capté, jamais ton chat vocal. [Comment ça marche](docs/EXTENSION.md#français)
 
 > [!NOTE]
 > C'est la première version officielle de Boomsy : tu peux rencontrer quelques bugs. Dis-le-nous sur [Fluxer](https://fluxer.gg/3VUMqnJb) ou [signale un bug](https://github.com/qrn-systems/Boomsy/issues/new/choose), ça nous aide beaucoup.
@@ -65,6 +67,9 @@
   <tr>
     <td width="50%" valign="top"><img src="docs/images/equalizer-fr.png" alt="Égaliseur du micro avec courbe et analyseur en direct"><br><b>Égaliseur du micro</b><br><sub>Courbe et analyseur en direct</sub></td>
     <td width="50%" valign="top"><img src="docs/images/editor-fr.png" alt="Éditeur de son avec hauteur, effets, répétition et aperçu du résultat"><br><b>Éditeur de son</b><br><sub>Hauteur, effets, répétition et aperçu du résultat</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top"><img src="docs/images/convert-fr.png" width="75%" alt="Convertisseur : quatre fichiers convertis en MP3"><br><b>Convertisseur</b><br><sub>Audio ou vidéo vers MP3, WAV, OGG, FLAC ou M4A</sub></td>
   </tr>
 </table>
 
@@ -167,7 +172,7 @@ La compilation de l'exécutable (PyInstaller), de l'installateur (NSIS), les tes
 © 2026 QRN Systems. Le nom Boomsy, son logo et l'identité visuelle appartiennent à QRN Systems.
 
 Boomsy est un logiciel libre et open source, publié sous **[licence publique générale GNU v3](LICENSE)** (texte officiel en anglais) : tu peux l'utiliser, l'étudier, le modifier et le redistribuer, à condition que les versions modifiées restent sous la même licence. La licence couvre le code, pas la marque : un fork redistribué doit porter un autre nom et un autre logo.
-Les composants open source (Qt / PySide6 et libsndfile sous LGPL, RNNoise sous BSD, le binaire pyrnnoise sous Apache 2.0…) gardent leur propre licence : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
+Les composants open source (Qt / PySide6, libsndfile et lamejs sous LGPL, FFmpeg sous GPL, RNNoise sous BSD, le binaire pyrnnoise sous Apache 2.0…) gardent leur propre licence : les avis sont dans [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) et [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), livrés avec l'exe.
 Sons : myinstants.com (propriété de leurs auteurs). VB-Cable : VB-Audio Software. Boomsy n'est affilié ni à Fluxer, ni à Discord, ni à MyInstants, ni à VB-Audio. L'utilisation de Boomsy est soumise aux [conditions d'utilisation](TERMS.md).
 
 <p align="center"><sub>Créé par <a href="https://github.com/qrn-systems">QRN Systems</a></sub></p>

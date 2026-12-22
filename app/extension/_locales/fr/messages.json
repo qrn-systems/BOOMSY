@@ -18,10 +18,16 @@
     "message": "Connecté à Boomsy"
   },
   "appOffline": {
-    "message": "Boomsy n'est pas ouvert"
+    "message": "Non connecté"
+  },
+  "getApp": {
+    "message": "Installer Boomsy (Windows)"
+  },
+  "getAppHint": {
+    "message": "Envoie tes captures direct dans Boomsy, le soundboard gratuit pour Windows. Déjà installé ? Ouvre-le. Sans lui, tes captures sont téléchargées."
   },
   "appOfflineHint": {
-    "message": "Ouvre Boomsy sur ce PC. Sans lui, tes captures sont téléchargées en WAV."
+    "message": "Ouvre Boomsy sur ce PC. Sans lui, tes captures sont téléchargées."
   },
   "appUnpaired": {
     "message": "Boomsy est ouvert, mais pas encore connecté"
@@ -154,5 +160,36 @@
   },
   "browserPage": {
     "message": "Page du navigateur"
+  },
+  "download": {
+    "message": "Télécharger"
+  },
+  "stopAndDownload": {
+    "message": "Arrêter et télécharger"
+  },
+  "formatTip": {
+    "message": "Format du fichier téléchargé"
+  },
+  "needsApp": {
+    "message": "avec Boomsy"
+  },
+  "converting": {
+    "message": "Conversion…"
+  },
+  "savedAs": {
+    "message": "Enregistré : $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedFallback": {
+    "message": "Enregistré en MP3 : Boomsy n'a pas pu convertir en $FMT$. Vérifie qu'il est ouvert et à jour.",
+    "placeholders": {
+      "fmt": {
+        "content": "$1"
+      }
+    }
   }
 }

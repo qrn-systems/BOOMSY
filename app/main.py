@@ -35,6 +35,8 @@ from setup_wizard import SetupWizard
 from quick import CommandPalette, MiniPlayer, SoundWheel
 import combos as combos_mod
 import packs as packs_mod
+import convert as convert_mod
+import converter_page
 import notify as notify_mod
 import remote as remote_mod
 import browserlink as browserlink_mod
@@ -64,6 +66,7 @@ VERSION = "4.5.2"
 EXTENSION_STORE_URL = ""
 # Serveur Fluxer « Boomsy Community » (invitation permanente)
 COMMUNITY_URL = "https://fluxer.gg/3VUMqnJb"
+PAGE_CONVERT = 4
 
 # ----------------------------------------------------------------------------- chemins
 def resource(name):
@@ -108,6 +111,7 @@ DEFAULT_CFG = {
     "ext_on": True, "ext_token": None, "ext_edit": True, "ext_paired": False,
     "reactions": {"mute": None, "unmute": None, "game": None},
     "discord_presence": True,
+    "convert_format": "mp3", "convert_quality": convert_mod.DEFAULT_QUALITY, "convert_dir": None,
     "pad_input": {"gamepad": True, "midi": True},
 }
 
@@ -270,6 +274,7 @@ QPushButton[kind="danger"]:hover {{ background: #3a1620; }}
 QPushButton[kind="flat"] {{ background: transparent; border: none; color: {MUTED}; padding: 0 8px; }}
 QPushButton[kind="flat"]:hover {{ color: {TEXT}; background: {SURFACE2}; }}
 QPushButton:disabled {{ color: {DIM}; }}
+QPushButton[kind="primary"]:disabled {{ background: {SURFACE3}; color: {MUTED}; }}
 QSlider::groove:horizontal {{ height: 4px; background: {SURFACE3}; border-radius: 2px; }}
 QSlider::sub-page:horizontal {{ background: {ACCENT}; border-radius: 2px; }}
 QSlider::handle:horizontal {{ background: white; width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; }}
@@ -342,7 +347,7 @@ def _sanitize_config(cfg):
             ok = isinstance(v, type(dv))
         if not ok:
             cfg[k] = copy.deepcopy(dv)
-    for k in ("mic", "cable", "monitor", "lang", "setup_lang", "skip_version", "fx_preset"):
+    for k in ("mic", "cable", "monitor", "lang", "setup_lang", "skip_version", "fx_preset", "convert_dir"):
         if cfg.get(k) is not None and not isinstance(cfg[k], str):
             cfg[k] = None
     favs = []
@@ -379,6 +384,10 @@ def _sanitize_config(cfg):
         favs.append(f)
     cfg["favorites"] = favs
     cfg["folders"] = [str(x)[:30] for x in cfg["folders"] if isinstance(x, str) and x.strip()]
+    if cfg["convert_format"] not in convert_mod.FORMATS:
+        cfg["convert_format"] = "mp3"
+    if cfg["convert_quality"] not in convert_mod.QUALITIES:
+        cfg["convert_quality"] = convert_mod.DEFAULT_QUALITY
     cfg["ui_sounds_vol"] = max(0.05, min(1.0, cfg["ui_sounds_vol"]))
     if cfg.get("pad_size") not in PAD_SIZES:
         cfg["pad_size"] = "m"
@@ -458,13 +467,17 @@ class NavButton(HoverAnim, QAbstractButton):
 
 
 class TopTab(HoverAnim, QAbstractButton):
+    PAD, PAD_MIN = 28, 12         # marge autour du texte : resserrée quand la fenêtre est étroite
+    moved = Signal()              # déplacé ou redimensionné par la barre
+
     def __init__(self, text, parent=None):
         super().__init__(parent)
         self.setText(text)
         self.setCheckable(True)
         self.setCursor(Qt.PointingHandCursor)
         self._f = font(10.5, QFont.DemiBold)
-        self.setFixedSize(QFontMetrics(self._f).horizontalAdvance(text) + 28, 56)
+        self.text_w = QFontMetrics(self._f).horizontalAdvance(text)
+        self.setFixedSize(self.text_w + self.PAD, 56)
         self._init_hover()
         self._on = 1.0 if self.isChecked() else 0.0
         self._on_anim = value_anim(self, self._set_on, ANIM_MED)
@@ -473,6 +486,12 @@ class TopTab(HoverAnim, QAbstractButton):
 
     def _set_on(self, v):
         self._on = float(v); self.update()
+
+    def moveEvent(self, e):
+        super().moveEvent(e); self.moved.emit()
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e); self.moved.emit()
 
     def paintEvent(self, e):
         p = QPainter(self)
@@ -496,7 +515,7 @@ class TabIndicator(QWidget):
         if tab is None:
             return
         g = tab.geometry()
-        target = QRect(g.x() + 14, g.bottom() - 1, g.width() - 28, 2)
+        target = QRect(g.x() + (g.width() - tab.text_w) // 2, g.bottom() - 1, tab.text_w, 2)
         self.anim.stop()
         if animate and self.isVisible() and self.width() > 0:
             self.anim.setStartValue(self.geometry()); self.anim.setEndValue(target); self.anim.start()
@@ -851,7 +870,7 @@ class DropOverlay(QWidget):
         p.drawText(QRectF(r.left(), r.center().y() - 4, r.width(), 36), Qt.AlignCenter, sentence(_("DÉPOSE TES SONS ICI")))
         p.setPen(QColor(MUTED)); p.setFont(font(10))
         p.drawText(QRectF(r.left(), r.center().y() + 34, r.width(), 24), Qt.AlignCenter,
-                   _("MP3, WAV, OGG, FLAC — ou un board .boomsy"))
+                   _("Son, vidéo à convertir ou board .boomsy"))
 
 
 class TitleBar(QFrame):
@@ -864,11 +883,14 @@ class TitleBar(QFrame):
         h.addWidget(BrandLogo())
         h.addSpacing(18)
         self.group = QButtonGroup(self); self.group.setExclusive(True)
-        for i, t in enumerate([_("Mon board"), _("Explorer"), _("Studio voix"), _("Réglages")]):
+        # Convertir est la page 4 : les pages plus anciennes gardent leur numéro
+        for i, t in ((0, _("Mon board")), (1, _("Explorer")), (2, _("Studio voix")), (PAGE_CONVERT, _("Convertir")), (3, _("Réglages"))):
             b = TopTab(t); self.group.addButton(b, i); h.addWidget(b)
         self.indicator = TabIndicator(self)
         self.indicator.hide()
         self.group.buttonToggled.connect(lambda b, on: on and self.indicator.move_to(b))
+        for t in self.group.buttons():
+            t.moved.connect(self._tab_moved)
         h.addStretch(1)
         self.upd = UpdatePill()
         self.upd.clicked.connect(win.open_update_dialog)
@@ -895,25 +917,40 @@ class TitleBar(QFrame):
     def resizeEvent(self, e):
         super().resizeEvent(e)
         self.relayout_status()
-        QTimer.singleShot(0, lambda: self.indicator.move_to(self.group.checkedButton(), animate=False))
+        QTimer.singleShot(0, self._place_indicator)
 
     def showEvent(self, e):
         super().showEvent(e)
-        QTimer.singleShot(0, lambda: self.indicator.move_to(self.group.checkedButton(), animate=False))
+        QTimer.singleShot(0, self._place_indicator)
 
     def relayout_status(self):
-        """Réduit ce qu'il faut pour que rien ne soit coupé : les voyants, puis le bouton communauté, puis la mise à jour."""
+        """Réduit ce qu'il faut pour que rien ne soit coupé : les voyants, puis le bouton communauté, puis la mise à jour,
+        et enfin l'espace entre les onglets."""
         if not hasattr(self, "b_close"):
             return
         gain_dots = sum(d.full_w - 18 for d in self.dots)
         gain_comm = self.comm.full_w - self.comm.compact_w
         upd = self.upd.full_w - self.upd.width() if not self.upd.isHidden() else 0
-        full = (self.layout().sizeHint().width() + sum(d.full_w - d.width() for d in self.dots)
-                + self.comm.full_w - self.comm.width() + upd)
+        tabs = self.group.buttons()
+        full = (self.layout().sizeHint().width() + sum(t.text_w + t.PAD - t.width() for t in tabs)
+                + sum(d.full_w - d.width() for d in self.dots) + self.comm.full_w - self.comm.width() + upd)
         for d in self.dots:
             d.set_compact(full > self.width())
         self.comm.set_compact(full - gain_dots > self.width())
         self.upd.set_compact(full - gain_dots - gain_comm > self.width())
+        gain_upd = self.upd.full_w - self.upd.compact_w if not self.upd.isHidden() else 0
+        missing = max(0, full - gain_dots - gain_comm - gain_upd - self.width())
+        pad = max(TopTab.PAD_MIN, TopTab.PAD - -(-missing // len(tabs)))
+        for t in tabs:
+            t.setFixedWidth(t.text_w + pad)
+
+    def _tab_moved(self):
+        # l'onglet actif a été déplacé ou élargi (pastille de mise à jour, voyants…) : le soulignement suit
+        if self.indicator.isVisible() and self.sender() is self.group.checkedButton():
+            self._place_indicator()
+
+    def _place_indicator(self):
+        self.indicator.move_to(self.group.checkedButton(), animate=False)
 
     def toggle_max(self):
         if self.win.isMaximized():
@@ -986,7 +1023,7 @@ class AboutDialog(QDialog):
         credits = _("Sons : myinstants.com (propriété de leurs auteurs respectifs)<br>"
                     "Câble audio virtuel : VB-Cable par VB-Audio Software, www.vb-cable.com (donationware, installé séparément)<br>"
                     "Bibliothèques open source : Qt / PySide6 (LGPLv3), RNNoise (BSD), PortAudio, "
-                    "libsndfile (LGPL), NumPy, SciPy, Requests, keyboard")
+                    "libsndfile (LGPL), FFmpeg (GPL), NumPy, SciPy, Requests, keyboard")
         tbl = QFrame(); tbl.setObjectName("credits")
         tbl.setStyleSheet(f"QFrame#credits{{background:{SURFACE2}; border:1px solid {BORDER}; border-radius:8px;}}")
         tg = QVBoxLayout(tbl); tg.setContentsMargins(0, 0, 0, 0); tg.setSpacing(0)
@@ -1614,6 +1651,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self._page_explore())
         self.stack.addWidget(self._page_studio())
         self.stack.addWidget(self._page_settings())
+        self.stack.addWidget(self._page_convert())
         mv.addWidget(self.stack, 1)
         mv.addWidget(self._player())
         h.addWidget(main, 1)
@@ -1888,6 +1926,13 @@ class MainWindow(QMainWindow):
         else:
             self.q.setText(query)
             self.do_search()
+
+    # --- convertisseur
+    def _page_convert(self):
+        page, v = self._page(_("Convertir"), _("Change le format d'un son, ou garde seulement le son d'une vidéo"))
+        self.converter = converter_page.ConverterPanel(self)
+        v.addWidget(self.converter, 1)
+        return page
 
     # --- studio voix
     def _page_studio(self):
@@ -4010,10 +4055,11 @@ class MainWindow(QMainWindow):
 
     # glisser-déposer
     def _drop_paths(self, mime):
+        """Fichiers déposés que Boomsy sait prendre : sons, boards, et tout ce que le convertisseur sait lire."""
         out = []
         for u in mime.urls():
             p = u.toLocalFile()
-            if p and (p.lower().endswith(self.AUDIO_EXT) or p.lower().endswith(boomsyfile.EXTS + backup_mod.EXTS)):
+            if p and p.lower().endswith(convert_mod.INPUT_EXT + boomsyfile.EXTS + backup_mod.EXTS):
                 out.append(p)
         return out
 
@@ -4032,13 +4078,19 @@ class MainWindow(QMainWindow):
         self.drop_overlay.hide()
         paths = self._drop_paths(e.mimeData())
         boards = [p for p in paths if p.lower().endswith(boomsyfile.EXTS + backup_mod.EXTS)]
-        audio = [p for p in paths if not p.lower().endswith(boomsyfile.EXTS + backup_mod.EXTS)]
+        audio = [p for p in paths if p.lower().endswith(self.AUDIO_EXT)]
+        other = [p for p in paths if p not in boards and p not in audio]      # vidéo, M4A… : à convertir d'abord
+        if self.stack.currentIndex() == PAGE_CONVERT:
+            audio, other = [], audio + other
         e.acceptProposedAction()
         for b in boards:
             self.import_board_file(b)
         if audio:
             self.go(0)
             self.add_local_files(audio)
+        if other:
+            self.go(PAGE_CONVERT)
+            self.converter.add_files(other)
 
     def _preload(self):
         for fav in list(self.cfg["favorites"]):
@@ -5028,6 +5080,7 @@ class MainWindow(QMainWindow):
                                                   "Clique sur l'icône près de l'horloge pour rouvrir Boomsy."),
                                                 "info", (), 6000, on_click=self.show_from_tray)
             return
+        self.converter.shutdown()
         if getattr(self, "tray", None):
             self.tray.hide()
         try:
@@ -5217,7 +5270,7 @@ def main():
             return
         if shot:
             def _selftest():
-                for i, n in enumerate(["board", "explore", "studio", "settings"]):
+                for i, n in enumerate(["board", "explore", "studio", "settings", "convert"]):
                     w.go(i)
                     app.processEvents()
                     w.grab().save(f"{shot}_{n}.png")
@@ -5246,6 +5299,13 @@ def main():
                             box["import"] = "import bloqué plus de 20 s"
                         if "import" in box:
                             raise RuntimeError("capture du son du PC absente de l'exe : " + box["import"])
+                    # le convertisseur (FFmpeg) doit être embarqué dans l'exe : une vraie conversion dans chaque format
+                    import soundfile as sf
+                    with tempfile.TemporaryDirectory() as td:
+                        wav = os.path.join(td, "a.wav")
+                        sf.write(wav, np.zeros((48000, 2), np.float32), 48000)
+                        for fmt in convert_mod.FORMATS:
+                            convert_mod.convert(wav, os.path.join(td, "b." + fmt), fmt)
                     d = RecordDialog(w, 1); d.show(); app.processEvents(); d.grab().save(f"{shot}_capture.png"); d.reject()
                 except Exception:
                     with open(os.path.join(DATA_DIR, "erreur.log"), "w", encoding="utf-8") as f:

@@ -64,7 +64,7 @@ jobs:
         run: python -m pytest tests -v
 
       - name: Tests de l'extension navigateur
-        run: node --test tests/extension/wav.test.mjs
+        run: node --test tests/extension/wav.test.mjs tests/extension/formats.test.mjs
 
       - name: Compiler Boomsy.exe (PyInstaller)
         working-directory: app

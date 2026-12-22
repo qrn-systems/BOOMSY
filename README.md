@@ -50,7 +50,9 @@
   </tr>
 </table>
 
-**🌐 Boomsy Clip browser extension** (Chrome, Edge, Brave, Opera): rewind the last 10 to 60 seconds of a YouTube, TikTok or Twitch tab, or record it, and the sound lands straight in your board. Only the tab's sound is captured, never your voice chat. [How it works](docs/EXTENSION.md)
+**🔄 Converter**: turn your audio files into MP3, WAV, OGG, FLAC or M4A, or keep only the sound of a video (MP4, MKV, WebM, MOV…). Several files at once, all on your PC, then one click to add them to your board.
+
+**🌐 Boomsy Clip browser extension** (Chrome, Edge, Brave, Opera): rewind the last 10 to 60 seconds of a YouTube, TikTok or Twitch tab, or record it, and the sound lands straight in your board, or downloads as MP3, WAV, OGG, FLAC or M4A. Only the tab's sound is captured, never your voice chat. [How it works](docs/EXTENSION.md)
 
 > [!NOTE]
 > This is Boomsy's first official release, so you may run into a few bugs. Tell us on [Fluxer](https://fluxer.gg/3VUMqnJb) or [report a bug](https://github.com/qrn-systems/Boomsy/issues/new/choose), it helps a lot.
@@ -65,6 +67,9 @@
   <tr>
     <td width="50%" valign="top"><img src="docs/images/equalizer.png" alt="Mic equalizer with curve and live analyzer"><br><b>Mic equalizer</b><br><sub>Curve and live analyzer</sub></td>
     <td width="50%" valign="top"><img src="docs/images/editor.png" alt="Sound editor with pitch, effects, repeat and result preview"><br><b>Sound editor</b><br><sub>Pitch, effects, repeat and result preview</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top"><img src="docs/images/convert.png" width="75%" alt="Converter: four files converted to MP3"><br><b>Converter</b><br><sub>Audio or video to MP3, WAV, OGG, FLAC or M4A</sub></td>
   </tr>
 </table>
 
@@ -167,7 +172,7 @@ Building the executable (PyInstaller) and the installer (NSIS), running the test
 © 2026 QRN Systems. The Boomsy name, logo and visual identity belong to QRN Systems.
 
 Boomsy is free and open-source software, released under the **[GNU General Public License v3](LICENSE)**: you can use, study, modify and redistribute it, as long as modified versions stay under the same license. The license covers the code, not the brand: a fork you redistribute must use a different name and logo.
-Open-source components (Qt / PySide6 and libsndfile under LGPL, RNNoise under BSD, the pyrnnoise binary under Apache 2.0…) keep their own licenses: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
+Open-source components (Qt / PySide6, libsndfile and lamejs under LGPL, FFmpeg under GPL, RNNoise under BSD, the pyrnnoise binary under Apache 2.0…) keep their own licenses: notices are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt) and [`app/RNNOISE-LICENSE.txt`](app/RNNOISE-LICENSE.txt), shipped with the exe.
 Sounds: myinstants.com (owned by their authors). VB-Cable: VB-Audio Software. Boomsy is not affiliated with Fluxer, Discord, MyInstants or VB-Audio. Use of Boomsy is subject to the [terms of use](TERMS.md).
 
 <p align="center"><sub>Made by <a href="https://github.com/qrn-systems">QRN Systems</a></sub></p>

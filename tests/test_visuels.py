@@ -56,11 +56,31 @@ def test_page_switch_is_immediate_and_overlay_goes_away(qapp):
 def test_tab_indicator_follows_the_current_tab(qapp):
     w = _window(qapp)
     w.go(2)
-    _pump(qapp, 0.5)
     ind, tab = w.titlebar.indicator, w.nav.button(2)
+    end = time.time() + 10                          # machine lente : on attend la fin du glissement
+    _pump(qapp, 0.05)
+    while ind.anim.state() == ind.anim.State.Running and time.time() < end:
+        _pump(qapp, 0.05)
     assert ind.isVisible()
     assert abs(ind.geometry().center().x() - tab.geometry().center().x()) <= 1
     w.close()
+
+
+def test_tab_indicator_follows_moved_tabs(qapp):
+    """Les onglets peuvent être resserrés ou décalés sans que la fenêtre change de taille (pastille de mise à jour) :
+    le soulignement suit."""
+    w = _window(qapp)
+    w.resize(980, 820); w.go(3); _pump(qapp, 0.5)
+    bar, tab = w.titlebar, w.nav.button(3)
+
+    def aligned():
+        return abs(bar.indicator.geometry().center().x() - tab.geometry().center().x()) <= 1
+    bar.upd.set_version("10.10.10"); _pump(qapp, 0.2)
+    assert aligned()
+    w.resize(1500, 820); _pump(qapp, 0.2)                   # assez large pour que la fenêtre ne bouge pas
+    before = tab.geometry()
+    bar.layout().insertSpacing(0, 10); _pump(qapp, 0.2)     # décalés, même largeur
+    assert tab.x() != before.x() and w.width() == 1500 and aligned()
 
 
 def test_studio_module_unfolds_and_folds(qapp):

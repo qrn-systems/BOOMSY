@@ -2,6 +2,18 @@
 
 The text under each version heading goes into the GitHub Release description, followed by the French version from [CHANGELOG.fr.md](CHANGELOG.fr.md). The app's update window shows the one that matches the user's language.
 
+## Boomsy 4.6.0
+
+### Converter
+- **New Convert tab**: drop your audio or video files, pick MP3, WAV, OGG, FLAC or M4A and the quality, and Boomsy saves them in your Music folder (or the one you choose). From a video, it keeps only the sound. Everything happens on your PC, and no file is ever overwritten.
+- Add a converted sound to your board in one click (10 minutes at most). Dropping a video or an M4A on the window opens the converter directly.
+- The installer is about 30 MB larger: it now includes FFmpeg, which reads videos.
+
+### Boomsy Clip 1.1.0
+- **Download**: next to Keep, download the rewind or the recording as MP3, WAV, OGG, FLAC or M4A, named after the page. MP3 and WAV work even when Boomsy is closed; the app converts the other formats.
+- **Get Boomsy**: if you have the extension but not the app yet, a button opens the download page.
+- When Boomsy is closed, the capture is now saved as an MP3 instead of a WAV (unless you picked WAV).
+
 ## Boomsy 4.5.2
 
 ### New

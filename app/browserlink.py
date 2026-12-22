@@ -17,6 +17,7 @@ import logging
 import os
 import re
 import secrets
+import tempfile
 import threading
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -161,6 +162,18 @@ class BrowserLink:
             return 422, {"ok": False, "error": "decode"}
         return 200, {"ok": True, "id": fid}
 
+    def convert_clip(self, data, name, fmt):
+        """WAV reçu → octets dans le format demandé (rien n'est gardé dans Boomsy). Renvoie (code, octets ou réponse)."""
+        import convert
+        if fmt not in convert.FORMATS:
+            return 415, {"ok": False, "error": "format"}
+        decode_wav(data)                       # l'extension n'envoie que du WAV : tout autre contenu est refusé
+        with tempfile.TemporaryDirectory(prefix="boomsy-convert-") as td:
+            dst = os.path.join(td, "clip." + fmt)
+            convert.convert(io.BytesIO(data), dst, fmt, title=name)
+            with open(dst, "rb") as f:
+                return 200, f.read()
+
     # ------------------------------------------------------------------ HTTP
     def _handler(self):
         link = self
@@ -172,9 +185,11 @@ class BrowserLink:
                 log.debug("%s", fmt % args)
 
             def _json(self, obj, code=200):
-                data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+                self._send(json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8", code)
+
+            def _send(self, data, ctype, code=200):
                 self.send_response(code)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data)))
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("X-Content-Type-Options", "nosniff")
@@ -226,6 +241,17 @@ class BrowserLink:
                         name = clean_name(unquote(self.headers.get("X-Boomsy-Name") or ""), "Capture")
                         code, obj = link.save_clip(data, name, edit)
                         return self._json(obj, code)
+                    if path == "/convert":
+                        data = self._body(MAX_CLIP_BYTES)
+                        if data is None:
+                            return self._json({"ok": False, "error": "size"}, 413)
+                        fmt = str(self.headers.get("X-Boomsy-Format") or "").lower()
+                        name = clean_name(unquote(self.headers.get("X-Boomsy-Name") or ""), "Capture")
+                        code, out = link.convert_clip(data, name, fmt)
+                        if code != 200:
+                            return self._json(out, code)
+                        from convert import MIME
+                        return self._send(out, MIME[fmt])
                     if path == "/url":
                         raw = self._body(16384)
                         req = json.loads(raw or b"{}")

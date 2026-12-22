@@ -48,8 +48,12 @@ def resample_hq(x, sr_in, sr_out):
 
 
 def _read_hq(path):
-    """Décodage (libsndfile : MP3, WAV, OGG, FLAC) + rééchantillonnage haute qualité à SR."""
-    data, sr = sf.read(path, dtype="float32", always_2d=True)
+    """Décodage (libsndfile : MP3, WAV, OGG, FLAC ; FFmpeg pour le M4A) + rééchantillonnage haute qualité à SR."""
+    if str(path).lower().endswith((".m4a", ".aac")):
+        import convert
+        data, sr = convert.decode(path)
+    else:
+        data, sr = sf.read(path, dtype="float32", always_2d=True)
     return resample_hq(data, int(sr), SR), SR
 
 

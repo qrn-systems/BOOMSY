@@ -70,3 +70,13 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 #blocked .btn:disabled { opacity: .35; }
 footer { align-items: flex-end; }
 .opts { display: flex; flex-direction: column; gap: 7px; }
+.btn.big + .row.dl { margin-top: 0; }
+.fmt { flex: none; width: 84px; appearance: none; border: 1px solid var(--border); border-radius: 12px; padding: 9px 26px 9px 12px;
+  color: var(--text); background: var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a909c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 8px center / 14px no-repeat;
+  font: inherit; font-weight: 700; cursor: pointer; }
+.fmt:hover { background-color: var(--surface3); }
+.fmt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fmt option { background: var(--surface2); color: var(--text); }
+.fmt option:disabled { color: var(--dim); }
+.row > .btn { margin-top: 0; }
+.row + .btn { margin-top: 8px; }

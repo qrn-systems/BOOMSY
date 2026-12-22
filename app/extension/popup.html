@@ -14,6 +14,7 @@
   <section id="pairbox" class="note" hidden>
     <p id="pairtext"></p>
     <button id="pair" class="btn primary small" data-i18n="connect"></button>
+    <button id="getapp" class="btn primary small" data-i18n="getApp" hidden></button>
   </section>
 
   <section class="tab">
@@ -38,6 +39,10 @@
       <button data-s="10">10 s</button><button data-s="20">20 s</button><button data-s="30">30 s</button><button data-s="60">60 s</button>
     </div>
     <button id="keep" class="btn primary big"><svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg><span id="keeplbl"></span></button>
+    <div class="row dl">
+      <select class="fmt" data-i18n-title="formatTip"><option>mp3</option><option>wav</option><option>ogg</option><option>flac</option><option>m4a</option></select>
+      <button id="dl" class="btn ghost"><svg viewBox="0 0 24 24"><path d="M11 4h2v8.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1zM5 18h14v2H5z"/></svg><span data-i18n="download"></span></button>
+    </div>
     <div class="row">
       <button id="recnow" class="btn ghost"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span data-i18n="record"></span></button>
       <button id="stop" class="btn ghost icon" data-i18n-title="stopCapture"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
@@ -51,6 +56,10 @@
       <div class="meter"><div id="lvl2"></div></div>
     </div>
     <button id="send" class="btn danger big"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i18n="stopAndSend"></span></button>
+    <div class="row dl">
+      <select class="fmt" data-i18n-title="formatTip"><option>mp3</option><option>wav</option><option>ogg</option><option>flac</option><option>m4a</option></select>
+      <button id="dlrec" class="btn ghost"><svg viewBox="0 0 24 24"><path d="M11 4h2v8.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1zM5 18h14v2H5z"/></svg><span data-i18n="stopAndDownload"></span></button>
+    </div>
     <button id="cancel" class="btn ghost" data-i18n="cancel"></button>
   </section>
 

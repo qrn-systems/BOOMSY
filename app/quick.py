@@ -58,7 +58,7 @@ def build_commands(win):
                             (win.cfg.get("preset_hotkeys", {}).get(n) or "").upper()))
     for c in win.cfg.get("combos", []):
         cmds.append(Command(_("Combo"), c["name"], lambda cc=c: win.combo_runner.run(cc), (c.get("hotkey") or "").upper()))
-    for i, t in enumerate((_("Mon board"), _("Explorer"), _("Studio voix"), _("Réglages"))):
+    for i, t in enumerate((_("Mon board"), _("Explorer"), _("Studio voix"), _("Réglages"), _("Convertir"))):
         cmds.append(Command(_("Aller à"), t, lambda k=i: (win.show_from_tray(), win.go(k))))
     hk = win.cfg["hotkeys"]
     for title, fn, key in ((_("Couper tous les sons"), win.stop_all, "stop"),
