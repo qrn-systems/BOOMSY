@@ -45,7 +45,7 @@ Keep the funny moment, after it happened.
 
 Boomsy Clip is the companion of Boomsy, the free and open source soundboard and voice studio for Windows. It captures the sound of a browser tab (YouTube, TikTok, Twitch…) and sends it straight to your Boomsy board.
 
-• Rewind: turn it on for a tab and it keeps the last 10, 20, 30 or 60 seconds at all times. Click Keep (Alt+Shift+S) right after the laugh.
+• Rewind: open Boomsy Clip on your video and it keeps the last 10, 20, 30 or 60 seconds at all times. Click Keep (Alt+Shift+S) right after the laugh.
 • Record: Record / Stop and send, up to 2 minutes (Alt+Shift+R).
 • Only the tab's sound: no voice chat voices, no notifications, no music from other apps.
 • Right-click → Add to Boomsy on an audio link (MP3, WAV, OGG, FLAC).
@@ -65,7 +65,7 @@ Private by design: the sound goes from your browser to Boomsy on your own PC (12
 
 | Permission | Justification |
 |---|---|
-| `tabCapture` | Records the sound of the tab the user picks, only after they click Turn on rewind, Record, or press the shortcut. |
+| `tabCapture` | Records the sound of the tab the user picks, only after they open the extension on that tab, click Record, or press the shortcut. Opening the extension starts the rewind, and the user can turn this off. |
 | `offscreen` | Keeps the tab capture and its rewind memory running in an offscreen document while the popup is closed (a service worker can't play or record audio). |
 | `contextMenus` | Adds "Add to Boomsy" to the right-click menu of audio links and players. |
 | `storage` | Remembers the connection code to the Boomsy app, the rewind length and the "open in editor" option. |
@@ -75,7 +75,8 @@ Private by design: the sound goes from your browser to Boomsy on your own PC (12
 
 **Remote code:** No, I am not using remote code.
 
-**Data usage:** the extension does not collect any of the listed data types. Check the three certifications (no selling,
+**Data usage:** check **Website content** only (the sound of the tab, handled on the user's computer): the Store asks to
+disclose data even when it stays on the device. Check the three certifications (no selling,
 no unrelated use, no creditworthiness use).
 
 **Privacy policy URL:** https://github.com/qrn-systems/Boomsy/blob/main/PRIVACY.md
@@ -137,7 +138,7 @@ Garde le moment drôle, après coup.
 
 Boomsy Clip accompagne Boomsy, le soundboard et studio voix gratuit et open source pour Windows. Elle capte le son d'un onglet du navigateur (YouTube, TikTok, Twitch…) et l'envoie directement dans ton board Boomsy.
 
-• Rewind : active-le sur un onglet, il garde en continu les 10, 20, 30 ou 60 dernières secondes. Clique sur Garder (Alt+Maj+S) juste après le fou rire.
+• Rewind : ouvre Boomsy Clip sur ta vidéo, elle garde en continu les 10, 20, 30 ou 60 dernières secondes. Clique sur Garder (Alt+Maj+S) juste après le fou rire.
 • Enregistrer : Enregistrer / Arrêter et envoyer, jusqu'à 2 minutes (Alt+Maj+R).
 • Seulement le son de l'onglet : ni les voix du chat vocal, ni les notifications, ni la musique d'autres applications.
 • Clic droit → Ajouter à Boomsy sur un lien audio (MP3, WAV, OGG, FLAC).
@@ -157,7 +158,7 @@ Privée par conception : le son va de ton navigateur à Boomsy sur ton propre PC
 
 | Permission | Justification |
 |---|---|
-| `tabCapture` | Enregistre le son de l'onglet choisi, seulement après un clic sur Activer le rewind, Enregistrer, ou le raccourci. |
+| `tabCapture` | Enregistre le son de l'onglet choisi, seulement après l'ouverture de l'extension sur cet onglet, un clic sur Enregistrer, ou le raccourci. Ouvrir l'extension lance le rewind, et ça se désactive. |
 | `offscreen` | Garde la capture de l'onglet et la mémoire du rewind dans un document offscreen quand la fenêtre est fermée (un service worker ne peut pas lire ni enregistrer de son). |
 | `contextMenus` | Ajoute « Ajouter à Boomsy » au clic droit sur les liens et lecteurs audio. |
 | `storage` | Retient le code de connexion à l'app Boomsy, la durée du rewind et l'option « ouvrir dans l'éditeur ». |
@@ -167,7 +168,8 @@ Privée par conception : le son va de ton navigateur à Boomsy sur ton propre PC
 
 **Code distant :** Non, je n'utilise pas de code distant.
 
-**Utilisation des données :** l'extension ne collecte aucun des types de données listés. Coche les trois attestations
+**Utilisation des données :** coche seulement **Contenu du site Web** (le son de l'onglet, traité sur l'ordinateur de
+l'utilisateur) : le Store demande de le déclarer même si les données restent sur l'appareil. Coche les trois attestations
 (pas de vente, pas d'usage sans rapport, pas d'évaluation de solvabilité).
 
 **Règles de confidentialité :** https://github.com/qrn-systems/Boomsy/blob/main/PRIVACY.md
