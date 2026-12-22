@@ -5,6 +5,9 @@ avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle
 
 ## Boomsy 4.5.2
 
+### Explorer
+- **Les sons du monde entier** : les tendances ne se limitent plus à la France, elles mélangent les classements de 18 pays. Les catégories « Tendances FR » et « Memes FR » deviennent **Tendances** et **Memes**.
+
 ### Boomsy Clip 1.0.1
 - **Plus simple** : ouvrir Boomsy Clip sur une vidéo lance tout de suite le rewind, donc **Garder** et **Enregistrer** sont là en un clic, sans connaître le raccourci Alt+Maj+S. Tu peux le couper avec *Rewind dès l'ouverture*.
 - Sur une page du navigateur (nouvel onglet, réglages…), Boomsy Clip explique maintenant quoi faire : va sur ta vidéo YouTube, TikTok ou Twitch et clique sur son icône. Les boutons qu'elle proposera sont affichés.

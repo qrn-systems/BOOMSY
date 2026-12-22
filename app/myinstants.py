@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 import os, re, hashlib
 import html as htmlmod
+from concurrent.futures import ThreadPoolExecutor
+from itertools import zip_longest
 from urllib.parse import urljoin, quote_plus, urlparse, unquote
 
 import requests
 
 BASE = "https://www.myinstants.com"
+# Classements mélangés dans Explorer
+COUNTRIES = ("us", "fr", "es", "br", "de", "it", "gb", "mx", "ca", "pt", "nl", "pl", "tr", "ru", "ar", "in", "jp", "kr")
 _http = requests.Session()
 _http.headers.update({
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -56,12 +60,34 @@ def search(query, page=1):
     return parse_instants(r.text)
 
 
-def trending(page=1):
-    r = _http.get(f"{BASE}/fr/index/fr/?page={page}", timeout=15)
+def _country_index(country, page):
+    """Une page du classement d'un pays ([] au-delà de la dernière page)."""
+    r = _http.get(f"{BASE}/en/index/{country}/?page={page}", timeout=15)
     if r.status_code == 404:
         return []
     r.raise_for_status()
     return parse_instants(r.text)
+
+
+def trending(page=1):
+    """Tendances du monde entier : les classements de tous les pays de COUNTRIES, mélangés à tour de rôle
+    et sans doublon. Un pays qui ne répond pas est ignoré ; l'erreur ne remonte que si aucun ne répond."""
+    lists, error = [], None
+    with ThreadPoolExecutor(max_workers=len(COUNTRIES)) as pool:
+        for job in [pool.submit(_country_index, c, page) for c in COUNTRIES]:
+            try:
+                lists.append(job.result())
+            except requests.RequestException as ex:
+                error = ex
+    if error and not lists:
+        raise error
+    out, seen = [], set()
+    for row in zip_longest(*lists):
+        for item in row:
+            if item and item[1] not in seen:
+                seen.add(item[1])
+                out.append(item)
+    return out
 
 
 def local_path_for(url, folder):

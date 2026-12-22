@@ -34,7 +34,7 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>🔊 Soundboard</h4>Thousands of sounds to search and play in one click, plus your own MP3s in folders with global hotkeys that work in-game.</td>
+    <td width="33%" valign="top"><h4>🔊 Soundboard</h4>Thousands of sounds from around the world to search and play in one click, plus your own MP3s in folders with global hotkeys that work in-game.</td>
     <td width="33%" valign="top"><h4>🎙️ Voice studio</h4>16 live voice presets (Demon, Robot, Radio…), auto-tune, mic equalizer and a full effects chain.</td>
     <td width="33%" valign="top"><h4>🔇 Smart noise removal</h4>Cuts keyboard and fan noise, and mutes your mic when you're not talking.</td>
   </tr>

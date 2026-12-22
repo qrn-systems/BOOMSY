@@ -1768,7 +1768,7 @@ class MainWindow(QMainWindow):
         v.addLayout(bar)
         # catégories : tendances, ou une recherche toute prête
         self.explore_chips = []
-        cats = [(_("Tendances FR"), None), (_("Memes FR"), "meme"), (_("Gaming"), "gaming"),
+        cats = [(_("Tendances"), None), (_("Memes"), "meme"), (_("Gaming"), "gaming"),
                 (_("Réactions"), "reaction"), (_("Musique"), "music"), (_("Discord"), "discord")]
         row = QHBoxLayout(); row.setSpacing(8)
         for i, (txt, query) in enumerate(cats):
@@ -4756,7 +4756,7 @@ class MainWindow(QMainWindow):
             self.res_grid.clear(); self.result_pads = {}
         else:
             st["page"] += 1
-        lbl = _("Résultats pour « {q} »", q=st['query']) if st["mode"] == "search" else _("Tendances en France")
+        lbl = _("Résultats pour « {q} »", q=st['query']) if st["mode"] == "search" else _("Tendances du monde entier")
         self.res_info.setText(_('{a0} — chargement…', a0=(lbl)))
         self.more_btn.setEnabled(False)
         token, mode, q, page = st["token"], st["mode"], st["query"], st["page"]

@@ -34,7 +34,7 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>🔊 Soundboard</h4>Des milliers de sons à chercher et jouer en un clic, et tes propres MP3 rangés en dossiers, avec des raccourcis clavier globaux, même en jeu.</td>
+    <td width="33%" valign="top"><h4>🔊 Soundboard</h4>Des milliers de sons du monde entier à chercher et jouer en un clic, et tes propres MP3 rangés en dossiers, avec des raccourcis clavier globaux, même en jeu.</td>
     <td width="33%" valign="top"><h4>🎙️ Studio voix</h4>16 presets de voix en direct (Démon, Robot, Radio…), auto-tune, égaliseur du micro et chaîne d'effets complète.</td>
     <td width="33%" valign="top"><h4>🔇 Anti-bruit intelligent</h4>Coupe le clavier et le ventilateur, et ton micro quand tu ne parles pas.</td>
   </tr>

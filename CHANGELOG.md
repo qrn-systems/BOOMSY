@@ -4,6 +4,9 @@ The text under each version heading goes into the GitHub Release description, fo
 
 ## Boomsy 4.5.2
 
+### Explore
+- **Sounds from around the world**: trending sounds are no longer limited to France, they mix the charts of 18 countries. The "Trending FR" and "French memes" categories are now **Trending** and **Memes**.
+
 ### Boomsy Clip 1.0.1
 - **Easier to use**: opening Boomsy Clip on a video now starts rewind right away, so **Keep** and **Record** are there in one click, without knowing the Alt+Shift+S shortcut. You can turn it off with *Rewind as soon as I open it*.
 - On a browser page (new tab, settings…), Boomsy Clip now explains what to do: go to your YouTube, TikTok or Twitch video and click its icon. The buttons it will offer are shown.
