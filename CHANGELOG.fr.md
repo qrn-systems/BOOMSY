@@ -3,6 +3,12 @@
 Version française de CHANGELOG.md. Chaque section « ## Boomsy x.y.z » est ajoutée à la Release GitHub
 avec la version anglaise : Boomsy affiche dans sa fenêtre de mise à jour celle qui correspond à la langue choisie.
 
+## Boomsy 4.5.2
+
+### Boomsy Clip 1.0.1
+- **Plus simple** : ouvrir Boomsy Clip sur une vidéo lance tout de suite le rewind, donc **Garder** et **Enregistrer** sont là en un clic, sans connaître le raccourci Alt+Maj+S. Tu peux le couper avec *Rewind dès l'ouverture*.
+- Sur une page du navigateur (nouvel onglet, réglages…), Boomsy Clip explique maintenant quoi faire : va sur ta vidéo YouTube, TikTok ou Twitch et clique sur son icône. Les boutons qu'elle proposera sont affichés.
+
 ## Boomsy 4.5.1
 
 ### Nouveau

@@ -5,7 +5,7 @@ const KEEP_KEY = "Alt+Shift+S";
 
 // ------------------------------------------------------------------ réglages
 async function settings() {
-  const s = await chrome.storage.local.get({ token: null, port: null, seconds: 30, edit: true });
+  const s = await chrome.storage.local.get({ token: null, port: null, seconds: 30, edit: true, autoRewind: true });
   return s;
 }
 

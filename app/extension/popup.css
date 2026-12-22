@@ -66,3 +66,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 .switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
 .switch input:checked + i { background: var(--accent); }
 .switch input:checked + i::after { transform: translateX(12px); background: var(--accent-fg); }
+.note-title { color: var(--text); font-weight: 700; }
+#blocked .btn:disabled { opacity: .35; }
+footer { align-items: flex-end; }
+.opts { display: flex; flex-direction: column; gap: 7px; }

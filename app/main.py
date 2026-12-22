@@ -58,7 +58,7 @@ except Exception:
     keyboard = None
 
 APP_NAME = "Boomsy"
-VERSION = "4.5.1"
+VERSION = "4.5.2"
 # Page de Boomsy Clip sur le Chrome Web Store, une fois publiée (vide : installation en mode développeur).
 EXTENSION_STORE_URL = ""
 # Serveur Fluxer « Boomsy Community » (invitation permanente)

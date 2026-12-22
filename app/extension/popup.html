@@ -61,12 +61,23 @@
     <button id="keepother" class="btn ghost"><span id="keeplbl2"></span></button>
   </section>
 
-  <section id="blocked" class="note" hidden><p data-i18n="cantCapture"></p></section>
+  <!-- page du navigateur (nouvel onglet, réglages…) : on montre quoi faire, et ce qui sera proposé -->
+  <section id="blocked" hidden>
+    <div class="note">
+      <p class="note-title" data-i18n="blockedTitle"></p>
+      <p data-i18n="blockedHint"></p>
+    </div>
+    <button class="btn primary big" disabled><svg viewBox="0 0 24 24"><path d="M11 6 4 12l7 6zM20 6l-7 6 7 6z"/></svg><span data-i18n="rewindOn"></span></button>
+    <button class="btn ghost" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg><span data-i18n="record"></span></button>
+  </section>
 
   <p id="msg" class="msg" hidden></p>
 
   <footer>
-    <label class="switch"><input type="checkbox" id="edit"><i></i><span data-i18n="openEditor"></span></label>
+    <div class="opts">
+      <label class="switch"><input type="checkbox" id="auto"><i></i><span data-i18n="autoRewind"></span></label>
+      <label class="switch"><input type="checkbox" id="edit"><i></i><span data-i18n="openEditor"></span></label>
+    </div>
     <span id="keys" class="keys"></span>
   </footer>
 <script src="popup.js"></script>

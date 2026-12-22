@@ -142,5 +142,17 @@
   },
   "badgeRec": {
     "message": "REC"
+  },
+  "blockedTitle": {
+    "message": "Ouvre la vidéo à capter"
+  },
+  "blockedHint": {
+    "message": "Boomsy Clip capte l'onglet ouvert. Va sur ta vidéo YouTube, TikTok ou Twitch, puis clique sur l'icône Boomsy Clip : le rewind démarre tout seul."
+  },
+  "autoRewind": {
+    "message": "Rewind dès l'ouverture"
+  },
+  "browserPage": {
+    "message": "Page du navigateur"
   }
 }

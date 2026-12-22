@@ -8,7 +8,7 @@ ManifestSupportedOS Win10
 
 !define APPNAME   "Boomsy"
 !define COMPANY   "QRN Systems"
-!define VERSION   "4.5.1"
+!define VERSION   "4.5.2"
 !define EXENAME   "Boomsy.exe"
 !define OLDKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundDeck"
 !define UNINAME   "Uninstall.exe"

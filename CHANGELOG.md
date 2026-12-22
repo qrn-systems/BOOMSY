@@ -2,6 +2,12 @@
 
 The text under each version heading goes into the GitHub Release description, followed by the French version from [CHANGELOG.fr.md](CHANGELOG.fr.md). The app's update window shows the one that matches the user's language.
 
+## Boomsy 4.5.2
+
+### Boomsy Clip 1.0.1
+- **Easier to use**: opening Boomsy Clip on a video now starts rewind right away, so **Keep** and **Record** are there in one click, without knowing the Alt+Shift+S shortcut. You can turn it off with *Rewind as soon as I open it*.
+- On a browser page (new tab, settings…), Boomsy Clip now explains what to do: go to your YouTube, TikTok or Twitch video and click its icon. The buttons it will offer are shown.
+
 ## Boomsy 4.5.1
 
 ### New

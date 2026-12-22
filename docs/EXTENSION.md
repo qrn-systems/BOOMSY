@@ -15,7 +15,7 @@ Browsers: Chrome, Edge, Brave, Opera (Chromium 116 or newer). Firefox does not h
 
 | | |
 |---|---|
-| **Rewind** | Once turned on for a tab, it keeps the last 10, 20, 30 or 60 seconds at all times. Click **Keep** (or `Alt+Shift+S`) right after the funny moment. |
+| **Rewind** | Starts by itself when you open Boomsy Clip on a video (can be turned off: *Rewind as soon as I open it*). Once on for a tab, it keeps the last 10, 20, 30 or 60 seconds at all times. Click **Keep** (or `Alt+Shift+S`) right after the funny moment. |
 | **Record** | Record / Stop and send, like "Capture PC sound" in the app (2 min max). Shortcut `Alt+Shift+R`. |
 | **Right-click → Add to Boomsy** | On an audio link or player (MP3, WAV, OGG, FLAC): Boomsy downloads the file. |
 | **In the app** | The sound lands in "Captures" with the page title, silence at the start and end is trimmed, then it opens in the editor so you can cut it (can be turned off). |
@@ -56,7 +56,7 @@ Navigateurs : Chrome, Edge, Brave, Opera (Chromium 116 ou plus récent). Firefox
 
 | | |
 |---|---|
-| **Rewind** | Une fois activé sur un onglet, il garde en continu les 10, 20, 30 ou 60 dernières secondes. Clique sur **Garder** (ou `Alt+Maj+S`) juste après le moment drôle. |
+| **Rewind** | Démarre tout seul quand tu ouvres Boomsy Clip sur une vidéo (désactivable : *Rewind dès l'ouverture*). Une fois activé sur un onglet, il garde en continu les 10, 20, 30 ou 60 dernières secondes. Clique sur **Garder** (ou `Alt+Maj+S`) juste après le moment drôle. |
 | **Enregistrer** | Enregistrer / Arrêter et envoyer, comme « Capturer le son du PC » dans l'app (2 min au plus). Raccourci `Alt+Maj+R`. |
 | **Clic droit → Ajouter à Boomsy** | Sur un lien ou un lecteur audio (MP3, WAV, OGG, FLAC) : Boomsy télécharge le fichier. |
 | **Arrivée dans l'app** | Le son est rangé dans « Captures » avec le titre de la page, les blancs du début et de la fin sont retirés, puis il s'ouvre dans l'éditeur pour être découpé (désactivable). |

@@ -10,7 +10,7 @@ justifications. Only the publisher account has to be created by QRN Systems.
 ## 1. The zip
 
 Each Boomsy Release includes `Boomsy-Clip-<version>.zip` (built by `ci/pack-extension.py`, which also checks the
-manifest, icons and translations). To build it yourself: `python ci/pack-extension.py` → `dist/Boomsy-Clip-1.0.0.zip`.
+manifest, icons and translations). To build it yourself: `python ci/pack-extension.py` → `dist/Boomsy-Clip-<version>.zip`.
 
 ## 2. Publisher account (once)
 
@@ -102,7 +102,7 @@ permissions. Il reste seulement à créer le compte éditeur de QRN Systems.
 ## 1. Le zip
 
 Chaque Release de Boomsy contient `Boomsy-Clip-<version>.zip` (fait par `ci/pack-extension.py`, qui vérifie aussi le
-manifeste, les icônes et les traductions). Pour le faire toi-même : `python ci/pack-extension.py` → `dist/Boomsy-Clip-1.0.0.zip`.
+manifeste, les icônes et les traductions). Pour le faire toi-même : `python ci/pack-extension.py` → `dist/Boomsy-Clip-<version>.zip`.
 
 ## 2. Compte éditeur (une seule fois)
 

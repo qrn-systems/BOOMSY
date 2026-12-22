@@ -58,8 +58,7 @@ function renderSeconds(buffered) {
     const s = +b.dataset.s;
     b.classList.toggle("on", s === seconds);
   }
-  const n = Math.min(seconds, Math.max(1, Math.round(buffered || 0)));
-  $("keeplbl").textContent = t("keepLast", [String(buffered >= seconds ? seconds : n)]);
+  $("keeplbl").textContent = t("keepLast", [String(seconds)]);   // le temps déjà en mémoire est affiché au-dessus
   $("keeplbl2").textContent = t("keepLast", [String(seconds)]);
 }
 
@@ -126,18 +125,24 @@ $("pair").onclick = () => act(async () => {
   say(r.ok ? `✓ ${t("appOnline")}` : t("pairDenied"), r.ok ? "ok" : "err");
 });
 $("edit").onchange = (e) => bg("set", { values: { edit: e.target.checked } });
+$("auto").onchange = (e) => bg("set", { values: { autoRewind: e.target.checked } });
 for (const b of $("secs").querySelectorAll("button")) {
   b.onclick = () => { seconds = +b.dataset.s; bg("set", { values: { seconds } }); render(); };
 }
 
 (async () => {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  $("tabtitle").textContent = tab.title || tab.url || "";
+  $("tabtitle").textContent = capturable(tab.url) ? (tab.title || tab.url || "") : t("browserPage");
   $("favicon").src = tab.favIconUrl || "icons/icon16.png";
   $("favicon").onerror = () => { $("favicon").src = "icons/icon16.png"; };
   await refresh();
   seconds = status.settings.seconds || 30;
   $("edit").checked = status.settings.edit !== false;
+  $("auto").checked = status.settings.autoRewind !== false;
+  // ouvrir Boomsy Clip sur une vidéo lance le rewind tout de suite : « Garder » et « Enregistrer » sont là
+  if (status.settings.autoRewind !== false && !status.capture.capturing && capturable(tab.url)) {
+    await act(() => start(false));
+  }
   $("keys").textContent = t("shortcuts", [status.keepKey.replace("Shift", "⇧")]);
   render();
   let n = 0;
